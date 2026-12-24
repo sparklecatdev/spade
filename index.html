@@ -2290,6 +2290,7 @@ main section:not(.hidden) {
                     <option value="">Rank: None</option>
                     <option value="vip">Rank: VIP</option>
                     <option value="legend">Rank: Legend</option>
+                    <option value="god">Rank: God</option>
                   </select>
                   <button id="adm-rank-btn" type="button" class="btn-secondary px-3 py-1.5 rounded font-bold text-amber-400 shrink-0">Set Rank</button>
                 </div>
@@ -10909,7 +10910,7 @@ main section:not(.hidden) {
         if (isMe) {
           ensureCosmeticState();
           currentProfileData = state;
-          const myRk = window.getEffectiveRank ? window.getEffectiveRank(state) : ''; document.getElementById('pf-role').textContent = myRk === 'owner' ? 'Owner · All Perks' : myRk === 'legend' ? 'Legend' : myRk === 'vip' ? 'VIP' : (state.isAdmin ? 'Staff' : 'Member');
+          const myRk = window.getEffectiveRank ? window.getEffectiveRank(state) : ''; document.getElementById('pf-role').textContent = myRk === 'owner' ? 'Owner · All Perks' : myRk === 'god' ? 'God' : myRk === 'legend' ? 'Legend' : myRk === 'vip' ? 'VIP' : (state.isAdmin ? 'Staff' : 'Member');
           document.getElementById('pf-meta').textContent = `Level ${state.level || 1}${state.crewTag ? ' · [' + state.crewTag + ']' : ''}`;
           document.getElementById('pf-bio').textContent = state.bio || 'No bio set yet.';
           applyTheme(document.getElementById('pf-banner'), state.equipped.theme);
@@ -10940,7 +10941,7 @@ main section:not(.hidden) {
         }
         currentProfileData = hit;
         const eq = hit.equipped || {};
-        const hRk = window.getEffectiveRank ? window.getEffectiveRank(hit) : ''; document.getElementById('pf-role').textContent = hRk === 'owner' ? 'Owner · All Perks' : hRk === 'legend' ? 'Legend' : hRk === 'vip' ? 'VIP' : (hit.role === 'staff' ? 'Staff' : 'Member');
+        const hRk = window.getEffectiveRank ? window.getEffectiveRank(hit) : ''; document.getElementById('pf-role').textContent = hRk === 'owner' ? 'Owner · All Perks' : hRk === 'god' ? 'God' : hRk === 'legend' ? 'Legend' : hRk === 'vip' ? 'VIP' : (hit.role === 'staff' ? 'Staff' : 'Member');
         document.getElementById('pf-meta').textContent = `Level ${hit.level || 1}${hit.crewTag || hit.crew ? ' · [' + (hit.crewTag || hit.crew) + ']' : ''}`;
         document.getElementById('pf-bio').textContent = hit.bio || '';
         applyTheme(document.getElementById('pf-banner'), eq.theme || 'default');
@@ -12771,7 +12772,7 @@ main section:not(.hidden) {
 
   <!-- MODAL: RANKS & CASH STORE (KO-FI) -->
   <div id="store-modal" class="hidden fixed inset-0 z-[108] bg-black/75 items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="store-title">
-    <div class="w-full max-w-2xl max-h-[90dvh] flex flex-col rounded-xl bg-obsidian-850 border border-obsidian-600 overflow-hidden shadow-2xl">
+    <div class="w-full max-w-3xl max-h-[90dvh] flex flex-col rounded-xl bg-obsidian-850 border border-obsidian-600 overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 border-b border-obsidian-600 flex items-center justify-between gap-3 bg-obsidian-900">
         <div>
           <h3 id="store-title" class="text-base font-black text-white flex items-center gap-2"><i data-lucide="crown" class="w-4 h-4 text-amber-400"></i> Ranks &amp; Store</h3>
@@ -12788,10 +12789,10 @@ main section:not(.hidden) {
           <button id="store-copy-user-btn" type="button" class="btn-secondary px-3 py-1 rounded text-[11px] font-bold">Copy My Username</button>
         </div>
 
-        <!-- Two Supporter Ranks -->
+        <!-- Three Supporter Ranks -->
         <div class="space-y-2.5">
           <div class="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">Supporter Ranks (Monthly)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="bg-obsidian-950 border border-win/40 rounded-lg p-4 flex flex-col gap-2.5">
               <div class="flex items-center justify-between">
                 <span class="px-2 py-0.5 rounded bg-win/15 text-win text-[10px] font-black uppercase tracking-wider">VIP</span>
@@ -12816,6 +12817,19 @@ main section:not(.hidden) {
                 <li>• <strong class="text-white">$35,000</strong> monthly perk bonus</li>
               </ul>
               <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-2 rounded-md text-center font-extrabold">Get Legend on Ko-fi</a>
+            </div>
+
+            <div class="bg-obsidian-950 border border-purple-400/50 rounded-lg p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-black uppercase tracking-wider">GOD</span>
+                <span class="text-base font-black text-white tabular">$40<span class="text-[11px] font-semibold text-ink-subtle">/mo</span></span>
+              </div>
+              <ul class="space-y-1 text-[11px] text-ink-muted flex-1">
+                <li>• <strong class="text-purple-300">[GOD]</strong> tag + inherits VIP &amp; Legend perks</li>
+                <li>• Royal purple chat name color &amp; top flair</li>
+                <li>• <strong class="text-white">$100,000</strong> monthly perk bonus</li>
+              </ul>
+              <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-md text-center font-extrabold bg-purple-500/25 hover:bg-purple-500/35 text-purple-200 border border-purple-400/50 transition">Get God on Ko-fi</a>
             </div>
           </div>
         </div>
@@ -12867,8 +12881,9 @@ main section:not(.hidden) {
   <script>
   (() => {
     const RANK_META = {
-      owner:  { label: 'OWNER',  cls: 'bg-amber-500/20 text-amber-400 border-amber-500/40', nameCls: 'text-amber-400', level: 99 },
-      legend: { label: 'LEGEND', cls: 'bg-crimson/20 text-crimson border-crimson/40',       nameCls: 'text-crimson',   level: 2 },
+      owner:  { label: 'OWNER',  cls: 'bg-amber-500/20 text-amber-400 border-amber-500/40',    nameCls: 'text-amber-400',  level: 99 },
+      god:    { label: 'GOD',    cls: 'bg-purple-500/20 text-purple-300 border-purple-400/40', nameCls: 'text-purple-300', level: 3 },
+      legend: { label: 'LEGEND', cls: 'bg-crimson/20 text-crimson border-crimson/40',          nameCls: 'text-crimson',    level: 2 },
       vip:    { label: 'VIP',    cls: 'bg-win/15 text-win border-win/40',                   nameCls: 'text-win',       level: 1 }
     };
 
@@ -12880,7 +12895,7 @@ main section:not(.hidden) {
       const exp = Number(u.rankExpiresAt || 0);
       if (exp && exp < Date.now()) return '';
       if (rk === 'owner') return 'owner';
-      if (rk === 'legend' || rk === 'vip') return rk;
+      if (rk === 'god' || rk === 'legend' || rk === 'vip') return rk;
       return '';
     };
 
@@ -12908,7 +12923,7 @@ main section:not(.hidden) {
       if (!stModal) return;
       const rk = window.getEffectiveRank(state);
       const el = document.getElementById('store-my-rank');
-      if (el) el.textContent = rk === 'owner' ? 'Owner (All Rank Perks)' : rk === 'legend' ? 'Legend' : rk === 'vip' ? 'VIP' : 'Member';
+      if (el) el.textContent = rk === 'owner' ? 'Owner (All Rank Perks)' : rk === 'god' ? 'God' : rk === 'legend' ? 'Legend' : rk === 'vip' ? 'VIP' : 'Member';
       stModal.classList.remove('hidden');
       stModal.classList.add('flex');
       lucide?.createIcons?.();
