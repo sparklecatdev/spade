@@ -1669,6 +1669,13 @@ main section:not(.hidden) {
           </span>
           <span id="sidebar-inv-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-obsidian-700 text-ink-muted tabular">0</span>
         </button>
+        <button id="side-store-btn" type="button" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-amber-400 hover:text-white hover:bg-obsidian-750 transition">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
+            <span>Ranks &amp; Store</span>
+          </span>
+          <span class="text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400">KO-FI</span>
+        </button>
         <button data-nav="friends" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
           <span class="flex items-center gap-2.5">
             <i data-lucide="users" class="w-4 h-4 text-win"></i>
@@ -2277,6 +2284,14 @@ main section:not(.hidden) {
                 <div class="flex gap-1">
                   <input id="adm-rename-input" type="text" maxlength="20" placeholder="Rename member..." class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white" />
                   <button id="adm-rename-btn" class="btn-secondary px-3 py-1.5 rounded font-bold shrink-0">Rename</button>
+                </div>
+                <div class="flex gap-1.5">
+                  <select id="adm-rank-sel" class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white">
+                    <option value="">Rank: None</option>
+                    <option value="vip">Rank: VIP</option>
+                    <option value="legend">Rank: Legend</option>
+                  </select>
+                  <button id="adm-rank-btn" type="button" class="btn-secondary px-3 py-1.5 rounded font-bold text-amber-400 shrink-0">Set Rank</button>
                 </div>
                 <div class="grid grid-cols-3 gap-1.5">
                   <button id="adm-staff-btn" class="btn-secondary py-2 rounded font-bold text-sky-400">Toggle Staff</button>
@@ -7284,6 +7299,7 @@ main section:not(.hidden) {
         wagered: state.wagered || 0,
         pnl: state.profit || 0,
         crewTag: state.crewTag || '',
+        rank: (window.getEffectiveRank ? window.getEffectiveRank(state) : (state.uid === OWNER_USERNAME ? 'owner' : (state.rank || ''))),
         ...(roomFeed.length && desk("share-feed").checked ? {recentBets:roomFeed.slice(0,10)} : {}),
         ts: Date.now()
       };
@@ -7318,6 +7334,7 @@ main section:not(.hidden) {
         ...(sys ? {} : {
           lvl: state.level || 1,
           uid:state.uid,emblem:state.emblem||'',frame:state.equipped?.frame||'none',
+          rank:(window.getEffectiveRank ? window.getEffectiveRank(state) : (state.uid === OWNER_USERNAME ? 'owner' : (state.rank || ''))),
           badges: Array.isArray(state.equipped?.badges) ? state.equipped.badges.slice(0, 3) : [],
         }),
         ...(meta ? { meta } : {})
@@ -7378,7 +7395,7 @@ main section:not(.hidden) {
               fbSeenChat.add(k);
               // Avoid duplicating our own just-pushed messages
               if (!chatMsgs.some(x => x.user === m.user && x.text === m.text && (x.party||'')===(m.party||'') && x.pending)) {
-                chatMsgs.push({uid:m.uid,user:String(m.user||''),text:String(m.text||''),sys:!!m.sys,party:m.party,emblem:String(m.emblem||'').slice(0,4),lvl:Number(m.lvl)||0,frame:m.frame,badges:m.badges,meta:m.meta});
+                chatMsgs.push({uid:m.uid,user:String(m.user||''),text:String(m.text||''),sys:!!m.sys,party:m.party,emblem:String(m.emblem||'').slice(0,4),lvl:Number(m.lvl)||0,frame:m.frame,badges:m.badges,rank:m.rank||'',meta:m.meta});
                 if(!m.sys && m.user!==state.username && m.ts>=playStart && (!m.party||m.party===state.partyCode) && String(m.text).toLowerCase().split(/[^a-z0-9_@]+/).includes('@'+state.username.toLowerCase())&&state.sfxPrefs?.mentions!==false)sfx.gem();
                 added = true;
               }
@@ -10892,7 +10909,7 @@ main section:not(.hidden) {
         if (isMe) {
           ensureCosmeticState();
           currentProfileData = state;
-          document.getElementById('pf-role').textContent = state.role === 'owner' || state.uid === OWNER_USERNAME ? 'Owner' : (state.isAdmin ? 'Staff' : 'Member');
+          const myRk = window.getEffectiveRank ? window.getEffectiveRank(state) : ''; document.getElementById('pf-role').textContent = myRk === 'owner' ? 'Owner · All Perks' : myRk === 'legend' ? 'Legend' : myRk === 'vip' ? 'VIP' : (state.isAdmin ? 'Staff' : 'Member');
           document.getElementById('pf-meta').textContent = `Level ${state.level || 1}${state.crewTag ? ' · [' + state.crewTag + ']' : ''}`;
           document.getElementById('pf-bio').textContent = state.bio || 'No bio set yet.';
           applyTheme(document.getElementById('pf-banner'), state.equipped.theme);
@@ -10923,7 +10940,7 @@ main section:not(.hidden) {
         }
         currentProfileData = hit;
         const eq = hit.equipped || {};
-        document.getElementById('pf-role').textContent = hit.uid === OWNER_USERNAME ? 'Owner' : (hit.role === 'staff' ? 'Staff' : 'Member');
+        const hRk = window.getEffectiveRank ? window.getEffectiveRank(hit) : ''; document.getElementById('pf-role').textContent = hRk === 'owner' ? 'Owner · All Perks' : hRk === 'legend' ? 'Legend' : hRk === 'vip' ? 'VIP' : (hit.role === 'staff' ? 'Staff' : 'Member');
         document.getElementById('pf-meta').textContent = `Level ${hit.level || 1}${hit.crewTag || hit.crew ? ' · [' + (hit.crewTag || hit.crew) + ']' : ''}`;
         document.getElementById('pf-bio').textContent = hit.bio || '';
         applyTheme(document.getElementById('pf-banner'), eq.theme || 'default');
@@ -11378,7 +11395,10 @@ main section:not(.hidden) {
 
           const mentioned = state.username && txt.toLowerCase().includes('@' + state.username.toLowerCase());
           const safeTxt = escapeHTML(txt).replace(/(@[a-zA-Z0-9_]+)/g, '<span class="px-1 rounded bg-crimson/20 text-crimson font-bold">$1</span>');
-          return `<div class="${mentioned ? 'bg-crimson/10 border border-crimson/20 rounded px-1.5 py-0.5' : ''}">${identity(u,m)}<button type="button" data-profile-user="${escapeHTML(u)}" class="font-bold hover:underline ${isMe ? 'text-crimson' : 'text-ink-muted'}">${escapeHTML(u)}:</button> <span class="text-white/90">${safeTxt}</span></div>`;
+          const rk = window.getEffectiveRank ? window.getEffectiveRank({ uid: m.uid || u.toLowerCase(), rank: m.rank || '' }) : '';
+          const rkBadge = window.rankBadgeHTML ? window.rankBadgeHTML(rk) : '';
+          const rkCls = window.rankNameClass ? window.rankNameClass(rk) : (isMe ? 'text-crimson' : 'text-ink-muted');
+          return `<div class="${mentioned ? 'bg-crimson/10 border border-crimson/20 rounded px-1.5 py-0.5' : ''}">${identity(u,m)}${rkBadge}<button type="button" data-profile-user="${escapeHTML(u)}" class="font-bold hover:underline ${rkCls}">${escapeHTML(u)}:</button> <span class="text-white/90">${safeTxt}</span></div>`;
         }).join('');
         loadFaces(box);
         box.querySelectorAll('[data-profile-user]').forEach(b => b.addEventListener('click', () => {
@@ -12745,6 +12765,192 @@ main section:not(.hidden) {
     window.addEventListener('spade-roster', syncSocialData);
     setTimeout(syncSocialData, 2000);
     setInterval(syncSocialData, 18000);
+  })();
+  </script>
+
+
+  <!-- MODAL: RANKS & CASH STORE (KO-FI) -->
+  <div id="store-modal" class="hidden fixed inset-0 z-[108] bg-black/75 items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="store-title">
+    <div class="w-full max-w-2xl max-h-[90dvh] flex flex-col rounded-xl bg-obsidian-850 border border-obsidian-600 overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-obsidian-600 flex items-center justify-between gap-3 bg-obsidian-900">
+        <div>
+          <h3 id="store-title" class="text-base font-black text-white flex items-center gap-2"><i data-lucide="crown" class="w-4 h-4 text-amber-400"></i> Ranks &amp; Store</h3>
+          <p class="text-[11px] text-ink-subtle">Automated via <strong class="text-white">ko-fi.com/sparklecatdev</strong> — paste your Spade username in the note.</p>
+        </div>
+        <button id="store-close-btn" type="button" class="p-1.5 rounded text-ink-subtle hover:text-white hover:bg-obsidian-700" aria-label="Close">×</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-obsidian-950 border border-obsidian-600 rounded-lg px-3.5 py-2.5">
+          <div>
+            <span class="text-ink-subtle">Your current rank:</span>
+            <span id="store-my-rank" class="ml-1.5 font-extrabold text-white">Member</span>
+          </div>
+          <button id="store-copy-user-btn" type="button" class="btn-secondary px-3 py-1 rounded text-[11px] font-bold">Copy My Username</button>
+        </div>
+
+        <!-- Two Supporter Ranks -->
+        <div class="space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">Supporter Ranks (Monthly)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-obsidian-950 border border-win/40 rounded-lg p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-win/15 text-win text-[10px] font-black uppercase tracking-wider">VIP</span>
+                <span class="text-base font-black text-white tabular">$5<span class="text-[11px] font-semibold text-ink-subtle">/mo</span></span>
+              </div>
+              <ul class="space-y-1 text-[11px] text-ink-muted flex-1">
+                <li>• <strong class="text-win">[VIP]</strong> tag in chat, profiles &amp; rankings</li>
+                <li>• Emerald chat name color</li>
+                <li>• <strong class="text-white">$10,000</strong> monthly perk bonus</li>
+              </ul>
+              <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="btn-cashout w-full py-2 rounded-md text-center font-extrabold">Get VIP on Ko-fi</a>
+            </div>
+
+            <div class="bg-obsidian-950 border border-crimson/50 rounded-lg p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-crimson/20 text-crimson text-[10px] font-black uppercase tracking-wider">LEGEND</span>
+                <span class="text-base font-black text-white tabular">$15<span class="text-[11px] font-semibold text-ink-subtle">/mo</span></span>
+              </div>
+              <ul class="space-y-1 text-[11px] text-ink-muted flex-1">
+                <li>• <strong class="text-crimson">[LEGEND]</strong> tag + inherits all VIP perks</li>
+                <li>• Crimson chat name color &amp; priority flair</li>
+                <li>• <strong class="text-white">$35,000</strong> monthly perk bonus</li>
+              </ul>
+              <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-2 rounded-md text-center font-extrabold">Get Legend on Ko-fi</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Cash Bundles ($1 base + 5 tiers @ +5% each, max $300) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">Cash Bundles ($1 = $1,000 base)</span>
+            <span class="text-[10px] text-win font-bold">Up to +25% bonus</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 border border-obsidian-600 hover:border-win rounded-lg p-3 transition flex flex-col gap-1">
+              <div class="flex justify-between items-center"><span class="font-bold text-white">Starter</span><span class="text-[10px] text-ink-subtle">Base</span></div>
+              <div class="text-base font-black text-win tabular">$1,000</div>
+              <div class="text-[11px] font-bold text-ink-muted">$1.00</div>
+            </a>
+            <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 border border-obsidian-600 hover:border-win rounded-lg p-3 transition flex flex-col gap-1">
+              <div class="flex justify-between items-center"><span class="font-bold text-white">Boost</span><span class="text-[10px] font-bold text-win">+5%</span></div>
+              <div class="text-base font-black text-win tabular">$5,250</div>
+              <div class="text-[11px] font-bold text-ink-muted">$5.00</div>
+            </a>
+            <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 border border-obsidian-600 hover:border-win rounded-lg p-3 transition flex flex-col gap-1">
+              <div class="flex justify-between items-center"><span class="font-bold text-white">Stack</span><span class="text-[10px] font-bold text-win">+10%</span></div>
+              <div class="text-base font-black text-win tabular">$16,500</div>
+              <div class="text-[11px] font-bold text-ink-muted">$15.00</div>
+            </a>
+            <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 border border-obsidian-600 hover:border-win rounded-lg p-3 transition flex flex-col gap-1">
+              <div class="flex justify-between items-center"><span class="font-bold text-white">High Roller</span><span class="text-[10px] font-bold text-win">+15%</span></div>
+              <div class="text-base font-black text-win tabular">$57,500</div>
+              <div class="text-[11px] font-bold text-ink-muted">$50.00</div>
+            </a>
+            <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 border border-obsidian-600 hover:border-win rounded-lg p-3 transition flex flex-col gap-1">
+              <div class="flex justify-between items-center"><span class="font-bold text-white">Vault</span><span class="text-[10px] font-bold text-win">+20%</span></div>
+              <div class="text-base font-black text-win tabular">$120,000</div>
+              <div class="text-[11px] font-bold text-ink-muted">$100.00</div>
+            </a>
+            <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 border border-amber-500/40 hover:border-amber-400 rounded-lg p-3 transition flex flex-col gap-1">
+              <div class="flex justify-between items-center"><span class="font-bold text-amber-400">Whale</span><span class="text-[10px] font-bold text-amber-400">+25%</span></div>
+              <div class="text-base font-black text-amber-400 tabular">$375,000</div>
+              <div class="text-[11px] font-bold text-ink-muted">$300.00</div>
+            </a>
+          </div>
+        </div>
+        <p class="text-[10px] text-ink-subtle leading-relaxed">Credits are digital entertainment perks with no real-money value or cashout. Automatic delivery triggers after Ko-fi webhook confirmation using your exact Spade username.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const RANK_META = {
+      owner:  { label: 'OWNER',  cls: 'bg-amber-500/20 text-amber-400 border-amber-500/40', nameCls: 'text-amber-400', level: 99 },
+      legend: { label: 'LEGEND', cls: 'bg-crimson/20 text-crimson border-crimson/40',       nameCls: 'text-crimson',   level: 2 },
+      vip:    { label: 'VIP',    cls: 'bg-win/15 text-win border-win/40',                   nameCls: 'text-win',       level: 1 }
+    };
+
+    window.getEffectiveRank = function(u) {
+      if (!u) return '';
+      const uid = String(u.uid || u.username || '').toLowerCase();
+      if (uid === OWNER_USERNAME || u.role === 'owner') return 'owner'; // Owner inherits ALL rank perms
+      const rk = String(u.rank || '').toLowerCase();
+      const exp = Number(u.rankExpiresAt || 0);
+      if (exp && exp < Date.now()) return '';
+      if (rk === 'owner') return 'owner';
+      if (rk === 'legend' || rk === 'vip') return rk;
+      return '';
+    };
+
+    // Owner inherits ALL perks automatically; Legend inherits VIP perks
+    window.hasRankPerk = function(minRank, u = state) {
+      const eff = window.getEffectiveRank(u);
+      const have = RANK_META[eff]?.level || 0;
+      const need = RANK_META[String(minRank || '').toLowerCase()]?.level || 0;
+      return have >= need;
+    };
+
+    window.rankBadgeHTML = function(rank) {
+      const m = RANK_META[String(rank || '').toLowerCase()];
+      if (!m) return '';
+      return `<span class="inline-flex items-center px-1 py-0 rounded border text-[9px] font-black tracking-wide mr-1 align-middle ${m.cls}">${m.label}</span>`;
+    };
+
+    window.rankNameClass = function(rank) {
+      const m = RANK_META[String(rank || '').toLowerCase()];
+      return m ? m.nameCls : 'text-ink-muted';
+    };
+
+    const stModal = document.getElementById('store-modal');
+    const openStore = () => {
+      if (!stModal) return;
+      const rk = window.getEffectiveRank(state);
+      const el = document.getElementById('store-my-rank');
+      if (el) el.textContent = rk === 'owner' ? 'Owner (All Rank Perks)' : rk === 'legend' ? 'Legend' : rk === 'vip' ? 'VIP' : 'Member';
+      stModal.classList.remove('hidden');
+      stModal.classList.add('flex');
+      lucide?.createIcons?.();
+    };
+    const closeStore = () => { if (!stModal) return; stModal.classList.add('hidden'); stModal.classList.remove('flex'); };
+
+    document.getElementById('side-store-btn')?.addEventListener('click', openStore);
+    document.getElementById('store-close-btn')?.addEventListener('click', closeStore);
+    stModal?.addEventListener('click', e => { if (e.target === stModal) closeStore(); });
+    document.getElementById('store-copy-user-btn')?.addEventListener('click', async () => {
+      const un = state.username || state.uid || '';
+      if (!un) return;
+      try { await navigator.clipboard.writeText(un); toast(`Copied username "${un}"!`, 'win'); }
+      catch (_) { toast(`Username: ${un}`, 'info'); }
+    });
+
+    // Staff Panel: Set Rank button
+    document.getElementById('adm-rank-btn')?.addEventListener('click', async () => {
+      if (!staffAccess() || !fbConnected) return;
+      const sel = document.getElementById('adm-target-sel');
+      const key = sel?.value || '';
+      if (!key) return;
+      if (String(key).toLowerCase() === OWNER_USERNAME) return toast('Owner already inherits all rank permissions.', 'info');
+      const rank = (document.getElementById('adm-rank-sel')?.value || '').toLowerCase();
+      const rankExpiresAt = rank ? (Date.now() + 31 * 86400000) : 0;
+      try {
+        const res = await fbFetch(`${fbBase()}/users/${encodeURIComponent(key)}.json`, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rank, rankExpiresAt })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (String(key).toLowerCase() === String(state.uid || '').toLowerCase()) {
+          state.rank = rank; state.rankExpiresAt = rankExpiresAt;
+        }
+        window.logStaffAction(`Set rank=${rank || 'none'} for ${key}`);
+        toast(`Set ${key} rank to ${rank ? rank.toUpperCase() : 'Member'}!`, 'win');
+        renderChat();
+        window.renderAdminPanel?.();
+      } catch (_) {
+        toast('Could not update rank.', 'err');
+      }
+    });
   })();
   </script>
 
