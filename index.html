@@ -1686,11 +1686,20 @@ main section:not(.hidden) {
         </div>
       </div>
 
-      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Slots &amp; Cases</div>
-      <nav id="sidebar-featured" class="space-y-0.5 mb-4"></nav>
+      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-win flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-win"></span>
+        <span>Live Multiplayer</span>
+      </div>
+      <nav id="sidebar-multiplayer" class="space-y-0.5 mb-3"></nav>
 
-      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Originals &amp; Tables</div>
-      <nav id="sidebar-originals" class="space-y-0.5 flex-1"></nav>
+      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Originals</div>
+      <nav id="sidebar-originals" class="space-y-0.5 mb-3"></nav>
+
+      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Slots &amp; Cases</div>
+      <nav id="sidebar-featured" class="space-y-0.5 mb-3"></nav>
+
+      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Table Games</div>
+      <nav id="sidebar-tables" class="space-y-0.5 flex-1"></nav>
 
       <div class="side-account-group">
         <div class="group-title">Account</div>
@@ -1749,6 +1758,7 @@ main section:not(.hidden) {
           <div class="catalog-bar">
             <div id="lobby-cats" class="flex items-center gap-1.5 flex-wrap">
               <button data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-bold bg-crimson text-white transition">All Games</button>
+              <button data-cat="mp" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-win hover:text-white transition">Multiplayer</button>
               <button data-cat="slots" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Slots</button>
               <button data-cat="originals" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Originals</button>
               <button data-cat="tables" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Tables</button>
@@ -1907,6 +1917,7 @@ main section:not(.hidden) {
                 </div>
                 <button id="fr-add-btn" type="button" class="btn-cashout px-4 py-2 rounded-md text-xs font-extrabold shrink-0">Send Request</button>
               </div>
+              <input id="fr-search-input" type="search" placeholder="Filter friends..." autocomplete="off" class="w-full bg-obsidian-950 border border-obsidian-600 focus:border-obsidian-500 rounded-md px-3 py-1.5 text-xs text-white focus:outline-none" />
               <div id="fr-roster-list" class="space-y-1.5 max-h-[420px] overflow-y-auto"></div>
             </div>
           </div>
@@ -1997,13 +2008,25 @@ main section:not(.hidden) {
                 <span class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-win"></i> Party</span>
                 <span id="party-code-badge" class="font-mono text-[11px] font-bold text-win">No Party</span>
               </div>
-              <div class="flex gap-2">
+              <div id="party-invites-box" class="hidden space-y-1.5"></div>
+              <div class="flex flex-wrap gap-1.5">
                 <button id="party-create-btn" type="button" class="btn-cashout px-3 py-1.5 rounded font-bold shrink-0">Create</button>
-                <input id="party-join-input" type="text" maxlength="6" placeholder="Party code..." class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 font-mono uppercase text-white" />
+                <input id="party-join-input" type="text" maxlength="6" placeholder="Party code..." class="flex-1 min-w-[90px] bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 font-mono uppercase text-white" />
                 <button id="party-join-btn" type="button" class="btn-secondary px-3 py-1.5 rounded font-bold shrink-0">Join</button>
-                <button id="party-leave-btn" type="button" class="hidden btn-secondary px-3 py-1.5 rounded font-bold text-crimson shrink-0">Leave</button>
+                <button id="party-copy-btn" type="button" class="hidden btn-secondary px-2.5 py-1.5 rounded font-bold shrink-0">Copy</button>
+                <button id="party-chat-btn" type="button" class="hidden btn-secondary px-2.5 py-1.5 rounded font-bold text-sky-400 shrink-0">Chat</button>
+                <button id="party-leave-btn" type="button" class="hidden btn-secondary px-2.5 py-1.5 rounded font-bold text-crimson shrink-0">Leave</button>
               </div>
-              <div id="party-members-list" class="text-[11px] text-ink-subtle bg-obsidian-950 border border-obsidian-600 rounded p-2.5 min-h-[54px]">Create or join a party to chat and track stats together.</div>
+              <div id="party-stats-row" class="hidden grid grid-cols-3 gap-1.5 text-center">
+                <div class="bg-obsidian-950 border border-obsidian-700 rounded p-2"><div class="text-[9px] uppercase text-ink-subtle">Members</div><div id="pt-cnt" class="font-black text-white tabular">1</div></div>
+                <div class="bg-obsidian-950 border border-obsidian-700 rounded p-2"><div class="text-[9px] uppercase text-ink-subtle">Combined Wager</div><div id="pt-wag" class="font-black text-white tabular">$0.00</div></div>
+                <div class="bg-obsidian-950 border border-obsidian-700 rounded p-2"><div class="text-[9px] uppercase text-ink-subtle">Combined PnL</div><div id="pt-pnl" class="font-black text-win tabular">$0.00</div></div>
+              </div>
+              <div id="party-members-list" class="text-[11px] text-ink-subtle bg-obsidian-950 border border-obsidian-600 rounded p-2.5 min-h-[54px] space-y-1">Create or join a party to chat and track stats together.</div>
+              <div id="party-quick-play" class="hidden flex gap-1.5">
+                <button type="button" data-nav="crash" class="flex-1 py-1.5 rounded bg-win/15 hover:bg-win/25 text-win font-bold text-[11px] transition">Play Multiplayer Crash</button>
+                <button type="button" id="party-livehub-btn" class="flex-1 py-1.5 rounded bg-obsidian-800 hover:bg-obsidian-700 text-white font-bold text-[11px] transition">Open Live Hub</button>
+              </div>
               <div class="pt-2 border-t border-obsidian-700 grid grid-cols-3 gap-2">
                 <div>
                   <label class="block text-[10px] text-ink-subtle font-semibold mb-1">Crew Tag</label>
@@ -2911,16 +2934,16 @@ main section:not(.hidden) {
       { id: 'olympus',   name: 'Olympus Vault', cat: 'slots',     icon: 'zap',         edge: '1.00%', tag: 'TUMBLE' },
       { id: 'slots',     name: 'Crimson Vault', cat: 'slots',     icon: 'cherry',      edge: '1.00%', tag: '5×3' },
       { id: 'magmahold', name: 'Magma Hold',    cat: 'slots',     icon: 'flame',       edge: '1.00%', tag: 'HOLD&WIN' },
-      { id: 'battles',   name: 'Case Battles',  cat: 'cases',     icon: 'swords',      edge: '1.00%', tag: 'VS BOTS' },
+      { id: 'battles',   name: 'Case Battles',  cat: 'cases',     icon: 'swords',      edge: '1.00%', tag: 'LIVE PVP', mp: true },
       { id: 'cases',     name: 'Cases',         cat: 'cases',     icon: 'package',     edge: '1.00%', tag: 'OPEN' },
       { id: 'upgrader',  name: 'Upgrader',      cat: 'cases',     icon: 'arrow-up-circle', edge: '1.00%', tag: 'DIAL' },
       { id: 'tradeup',   name: 'Trade-Up',      cat: 'cases',     icon: 'repeat',      edge: '1.00%', tag: 'CONTRACT' },
-      { id: 'jackpot',   name: 'Jackpot',       cat: 'originals', icon: 'pie-chart',   edge: '1.00%', tag: 'POT' },
+      { id: 'jackpot',   name: 'Jackpot',       cat: 'originals', icon: 'pie-chart',   edge: '1.00%', tag: 'LIVE POT', mp: true },
       { id: 'tower',     name: 'Tower',         cat: 'originals', icon: 'layers-3',    edge: '1.00%', tag: 'CLIMB' },
-      { id: 'crash',     name: 'Crash',         cat: 'originals', icon: 'trending-up', edge: '1.00%', tag: 'LIVE' },
+      { id: 'crash',     name: 'Crash',         cat: 'originals', icon: 'trending-up', edge: '1.00%', tag: 'MULTIPLAYER', mp: true },
       { id: 'mines',     name: 'Mines',         cat: 'originals', icon: 'bomb',        edge: '1.00%', tag: 'HOT' },
       { id: 'plinko',    name: 'Plinko',        cat: 'originals', icon: 'git-fork',    edge: '1.00%', tag: 'DROP' },
-      { id: 'roulette',  name: 'Roulette',      cat: 'tables',    icon: 'circle-dot',  edge: '1.00%', tag: '15 POCKETS' },
+      { id: 'roulette',  name: 'Roulette',      cat: 'tables',    icon: 'circle-dot',  edge: '1.00%', tag: 'LIVE', mp: true },
       { id: 'blackjack', name: 'Blackjack',     cat: 'tables',    icon: 'spade',       edge: '1.00%', tag: '3:2' },
       { id: 'dice',      name: 'Dice',          cat: 'originals', icon: 'dices',       edge: '1.00%', tag: 'CLASSIC' },
       { id: 'limbo',     name: 'Limbo',         cat: 'originals', icon: 'rocket',      edge: '1.00%', tag: 'FAST' },
@@ -2930,7 +2953,7 @@ main section:not(.hidden) {
       { id: 'videopoker', name: 'Video Poker',  cat: 'tables',    icon: 'club',        edge: '1.00%', tag: 'DRAW' },
       { id: 'baccarat',   name: 'Baccarat',     cat: 'tables',    icon: 'crown',       edge: '1.00%', tag: 'TABLE' },
       { id: 'diamonds',   name: 'Diamonds',     cat: 'originals', icon: 'gem',         edge: '1.00%', tag: '5-GEM' },
-      { id: 'slide',      name: 'Slide',        cat: 'originals', icon: 'fast-forward',edge: '1.00%', tag: 'REEL' },
+      { id: 'slide',      name: 'Slide',        cat: 'originals', icon: 'fast-forward',edge: '1.00%', tag: 'LIVE', mp: true },
       { id: 'hilo',       name: 'HiLo',         cat: 'tables',    icon: 'layers',      edge: '1.00%', tag: 'CARDS' },
       { id: 'chicken',    name: 'Chicken Cross',cat: 'originals', icon: 'footprints',  edge: '1.00%', tag: 'CROSS' },
       { id: 'pump',       name: 'Pump',         cat: 'originals', icon: 'wind',        edge: '1.00%', tag: 'POP' },
@@ -3712,18 +3735,24 @@ main section:not(.hidden) {
     // NAVIGATION & LOBBY
     // =========================================================================
     function buildNavigation() {
-      const featured = GAMES.filter(g => g.cat === 'slots' || g.cat === 'cases');
-      const others = GAMES.filter(g => g.cat !== 'slots' && g.cat !== 'cases');
+      const mp = GAMES.filter(g => g.mp);
+      const mpIds = new Set(mp.map(g => g.id));
+      const originals = GAMES.filter(g => !mpIds.has(g.id) && g.cat === 'originals');
+      const featured = GAMES.filter(g => !mpIds.has(g.id) && (g.cat === 'slots' || g.cat === 'cases'));
+      const tables = GAMES.filter(g => !mpIds.has(g.id) && g.cat === 'tables');
       const sideItem = g => `
         <button data-nav="${g.id}" class="nav-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="${g.icon}" class="w-4 h-4"></i>
-            <span>${g.name}</span>
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="${g.icon}" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">${g.name}</span>
           </span>
-
+          ${g.mp ? '<span class="text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-win/15 text-win shrink-0">LIVE</span>' : ''}
         </button>`;
-      document.getElementById('sidebar-featured').innerHTML = featured.map(sideItem).join('');
-      document.getElementById('sidebar-originals').innerHTML = others.map(sideItem).join('');
+      const setNav = (id, list) => { const el = document.getElementById(id); if (el) el.innerHTML = list.map(sideItem).join(''); };
+      setNav('sidebar-multiplayer', mp);
+      setNav('sidebar-originals', originals);
+      setNav('sidebar-featured', featured);
+      setNav('sidebar-tables', tables);
       renderLobbyGrid();
       lucide.createIcons();
     }
@@ -3747,7 +3776,7 @@ main section:not(.hidden) {
         </div>`;
       };
       const q = document.getElementById('find-game').value.trim().toLowerCase();
-      const filtered = GAMES.filter(g=>(currentCat==='all' || g.cat===currentCat || (currentCat==='saved' && state.favGames.includes(g.id))) &&
+      const filtered = GAMES.filter(g=>(currentCat==='all' || (currentCat==='mp' && g.mp) || g.cat===currentCat || (currentCat==='saved' && state.favGames.includes(g.id))) &&
         (!q || g.name.toLowerCase().includes(q) || g.cat.includes(q)));
       const pinned = g=>currentCat==='all' && !q && state.favGames.includes(g.id);
       const favs = filtered.filter(pinned);
@@ -4764,125 +4793,251 @@ main section:not(.hidden) {
     // =========================================================================
     const crashValue = r => Math.min(100, Math.max(1, Math.floor(99 / (1 - r)) / 100));
     function initCrash(ctrl, stage) {
-      let running = false, cashedOut = false, currentMult = 1, crashPoint = 1, betAmount = 0, startTime = 0, animId = null;
-      const pills = [];
+      // REAL MULTIPLAYER CRASH — shared deterministic room clock (15s cycle: 5s betting, 10s live flight)
+      // All real players in the room see the exact same curve, crash point, bets, and cashouts.
+      let animId = null, lastPoll = 0, lastRoundId = -1, currentBet = null, playersMap = {};
+      const detCrashPt = (rId) => {
+        let h = 2166136261;
+        const s = 'SPADE-MP-CRASH-' + rId;
+        for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+        const u = ((h >>> 0) % 1000000) / 1000000;
+        return Math.min(100, Math.max(1, Math.floor(99 / (1 - Math.min(0.9999, u))) / 100));
+      };
+      const multAt = (elapsed) => Math.floor(Math.exp(0.145 * Math.max(0, elapsed)) * 100) / 100;
+      const pushMyCrashState = (rId, payload) => {
+        if (!fbConnected || !state.uid) return;
+        fbFetch(`${fbBase()}/mp/crash/${rId}/${encodeURIComponent(state.uid)}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      };
+      const pollPlayers = async (rId) => {
+        if (!fbConnected) return;
+        try {
+          const r = await fetch(`${fbBase()}/mp/crash/${rId}.json`);
+          if (r.ok) {
+            const d = await r.json();
+            playersMap = (d && typeof d === 'object') ? d : {};
+            renderPlayers();
+          }
+        } catch (_) {}
+      };
+
       ctrl.innerHTML = `
+        <div class="bg-obsidian-950 border border-win/30 rounded-md px-2.5 py-2 flex items-center justify-between text-[11px]">
+          <span class="flex items-center gap-1.5 font-bold text-win"><span class="w-1.5 h-1.5 rounded-full bg-win"></span>LIVE MULTIPLAYER</span>
+          <span id="mp-crash-rid" class="font-mono text-ink-subtle">#—</span>
+        </div>
         <div>
-          <label for="crash-auto" class="block text-xs font-semibold text-ink-muted mb-1">Auto Cashout</label>
+          <label for="crash-auto" class="block text-xs font-semibold text-ink-muted mb-1">Auto Cashout (×)</label>
           <input id="crash-auto" type="number" step="0.01" min="1.01" max="100" value="2.00" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 text-sm font-bold tabular text-white focus:outline-none" />
         </div>
-        <button id="crash-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Start Round</button>
+        <button id="crash-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Bet Current Round</button>
+        <div class="border-t border-obsidian-700 pt-2.5 space-y-1.5">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-ink-subtle">
+            <span>Players in Round</span>
+            <span id="mp-crash-pcnt" class="tabular">0</span>
+          </div>
+          <div id="mp-crash-players" class="space-y-1 max-h-40 overflow-y-auto text-[11px]"></div>
+        </div>
       `;
+
       stage.innerHTML = `
         <div class="w-full h-full flex flex-col gap-3">
           <div id="crash-pills" class="flex flex-wrap gap-1.5 justify-end"></div>
-          <div id="crash-live-bots" class="flex flex-wrap gap-1.5 justify-center text-[10px] font-bold"></div>
           <div class="relative flex-1 min-h-[300px] bg-obsidian-950 rounded-lg border border-obsidian-600 overflow-hidden">
             <canvas id="crash-canvas" class="w-full h-full block"></canvas>
             <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <div id="crash-mult" class="text-5xl sm:text-6xl font-black tabular text-white">1.00×</div>
-              <div id="crash-sub" class="text-xs font-semibold text-ink-subtle mt-1">Ready</div>
+              <div id="crash-sub" class="text-xs font-semibold text-ink-subtle mt-1">Syncing room...</div>
             </div>
           </div>
         </div>
       `;
+
       const canvas = document.getElementById('crash-canvas'), ctx = canvas.getContext('2d');
-      const renderPills = () => document.getElementById('crash-pills').innerHTML = pills.slice(0, 8).map(p =>
-        `<span class="px-2 py-0.5 rounded text-[11px] font-bold tabular ${p >= 2 ? 'bg-win/15 text-win' : 'bg-obsidian-750 text-ink-muted'}">${p.toFixed(2)}×</span>`
-      ).join('');
-      renderPills();
-      let lastFrame=[0,false];
+      const renderPills = (rId) => {
+        const el = document.getElementById('crash-pills');
+        if (!el) return;
+        const arr = [];
+        for (let i = 1; i <= 8; i++) arr.push(detCrashPt(rId - i));
+        el.innerHTML = arr.map(p =>
+          `<span class="px-2 py-0.5 rounded text-[11px] font-bold tabular ${p >= 2 ? 'bg-win/15 text-win' : 'bg-obsidian-750 text-ink-muted'}">${p.toFixed(2)}×</span>`
+        ).join('');
+      };
+      const renderPlayers = () => {
+        const box = document.getElementById('mp-crash-players');
+        const cnt = document.getElementById('mp-crash-pcnt');
+        if (!box) return;
+        const rows = Object.values(playersMap || {}).filter(Boolean).sort((a, b) => (b.bet || 0) - (a.bet || 0));
+        if (cnt) cnt.textContent = rows.length;
+        box.innerHTML = rows.length ? rows.map(p => {
+          const nm = escapeHTML(p.name || 'Player');
+          const status = p.cashedOut
+            ? `<span class="text-win font-bold tabular">${Number(p.mult || 0).toFixed(2)}×</span>`
+            : p.busted
+              ? `<span class="text-crimson font-bold">Bust</span>`
+              : `<span class="text-ink-muted tabular">$${fmtMoney(p.bet || 0)}</span>`;
+          return `<div class="flex items-center justify-between gap-2 bg-obsidian-950 border border-obsidian-700 rounded px-2 py-1">
+            <button type="button" onclick="window.openPlayerProfile('${nm}')" class="font-bold text-white hover:text-win hover:underline truncate">${nm}</button>
+            ${status}
+          </div>`;
+        }).join('') : '<div class="text-ink-subtle text-center py-2">No bets in this round yet.</div>';
+      };
+
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const r = canvas.getBoundingClientRect();
-        fitSurface(canvas,ctx,r.width,r.height,dpr);draw(...lastFrame);
-
+        fitSurface(canvas, ctx, r.width, r.height, dpr);
       };
-      resize();const watch=new ResizeObserver(resize);watch.observe(canvas);
+      resize();
+      const watch = new ResizeObserver(resize); watch.observe(canvas);
 
-      function draw(sec, crashed) {
-        lastFrame=[sec,crashed];
+      function draw(sec, mult, crashed, cashed) {
         const w = canvas.getBoundingClientRect().width, h = canvas.getBoundingClientRect().height;
+        if (!w || !h) return;
         ctx.clearRect(0, 0, w, h);
         ctx.strokeStyle = 'rgba(46,48,61,0.5)'; ctx.lineWidth = 1;
         for (let i = 1; i <= 4; i++) { const y = h - (h / 5) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-        const px = 22, py = 22, maxT = Math.max(5, sec * 1.15), maxM = Math.max(2.2, currentMult * 1.15);
+        if (sec <= 0) return;
+        const px = 22, py = 22, maxT = Math.max(5, sec * 1.15), maxM = Math.max(2.2, mult * 1.15);
         const tx = t => px + (t / maxT) * (w - px * 2);
         const ty = m => h - py - ((m - 1) / (maxM - 1)) * (h - py * 2);
         ctx.beginPath(); ctx.moveTo(tx(0), ty(1));
-        for (let i = 1; i <= 60; i++) { const t = (sec * i) / 60; ctx.lineTo(tx(t), ty(Math.exp(0.11 * t))); }
-        ctx.strokeStyle = crashed ? '#e23744' : (cashedOut ? '#22c55e' : '#e23744');
+        for (let i = 1; i <= 60; i++) { const t = (sec * i) / 60; ctx.lineTo(tx(t), ty(Math.exp(0.145 * t))); }
+        ctx.strokeStyle = crashed ? '#e23744' : (cashed ? '#22c55e' : '#3ed99c');
         ctx.lineWidth = 3.5; ctx.stroke();
         ctx.lineTo(tx(sec), h - py); ctx.lineTo(tx(0), h - py); ctx.closePath();
-        ctx.fillStyle = crashed ? 'rgba(226,55,68,0.12)' : (cashedOut ? 'rgba(34,197,94,0.1)' : 'rgba(226,55,68,0.09)');
+        ctx.fillStyle = crashed ? 'rgba(226,55,68,0.14)' : 'rgba(34,197,94,0.10)';
         ctx.fill();
       }
-      function cashout() {
-        if (!running || cashedOut) return;
-        cashedOut = true;
-        const payout = betAmount * currentMult;
+
+      function settleCashout(rId, mult) {
+        if (!currentBet || currentBet.rId !== rId || currentBet.settled) return;
+        currentBet.settled = true;
+        currentBet.cashedOut = true;
+        const payout = Math.round(currentBet.bet * mult * 100) / 100;
         sfx.win();
-        document.getElementById('crash-sub').textContent = `Cashed out @ ${currentMult.toFixed(2)}× (+$${fmtMoney(payout)})`;
-        document.getElementById('crash-sub').className = 'text-xs font-bold text-win mt-1';
-        const btn = document.getElementById('crash-btn');
-        btn.className = 'w-full btn-secondary py-3 rounded-md font-bold text-sm mt-auto'; btn.textContent = 'Cashed Out'; btn.disabled = true;
-        finishRound('Crash', betAmount, currentMult, payout);
+        finishRound('Crash', currentBet.bet, mult, payout);
+        pushMyCrashState(rId, { name: state.username, bet: currentBet.bet, cashedOut: true, mult, ts: Date.now() });
+        pollPlayers(rId);
       }
+
       function tick(now) {
-        if (!running) return;
-        const sec = (now - startTime) / 1000;
-        currentMult = Math.floor(Math.exp(0.11 * sec)*100)/100;
-        const av = parseFloat(document.getElementById('crash-auto').value);
-        if (!cashedOut && !isNaN(av) && av >= 1.01 && av <= crashPoint && currentMult >= av) { currentMult = av; cashout(); }
-        if (!state.realOnlyMode && Math.random() < 0.045) {
-          const bBox = document.getElementById('crash-live-bots');
-          if (bBox) {
-            const bName = ['kairo_', 'vortex99', 'nova.gg', 'mori_', 'lumen'][Math.floor(Math.random()*5)];
-            const el = document.createElement('span');
-            el.className = 'px-1.5 py-0.5 rounded bg-win/15 text-win tabular';
-            el.textContent = `${bName} @ ${currentMult.toFixed(2)}×`;
-            bBox.prepend(el);
-            while (bBox.children.length > 5) bBox.lastChild.remove();
+        const t = Date.now() / 1000;
+        const rId = Math.floor(t / 15);
+        const off = t % 15;
+        const cPt = detCrashPt(rId);
+
+        if (rId !== lastRoundId) {
+          // If previous round had an unsettled bet, settle it cleanly
+          if (currentBet && currentBet.rId < rId && !currentBet.settled) {
+            const oldPt = detCrashPt(currentBet.rId);
+            const finalM = multAt(10);
+            const won = oldPt >= finalM;
+            currentBet.settled = true;
+            if (won) finishRound('Crash', currentBet.bet, finalM, Math.round(currentBet.bet * finalM * 100) / 100);
+            else finishRound('Crash', currentBet.bet, 0, 0);
+          }
+          lastRoundId = rId;
+          playersMap = {};
+          const ridEl = document.getElementById('mp-crash-rid');
+          if (ridEl) ridEl.textContent = '#' + rId;
+          renderPills(rId);
+          renderPlayers();
+          pollPlayers(rId);
+        }
+        if (now - lastPoll > 1500) { lastPoll = now; pollPlayers(rId); }
+
+        const multEl = document.getElementById('crash-mult');
+        const subEl = document.getElementById('crash-sub');
+        const btn = document.getElementById('crash-btn');
+        if (!multEl || !subEl || !btn) return;
+
+        if (off < 5) {
+          const left = (5 - off).toFixed(1);
+          multEl.textContent = '1.00×';
+          multEl.className = 'text-5xl sm:text-6xl font-black tabular text-white';
+          subEl.textContent = `Next flight in ${left}s · Place bets now`;
+          subEl.className = 'text-xs font-bold text-amber-400 mt-1';
+          if (currentBet && currentBet.rId === rId) {
+            btn.disabled = true; btn.className = 'w-full btn-secondary py-3 rounded-md font-bold text-sm mt-auto';
+            btn.textContent = `Joined ($${fmtMoney(currentBet.bet)})`;
+          } else {
+            btn.disabled = false; btn.className = 'w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto';
+            btn.textContent = 'Join Round';
+          }
+          draw(0, 1, false, false);
+        } else {
+          const flightSec = off - 5;
+          const curM = multAt(flightSec);
+          const crashed = cPt === 1 || curM >= cPt || curM >= 100;
+          const myActive = currentBet && currentBet.rId === rId && !currentBet.settled;
+          const myCashed = currentBet && currentBet.rId === rId && currentBet.cashedOut;
+          const av = parseFloat(document.getElementById('crash-auto')?.value || '');
+          if (myActive && !crashed && !isNaN(av) && av >= 1.01 && av <= cPt && curM >= av) {
+            settleCashout(rId, av);
+          }
+          if (crashed) {
+            multEl.textContent = cPt.toFixed(2) + '×';
+            multEl.className = 'text-5xl sm:text-6xl font-black tabular text-crimson';
+            subEl.textContent = myCashed ? `Cashed out before crash @ ${cPt.toFixed(2)}×` : `CRASHED @ ${cPt.toFixed(2)}×`;
+            subEl.className = `text-xs font-bold mt-1 ${myCashed ? 'text-win' : 'text-crimson'}`;
+            if (myActive) {
+              currentBet.settled = true;
+              sfx.bomb();
+              finishRound('Crash', currentBet.bet, 0, 0);
+              pushMyCrashState(rId, { name: state.username, bet: currentBet.bet, busted: true, ts: Date.now() });
+            }
+            btn.disabled = true; btn.className = 'w-full btn-secondary py-3 rounded-md font-bold text-sm mt-auto';
+            btn.textContent = 'Waiting for Next Round...';
+            draw(flightSec, cPt, true, myCashed);
+          } else {
+            multEl.textContent = curM.toFixed(2) + '×';
+            multEl.className = `text-5xl sm:text-6xl font-black tabular ${myCashed ? 'text-win' : 'text-white'}`;
+            subEl.textContent = myCashed ? `Cashed Out! Watching round...` : 'LIVE FLIGHT';
+            subEl.className = 'text-xs font-bold text-win mt-1';
+            if (myActive) {
+              btn.disabled = curM < 1.01;
+              btn.className = 'w-full btn-cashout py-3 rounded-md font-extrabold text-sm mt-auto';
+              btn.textContent = `Cash Out ($${fmtMoney(currentBet.bet * curM)})`;
+            } else if (myCashed) {
+              btn.disabled = true;
+              btn.className = 'w-full btn-secondary py-3 rounded-md font-bold text-sm mt-auto';
+              btn.textContent = 'Cashed Out';
+            } else {
+              btn.disabled = false;
+              btn.className = 'w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto';
+              btn.textContent = 'Queue Next Round';
+            }
+            draw(flightSec, curM, false, myCashed);
           }
         }
-        if (crashPoint === 1 || currentMult > crashPoint || currentMult >= 100) {
-          currentMult = crashPoint; running = false;
-          document.getElementById('crash-mult').textContent = crashPoint.toFixed(2) + '×';
-          document.getElementById('crash-mult').className = 'text-5xl sm:text-6xl font-black tabular text-crimson pop-in';
-          draw(sec, true); pills.unshift(crashPoint); renderPills();
-          if (!cashedOut) {
-            document.getElementById('crash-sub').textContent = `Crashed @ ${crashPoint.toFixed(2)}×`;
-            document.getElementById('crash-sub').className = 'text-xs font-bold text-crimson mt-1';
-            sfx.bomb(); finishRound('Crash', betAmount, 0, 0);
-          }
-          const btn = document.getElementById('crash-btn');
-          btn.className = 'w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto'; btn.textContent = 'Start Round'; btn.disabled = false;
+        animId = requestAnimationFrame(tick);
+      }
+
+      document.getElementById('crash-btn').addEventListener('click', () => {
+        const t = Date.now() / 1000;
+        const rId = Math.floor(t / 15);
+        const off = t % 15;
+        if (currentBet && currentBet.rId === rId && !currentBet.settled && off >= 5) {
+          const curM = multAt(off - 5);
+          const cPt = detCrashPt(rId);
+          if (curM >= 1.01 && curM < cPt) settleCashout(rId, curM);
           return;
         }
-        document.getElementById('crash-mult').textContent = currentMult.toFixed(2) + '×';
-        if (!cashedOut) document.getElementById('crash-btn').textContent = `Cash Out ($${fmtMoney(betAmount * currentMult)})`;
-        draw(sec, false); animId = requestAnimationFrame(tick);
-      }
-      document.getElementById('crash-btn').addEventListener('click', () => {
-        if (running && !cashedOut) { currentMult = Math.floor(100*Math.exp(0.11*(performance.now()-startTime)/1000))/100; if (currentMult >= 1.01 && currentMult <= crashPoint) cashout(); return; }
-        if (running) return;
-        const auto = document.getElementById('crash-auto');
-        if (auto.value && !auto.checkValidity()) { auto.reportValidity(); return; }
-        const bet = getBet(); if (!startRound(bet)) return;
-        betAmount = bet;
-        const r = nextRand();
-        crashPoint = crashValue(r);
-        captureDraw('Result · '+crashPoint.toFixed(2)+'×');
-        currentMult = 1; running = true; cashedOut = false;
-        document.getElementById('crash-mult').className = 'text-5xl sm:text-6xl font-black tabular text-white';
-        document.getElementById('crash-sub').textContent = 'Climbing...';
-        document.getElementById('crash-sub').className = 'text-xs font-semibold text-ink-muted mt-1';
-        const btn = document.getElementById('crash-btn');
-        btn.className = 'w-full btn-cashout py-3 rounded-md font-extrabold text-sm mt-auto'; btn.textContent = 'Cash Out';
-        sfx.click(); startTime = performance.now(); animId = requestAnimationFrame(tick);
+        const targetRound = off < 5 ? rId : rId + 1;
+        if (currentBet && currentBet.rId === targetRound) { toast('Already joined this round.', 'info'); return; }
+        const bet = getBet();
+        if (!startRound(bet)) return;
+        currentBet = { rId: targetRound, bet, settled: false, cashedOut: false };
+        pushMyCrashState(targetRound, { name: state.username, bet, cashedOut: false, ts: Date.now() });
+        pollPlayers(targetRound);
+        toast(`Joined Multiplayer Crash #${targetRound} ($${fmtMoney(bet)})`, 'info');
       });
-      draw(0, false);
-      activeCleanup = () => { running = false; if (animId) cancelAnimationFrame(animId); watch.disconnect(); };
+
+      animId = requestAnimationFrame(tick);
+      activeCleanup = () => { watch.disconnect(); if (animId) cancelAnimationFrame(animId); };
     }
 
     // =========================================================================
@@ -7379,6 +7534,7 @@ main section:not(.hidden) {
                   </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-fr-inv="${safeName}" class="px-2 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 font-bold text-[11px] transition">Invite</button>
                   <button type="button" data-fr-tip="${safeName}" class="px-2.5 py-1 rounded bg-win/15 hover:bg-win/25 text-win font-bold text-[11px] transition">Tip</button>
                   <button type="button" data-fr-rm="${f._idx}" class="px-2 py-1 rounded bg-obsidian-800 hover:bg-crimson/20 text-ink-subtle hover:text-crimson font-bold text-[11px] transition">Remove</button>
                 </div>
@@ -7386,6 +7542,22 @@ main section:not(.hidden) {
           }).join('');
           rEl.querySelectorAll('[data-fr-prof]').forEach(b => b.addEventListener('click', () => window.openPlayerProfile(b.dataset.frProf)));
           rEl.querySelectorAll('[data-fr-tip]').forEach(b => b.addEventListener('click', () => window.openQuickTip?.(b.dataset.frTip)));
+          rEl.querySelectorAll('[data-fr-inv]').forEach(b => b.addEventListener('click', async () => {
+            if (!state.partyCode) {
+              state.partyCode = Math.random().toString(36).slice(2, 6).toUpperCase();
+              saveState(); window.syncPartyUI?.(); fbPushProfile?.();
+            }
+            const toUid = String(b.dataset.frInv || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
+            if (fbConnected && toUid) {
+              try {
+                await fbFetch(`${fbBase()}/partyInvites/${encodeURIComponent(toUid)}/${encodeURIComponent(state.uid)}.json`, {
+                  method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ from: state.username, code: state.partyCode, ts: Date.now() })
+                });
+                toast(`Invited ${b.dataset.frInv} to Party ${state.partyCode}!`, 'win');
+              } catch (_) { toast('Could not send invite.', 'err'); }
+            }
+          }));
           rEl.querySelectorAll('[data-fr-rm]').forEach(b => b.addEventListener('click', async () => {
             const idx = +b.dataset.frRm;
             const target = state.friends[idx];
@@ -8226,14 +8398,40 @@ main section:not(.hidden) {
       function syncPartyUI() {
         const badge = document.getElementById('party-code-badge');
         const lBtn = document.getElementById('party-leave-btn');
+        const cBtn = document.getElementById('party-copy-btn');
+        const chBtn = document.getElementById('party-chat-btn');
+        const qp = document.getElementById('party-quick-play');
+        const sRow = document.getElementById('party-stats-row');
         const mList = document.getElementById('party-members-list');
         if (!badge || !mList) return;
         const pc = state.partyCode || '';
         badge.textContent = pc ? `Party: ${pc}` : 'No Party';
-        if (lBtn) lBtn.classList.toggle('hidden', !pc);
-        if (!pc) mList.textContent = 'Create or join a party to chat and track stats together.';
-        else mList.innerHTML = `<span class="font-bold text-white">${escapeHTML(state.username)}</span> <span class="text-amber-400 font-mono text-[10px]">${escapeHTML(state.uid)}</span> · Party Code: <strong class="text-win">${escapeHTML(pc)}</strong>`;
+        [lBtn, cBtn, chBtn, qp, sRow].forEach(el => el?.classList.toggle('hidden', !pc));
+        if (!pc) {
+          mList.textContent = 'Create or join a party to chat and track stats together.';
+          return;
+        }
+        const others = (window.roomPlayers || []).filter(p => p && p.party === pc && p.uid !== state.uid);
+        const members = [{ name: state.username, uid: state.uid, lvl: state.level || 1, wagered: state.wagered || 0, pnl: state.profit || 0, isMe: true }, ...others];
+        const totalWag = members.reduce((s, m) => s + Number(m.wagered || 0), 0);
+        const totalPnl = members.reduce((s, m) => s + Number(m.pnl || 0), 0);
+        const cntEl = document.getElementById('pt-cnt'); if (cntEl) cntEl.textContent = members.length;
+        const wagEl = document.getElementById('pt-wag'); if (wagEl) wagEl.textContent = '$' + fmtMoney(totalWag);
+        const pnlEl = document.getElementById('pt-pnl'); if (pnlEl) { pnlEl.textContent = fmtPnL(totalPnl); pnlEl.className = `font-black tabular ${totalPnl >= 0 ? 'text-win' : 'text-crimson'}`; }
+        mList.innerHTML = members.map(m => {
+          const nm = escapeHTML(m.name || m.uid || 'Player');
+          return `<div class="flex items-center justify-between gap-2 py-1 border-b border-obsidian-800 last:border-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-win shrink-0"></span>
+              <button type="button" onclick="window.openPlayerProfile('${nm}')" class="font-bold text-white hover:text-win hover:underline truncate">${nm}</button>
+              <span class="text-[9px] text-ink-subtle">LVL ${m.lvl || 1}</span>
+              ${m.isMe ? '<span class="text-[8px] px-1 rounded bg-crimson/20 text-crimson font-bold">YOU</span>' : ''}
+            </div>
+            <span class="text-[10px] tabular text-ink-muted shrink-0">$${fmtMoney(m.wagered || 0)}</span>
+          </div>`;
+        }).join('');
       }
+      window.syncPartyUI = syncPartyUI;
       document.getElementById('party-create-btn')?.addEventListener('click', () => {
         const code = Math.random().toString(36).slice(2, 6).toUpperCase();
         state.partyCode = code; saveState(); syncPartyUI();
@@ -12525,6 +12723,25 @@ main section:not(.hidden) {
         updateProfileFriendButton();
       };
     }
+    document.getElementById('party-copy-btn')?.addEventListener('click', async () => {
+      if (!state.partyCode) return;
+      try { await navigator.clipboard.writeText(state.partyCode); toast(`Copied party code ${state.partyCode}!`, 'win'); }
+      catch (_) { toast(`Party code: ${state.partyCode}`, 'info'); }
+    });
+    document.getElementById('party-chat-btn')?.addEventListener('click', () => {
+      document.getElementById('chat-toggle-btn')?.click();
+      setTimeout(() => document.getElementById('ctab-party')?.click(), 60);
+    });
+    document.getElementById('party-livehub-btn')?.addEventListener('click', () => {
+      document.getElementById('side-livehub-btn')?.click();
+    });
+    document.getElementById('fr-search-input')?.addEventListener('input', () => {
+      const q = (document.getElementById('fr-search-input')?.value || '').trim().toLowerCase();
+      document.querySelectorAll('#fr-roster-list > div').forEach(row => {
+        row.classList.toggle('hidden', !!q && !row.textContent.toLowerCase().includes(q));
+      });
+    });
+    window.addEventListener('room-presence', () => { if (typeof window.syncPartyUI === 'function') window.syncPartyUI(); });
     window.addEventListener('spade-roster', syncSocialData);
     setTimeout(syncSocialData, 2000);
     setInterval(syncSocialData, 18000);
