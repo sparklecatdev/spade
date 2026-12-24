@@ -6425,6 +6425,14 @@
         state.balance = Number(u.balance || 0);
         state.wagered = Number(u.wagered || 0);
         state.level = Number(u.level || 1);
+        if (typeof u.betsCount === 'number') state.betsCount = u.betsCount;
+        if (typeof u.winsCount === 'number') state.winsCount = u.winsCount;
+        if (typeof u.profit === 'number') state.profit = u.profit;
+        if (typeof u.xp === 'number') state.xp = u.xp;
+        if (typeof u.casesOpened === 'number') state.casesOpened = u.casesOpened;
+        if (typeof u.rakeback === 'number') state.rakeback = u.rakeback;
+        if (u.gameStats && typeof u.gameStats === 'object') state.gameStats = u.gameStats;
+        if (Array.isArray(u.pnlCurve) && u.pnlCurve.length > 0) state.pnlCurve = u.pnlCurve;
         state.banned = !!u.banned;
         state.isAdmin = !!isOwner;
         if (Array.isArray(u.inventory)) state.inventory = u.inventory;
