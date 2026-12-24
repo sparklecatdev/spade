@@ -1855,163 +1855,173 @@ main section:not(.hidden) {
           </div>
         </section>
 
-        <!-- VIEW: FRIENDS HUB (Real Friends, Zero-Server Codes + Live Host Ready) -->
+        <!-- VIEW: FRIENDS & SOCIAL SUITE -->
         <section id="view-friends" class="hidden space-y-4">
-          <div class="rounded-lg bg-obsidian-850 border border-obsidian-600 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="rounded-lg bg-obsidian-850 border border-obsidian-600 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-win">Real Players</div>
-              <h2 class="text-xl font-black tracking-tight">Friends & Transfers</h2>
-              <p class="text-xs text-ink-subtle mt-0.5">Send a tip, offer an item or join a party in your room.</p>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-win flex items-center gap-1.5">
+                <span id="fb-status-dot" class="w-2 h-2 rounded-full bg-win inline-block"></span>
+                <span>Social Hub</span>
+                <span id="fb-status-lbl" class="text-[10px] font-bold text-win ml-1">Online</span>
+              </div>
+              <h2 class="text-xl font-black tracking-tight mt-0.5">Friends &amp; Transfers</h2>
+              <p class="text-xs text-ink-subtle mt-0.5">Add players by username, send instant tips, trade items, and team up in parties.</p>
             </div>
-            <label class="flex items-center gap-2.5 bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 cursor-pointer text-xs shrink-0">
-              <span class="font-bold text-white">Real-Only Mode</span>
-              <input id="real-only-chk" type="checkbox" class="accent-[#22c55e] w-4 h-4 cursor-pointer" />
-            </label>
-          </div>
-
-          <!-- Live Room (Auto-Connected) -->
-          <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg px-4 py-3 flex items-center justify-between gap-3">
-            <div class="text-xs font-bold text-white flex items-center gap-2">
-              <span id="fb-status-dot" class="w-2 h-2 rounded-full bg-win"></span>
-              <span>Live Room</span>
-              <span class="text-[10px] font-semibold text-ink-subtle">Auto-connected across all devices</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="fb-status-lbl" class="text-[10px] font-bold text-win">Online</span>
-              <button id="fb-sync-btn" class="btn-secondary px-3 py-1.5 rounded text-[11px] font-bold shrink-0">Sync</button>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="fb-sync-btn" type="button" class="btn-secondary px-3 py-1.5 rounded text-[11px] font-bold">Sync</button>
+              <label class="flex items-center gap-2 bg-obsidian-950 border border-obsidian-600 rounded-md px-2.5 py-1.5 cursor-pointer text-[11px]">
+                <span class="font-bold text-white">Real-Only</span>
+                <input id="real-only-chk" type="checkbox" class="accent-[#22c55e] w-3.5 h-3.5 cursor-pointer" />
+              </label>
+              <span id="fr-my-uid" class="hidden"></span>
               <input id="fb-room-input" type="hidden" value="YOUR23578" />
               <button id="fb-connect-btn" type="button" class="hidden">Connect</button>
             </div>
           </div>
 
-          <!-- Account Registration, UID & Username Change -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-2.5 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-white flex items-center gap-2"><i data-lucide="id-card" class="w-4 h-4 text-sky-400"></i> Your Account</span>
-                <span id="fr-my-uid" class="font-mono text-[11px] font-bold text-amber-400 bg-obsidian-950 border border-obsidian-600 px-2 py-0.5 rounded">—</span>
-              </div>
+          <!-- Social Tabs -->
+          <div id="social-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-obsidian-950 border border-obsidian-600 rounded-lg p-1 text-xs font-bold">
+            <button type="button" data-stab="friends" aria-pressed="true" class="py-2 rounded-md bg-obsidian-700 text-white flex items-center justify-center gap-1.5 transition">
+              <span>Friends</span>
+              <span id="fr-count" class="text-[10px] px-1.5 py-0.5 rounded bg-obsidian-900 text-ink-muted tabular">0</span>
+            </button>
+            <button type="button" data-stab="requests" aria-pressed="false" class="py-2 rounded-md text-ink-muted hover:text-white flex items-center justify-center gap-1.5 transition">
+              <span>Requests</span>
+              <span id="fr-req-badge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-crimson text-white tabular">0</span>
+            </button>
+            <button type="button" data-stab="transfers" aria-pressed="false" class="py-2 rounded-md text-ink-muted hover:text-white flex items-center justify-center gap-1.5 transition">
+              <span>Tip &amp; Trade</span>
+            </button>
+            <button type="button" data-stab="party" aria-pressed="false" class="py-2 rounded-md text-ink-muted hover:text-white flex items-center justify-center gap-1.5 transition">
+              <span>Party &amp; Room</span>
+            </button>
+          </div>
 
+          <!-- Pane: Friends -->
+          <div data-spane="friends" class="space-y-4">
+            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <div class="relative flex-1">
+                  <input id="fr-add-input" type="text" maxlength="20" placeholder="Add friend by username..." autocomplete="off" class="w-full bg-obsidian-950 border border-obsidian-600 focus:border-win rounded-md px-3 py-2 text-xs font-semibold text-white focus:outline-none" />
+                </div>
+                <button id="fr-add-btn" type="button" class="btn-cashout px-4 py-2 rounded-md text-xs font-extrabold shrink-0">Send Request</button>
+              </div>
+              <div id="fr-roster-list" class="space-y-1.5 max-h-[420px] overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Pane: Requests -->
+          <div data-spane="requests" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-bold text-white flex items-center justify-between">
+                <span>Incoming Friend Requests</span>
+                <span id="fr-in-count" class="text-[10px] font-bold text-ink-subtle tabular">0</span>
+              </div>
+              <div id="fr-in-list" class="space-y-1.5 text-xs"></div>
+            </div>
+            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-bold text-white flex items-center justify-between">
+                <span>Sent Requests</span>
+                <span id="fr-out-count" class="text-[10px] font-bold text-ink-subtle tabular">0</span>
+              </div>
+              <div id="fr-out-list" class="space-y-1.5 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Pane: Tip & Trade -->
+          <div data-spane="transfers" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Direct Live Tip -->
+            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-3 text-xs">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="send" class="w-4 h-4 text-win"></i> Direct Live Tip</h3>
+                <span class="text-[10px] text-ink-subtle">Friends first · username optional</span>
+              </div>
+              <div class="space-y-2">
+                <div>
+                  <label for="live-tip-user" class="block text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1">Choose Friend</label>
+                  <select id="live-tip-user" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-2.5 py-2 font-bold text-white"></select>
+                </div>
+                <div>
+                  <label for="live-tip-username" class="block text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1">Or Enter Username (secondary)</label>
+                  <input id="live-tip-username" type="text" maxlength="20" placeholder="Leave blank to use selected friend" autocomplete="off" class="w-full bg-obsidian-950 border border-obsidian-600 focus:border-win rounded-md px-2.5 py-2 font-semibold text-white focus:outline-none" />
+                </div>
+                <div>
+                  <label for="live-tip-amt" class="block text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1">Amount ($)</label>
+                  <div class="flex gap-1.5">
+                    <input id="live-tip-amt" type="number" min="0.01" step="0.01" placeholder="10.00" class="flex-1 bg-obsidian-950 border border-obsidian-600 focus:border-win rounded-md px-2.5 py-2 font-bold text-white tabular focus:outline-none" />
+                    <button id="live-tip-send-btn" type="button" class="btn-cashout px-5 py-2 rounded-md font-extrabold shrink-0">Send Tip</button>
+                  </div>
+                  <div class="grid grid-cols-5 gap-1 mt-2">
+                    <button type="button" data-tipq="5" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win text-[11px] font-bold text-ink-muted hover:text-white transition">$5</button>
+                    <button type="button" data-tipq="10" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win text-[11px] font-bold text-ink-muted hover:text-white transition">$10</button>
+                    <button type="button" data-tipq="25" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win text-[11px] font-bold text-ink-muted hover:text-white transition">$25</button>
+                    <button type="button" data-tipq="50" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win text-[11px] font-bold text-ink-muted hover:text-white transition">$50</button>
+                    <button type="button" data-tipq="100" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win text-[11px] font-bold text-ink-muted hover:text-white transition">$100</button>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- Parties / Squads -->
-            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-2.5 text-xs">
+            <!-- Live Item Trade Offer -->
+            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-3 text-xs">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-white flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-win"></i> Party</span>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="repeat" class="w-4 h-4 text-sky-400"></i> Live Item Trade</h3>
+                <span class="text-[10px] text-ink-subtle">Send unlocked items</span>
+              </div>
+              <div class="space-y-2">
+                <div>
+                  <label for="trade-item-sel" class="block text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1">Your Item</label>
+                  <select id="trade-item-sel" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-2.5 py-2 font-bold text-white"></select>
+                </div>
+                <div>
+                  <label for="trade-user-sel" class="block text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1">Recipient (Friend)</label>
+                  <select id="trade-user-sel" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-2.5 py-2 font-bold text-white"></select>
+                </div>
+                <div class="flex gap-1.5">
+                  <input id="trade-ask-amt" type="number" min="0" step="0.01" placeholder="Ask $ (0 = free gift)" class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded-md px-2.5 py-2 font-bold text-white tabular" />
+                  <button id="trade-send-btn" type="button" class="btn-secondary px-4 py-2 rounded-md font-bold shrink-0">Offer</button>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-obsidian-700 space-y-1.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Incoming Offers</div>
+                <div id="trade-inbox-list" class="space-y-1.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane: Party & Room -->
+          <div data-spane="party" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-3 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-win"></i> Party</span>
                 <span id="party-code-badge" class="font-mono text-[11px] font-bold text-win">No Party</span>
               </div>
               <div class="flex gap-2">
-                <button id="party-create-btn" class="btn-cashout px-3 py-1.5 rounded font-bold">Create Party</button>
+                <button id="party-create-btn" type="button" class="btn-cashout px-3 py-1.5 rounded font-bold shrink-0">Create</button>
                 <input id="party-join-input" type="text" maxlength="6" placeholder="Party code..." class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 font-mono uppercase text-white" />
-                <button id="party-join-btn" class="btn-secondary px-3 py-1.5 rounded font-bold">Join</button>
-                <button id="party-leave-btn" class="hidden btn-secondary px-3 py-1.5 rounded font-bold text-crimson">Leave</button>
+                <button id="party-join-btn" type="button" class="btn-secondary px-3 py-1.5 rounded font-bold shrink-0">Join</button>
+                <button id="party-leave-btn" type="button" class="hidden btn-secondary px-3 py-1.5 rounded font-bold text-crimson shrink-0">Leave</button>
               </div>
-              <div id="party-members-list" class="text-[11px] text-ink-subtle bg-obsidian-950 border border-obsidian-600 rounded p-2 min-h-[46px]">Create or join a party to chat and track stats together.</div>
-              <div class="pt-2 border-t border-obsidian-700 space-y-1.5">
-                <div class="font-bold text-white text-[11px]">Direct Live Tip</div>
-                <div class="flex gap-1.5">
-                  <select id="live-tip-user" class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white"></select>
-                  <input id="live-tip-amt" type="number" min="1" step="0.01" placeholder="$" class="w-20 bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
-                  <button id="live-tip-send-btn" class="btn-cashout px-3 py-1.5 rounded font-extrabold shrink-0">Tip</button>
-                </div>
-              </div>
-              <div class="pt-2 border-t border-obsidian-700 space-y-1.5">
-                <div class="font-bold text-white text-[11px]">Live Item Trade Offer</div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <select id="trade-item-sel" class="bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white text-[11px]"></select>
-                  <select id="trade-user-sel" class="bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white text-[11px]"></select>
-                </div>
-                <div class="flex gap-1.5">
-                  <input id="trade-ask-amt" type="number" min="0" step="1" placeholder="Ask $ (optional)" class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular text-[11px]" />
-                  <button id="trade-send-btn" class="btn-secondary px-3 py-1.5 rounded font-bold shrink-0">Offer</button>
-                </div>
-                <div id="trade-inbox-list" class="space-y-1"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="hidden">
-          <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
-            <div class="text-xs font-bold text-white flex items-center gap-2"><i data-lucide="qr-code" class="w-4 h-4 text-win"></i> Redeem Friend Code</div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="fr-redeem-input" type="text" placeholder="Paste SPADE-FR / TIP / GIFT / CASE / 1V1 code..." class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-3 py-2 font-mono text-xs text-white focus:outline-none focus:border-win" />
-              <button id="fr-redeem-btn" class="btn-cashout px-5 py-2 rounded text-xs font-extrabold shrink-0">Redeem</button>
-            </div>
-          </div>
-          <div class="hidden">
-            <div id="fr-code-output-wrap" class="hidden space-y-1.5 pt-1">
-              <div class="text-[10px] font-bold uppercase text-ink-subtle">Generated Code — Copy &amp; Send to Friend</div>
-              <div class="flex gap-2">
-                <input id="fr-code-output" type="text" readonly class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-3 py-1.5 font-mono text-[11px] text-amber-400 focus:outline-none" />
-                <button id="fr-copy-out-btn" class="btn-secondary px-3 py-1.5 rounded text-xs font-bold shrink-0">Copy</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- Crew & Your Friend Card -->
-            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-crimson"></i> Crew &amp; Your Card</h3>
-                <button id="fr-export-card-btn" class="btn-primary px-3 py-1.5 rounded text-[11px] font-bold">Copy My Card</button>
-              </div>
-              <div class="grid grid-cols-3 gap-2 text-xs">
+              <div id="party-members-list" class="text-[11px] text-ink-subtle bg-obsidian-950 border border-obsidian-600 rounded p-2.5 min-h-[54px]">Create or join a party to chat and track stats together.</div>
+              <div class="pt-2 border-t border-obsidian-700 grid grid-cols-3 gap-2">
                 <div>
                   <label class="block text-[10px] text-ink-subtle font-semibold mb-1">Crew Tag</label>
-                  <input id="fr-crew-tag" type="text" maxlength="6" placeholder="SPADE" class="w-full bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 font-bold uppercase text-white focus:outline-none focus:border-crimson" />
+                  <input id="fr-crew-tag" type="text" maxlength="6" placeholder="SPADE" class="w-full bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold uppercase text-white" />
                 </div>
                 <div class="col-span-2">
                   <label class="block text-[10px] text-ink-subtle font-semibold mb-1">Crew Name</label>
-                  <input id="fr-crew-name" type="text" maxlength="24" placeholder="e.g. Night Shift" class="w-full bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 font-bold text-white focus:outline-none focus:border-crimson" />
+                  <input id="fr-crew-name" type="text" maxlength="24" placeholder="e.g. Night Shift" class="w-full bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white" />
                 </div>
-              </div>
-              <div class="pt-2 border-t border-obsidian-700">
-                <div class="text-[11px] font-bold text-ink-muted mb-2">Friends Leaderboard (<span id="fr-count">0</span>)</div>
-                <div id="fr-roster-list" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
               </div>
             </div>
 
-            <!-- Send Tip / Item / Case / 1v1 -->
-            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-3">
-              <h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="send" class="w-4 h-4 text-sky-400"></i> Create Transfer or Challenge</h3>
-              <!-- Tip Check -->
-              <div class="bg-obsidian-950 border border-obsidian-600 rounded p-3 space-y-2">
-                <div class="text-[11px] font-bold text-white">Send Tip Check</div>
-                <div class="flex gap-2">
-                  <input id="fr-tip-amt" type="number" min="1" step="1" placeholder="Amount $" class="flex-1 bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 text-xs font-bold text-white tabular" />
-                  <button id="fr-tip-create-btn" class="btn-secondary px-3 py-1.5 rounded text-xs font-bold shrink-0">Create Tip</button>
-                </div>
+            <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-sky-400"></i> Players in Room</span>
+                <span id="social-room-count" class="text-[10px] font-bold text-ink-subtle tabular">0</span>
               </div>
-              <!-- Gift Item -->
-              <div class="bg-obsidian-950 border border-obsidian-600 rounded p-3 space-y-2">
-                <div class="text-[11px] font-bold text-white">Gift Inventory Item</div>
-                <div class="flex gap-2">
-                  <select id="fr-gift-sel" class="flex-1 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 text-xs font-bold text-white"></select>
-                  <button id="fr-gift-create-btn" class="btn-secondary px-3 py-1.5 rounded text-xs font-bold shrink-0">Gift Item</button>
-                </div>
-              </div>
-              <!-- Share Custom Case -->
-              <div class="bg-obsidian-950 border border-obsidian-600 rounded p-3 space-y-2">
-                <div class="text-[11px] font-bold text-white">Share Custom Case</div>
-                <div class="flex gap-2">
-                  <select id="fr-case-sel" class="flex-1 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 text-xs font-bold text-white"></select>
-                  <button id="fr-case-create-btn" class="btn-secondary px-3 py-1.5 rounded text-xs font-bold shrink-0">Share Case</button>
-                </div>
-              </div>
-              <!-- 1v1 Challenge -->
-              <div class="bg-obsidian-950 border border-obsidian-600 rounded p-3 space-y-2">
-                <div class="text-[11px] font-bold text-white">1v1 Coinflip Challenge</div>
-                <div class="flex gap-2">
-                  <input id="fr-1v1-amt" type="number" min="1" step="1" placeholder="Wager $" class="flex-1 bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 text-xs font-bold text-white tabular" />
-                  <select id="fr-1v1-side" class="bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 text-xs font-bold text-white">
-                    <option value="heads">Heads</option>
-                    <option value="tails">Tails</option>
-                  </select>
-                  <button id="fr-1v1-create-btn" class="btn-primary px-3 py-1.5 rounded text-xs font-bold shrink-0">Create</button>
-                </div>
-              </div>
+              <div id="social-room-list" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
             </div>
-          </div>
           </div>
         </section>
 
@@ -2042,6 +2052,7 @@ main section:not(.hidden) {
                 </div>
               </div>
               <div id="pf-actions" class="flex flex-wrap items-center gap-2 shrink-0">
+                <button id="pf-friend-btn" type="button" class="hidden px-3.5 py-2 rounded-md bg-obsidian-800 border border-obsidian-600 hover:border-win text-xs font-bold text-white transition">Add Friend</button>
                 <button id="pf-tip-btn" type="button" class="btn-primary px-3.5 py-2 rounded-md text-xs font-extrabold">Tip Player</button>
                 <button id="pf-mute-btn" type="button" class="hidden px-3 py-2 rounded-md bg-obsidian-700 hover:bg-crimson text-ink-muted hover:text-white text-xs font-bold transition">Mute 15m</button>
               </div>
@@ -7279,9 +7290,9 @@ main section:not(.hidden) {
         }
         // Populate Direct Live Tip user list
         const ltSel = document.getElementById('live-tip-user');
-        if (ltSel) {
+        if (ltSel && (state.friends || []).length) {
           const prev = ltSel.value;
-          ltSel.innerHTML = (state.friends || []).map(f => `<option value="${escapeHTML(f.uid || f.name.toLowerCase().replace(/[^a-z0-9_]/g,''))}">${escapeHTML(f.name)}</option>`).join('');
+          ltSel.innerHTML = (state.friends || []).map(f => `<option value="${escapeHTML(f.uid || String(f.name||'').toLowerCase().replace(/[^a-z0-9_]/g,''))}">${escapeHTML(f.name)}${f.online ? ' (Online)' : ''}</option>`).join('');
           if (prev && [...ltSel.options].some(o=>o.value===prev)) ltSel.value = prev;
         }
         if (Date.now() - lastPresence > 12000) fbPushProfile();
@@ -7323,36 +7334,74 @@ main section:not(.hidden) {
       const nmIn = document.getElementById('fr-crew-name');
       if (nmIn && document.activeElement !== nmIn) nmIn.value = state.crewName || '';
 
-      const roster = [
-        { name: state.username, lvl: state.level, wagered: state.wagered, pnl: state.profit, crewTag: state.crewTag || '', isYou: true },
-        ...(state.friends || []).map((f, i) => ({ ...f, _idx: i, isYou: false }))
-      ].sort((a, b) => (b.wagered || 0) - (a.wagered || 0));
-      document.getElementById('fr-count').textContent = (state.friends || []).length;
+      const friends = Array.isArray(state.friends) ? state.friends : [];
+      const frCount = document.getElementById('fr-count');
+      if (frCount) frCount.textContent = friends.length;
+
+      const ltSel = document.getElementById('live-tip-user');
+      if (ltSel) {
+        const prev = ltSel.value;
+        ltSel.innerHTML = friends.length
+          ? friends.map(f => {
+              const uid = f.uid || String(f.name || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
+              return `<option value="${escapeHTML(uid)}">${escapeHTML(f.name)}${f.online ? ' (Online)' : ''}</option>`;
+            }).join('')
+          : '<option value="">No friends added yet</option>';
+        if (prev && [...ltSel.options].some(o => o.value === prev)) ltSel.value = prev;
+      }
+
       const rEl = document.getElementById('fr-roster-list');
-      rEl.innerHTML = roster.map((f, rank) => `
-        <div class="flex items-center justify-between gap-2 bg-obsidian-950 border ${f.isYou ? 'border-crimson/60' : 'border-obsidian-600'} rounded px-3 py-2 text-xs">
-          <div class="min-w-0">
-            <div class="font-bold text-white truncate">#${rank + 1} ${f.crewTag ? `<span class="text-amber-400">[${escapeHTML(f.crewTag)}]</span> ` : ''}${escapeHTML(f.name)} <span class="text-[10px] text-ink-subtle">LVL ${f.lvl || 1}</span></div>
-            <div class="text-[10px] text-ink-subtle tabular">Wagered $${fmtMoney(f.wagered || 0)} · PnL <span class="${(f.pnl||0)>=0?'text-win':'text-crimson'}">${fmtPnL(f.pnl || 0)}</span></div>
-          </div>
-          ${f.isYou ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-crimson/20 text-crimson">You</span>' : `<button data-fr-rm="${f._idx}" class="text-[10px] font-bold text-ink-subtle hover:text-crimson px-1.5">Remove</button>`}
-        </div>
-      `).join('');
-      rEl.querySelectorAll('[data-fr-rm]').forEach(b => b.addEventListener('click', () => {
-        state.friends.splice(+b.dataset.frRm, 1); saveState(); updateBalanceUI(); renderFriendsView();
-      }));
-
-      const gSel = document.getElementById('fr-gift-sel');
-      const unlocked = (state.inventory || []).map((it, idx) => ({ ...it, _idx: idx })).filter(x => !x.locked);
-      gSel.innerHTML = unlocked.length
-        ? unlocked.map(it => `<option value="${it._idx}">${escapeHTML(it.name)} ($${fmtMoney(it.val)})</option>`).join('')
-        : '<option value="">No unlocked items</option>';
-
-      const cSel = document.getElementById('fr-case-sel');
-      const cc = state.customCases || [];
-      cSel.innerHTML = cc.length
-        ? cc.map((c, i) => `<option value="${i}">${escapeHTML(c.name)} ($${fmtMoney(c.price)})</option>`).join('')
-        : '<option value="">No custom cases yet</option>';
+      if (rEl) {
+        if (!friends.length) {
+          rEl.innerHTML = '<div class="py-8 text-center text-xs text-ink-subtle bg-obsidian-950 border border-dashed border-obsidian-600 rounded-md">No friends yet. Enter a username above or click any player in the room to add them.</div>';
+        } else {
+          const sorted = friends.map((f, i) => ({ ...f, _idx: i })).sort((a, b) => (b.online ? 1 : 0) - (a.online ? 1 : 0) || (b.wagered || 0) - (a.wagered || 0));
+          rEl.innerHTML = sorted.map(f => {
+            const safeName = escapeHTML(f.name || f.uid || 'Player');
+            const initial = safeName.charAt(0).toUpperCase();
+            return `
+              <div class="flex items-center justify-between gap-2 bg-obsidian-950 border border-obsidian-600 hover:border-obsidian-500 rounded-md px-3 py-2 text-xs transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button type="button" data-fr-prof="${safeName}" class="relative w-8 h-8 rounded-full bg-obsidian-800 border border-obsidian-600 flex items-center justify-center text-xs font-black text-white shrink-0">
+                    ${initial}
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-obsidian-950 ${f.online ? 'bg-win' : 'bg-ink-subtle'}"></span>
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <button type="button" data-fr-prof="${safeName}" class="font-bold text-white hover:text-win hover:underline truncate transition">${safeName}</button>
+                      ${f.crewTag ? `<span class="text-[9px] font-bold text-amber-400">[${escapeHTML(f.crewTag)}]</span>` : ''}
+                      <span class="text-[10px] text-ink-subtle tabular">LVL ${f.lvl || 1}</span>
+                    </div>
+                    <div class="text-[10px] text-ink-subtle tabular">${f.online ? '<span class="text-win font-semibold">Online</span>' : 'Offline'} · Wagered $${fmtMoney(f.wagered || 0)} · PnL <span class="${(f.pnl||0)>=0?'text-win':'text-crimson'}">${fmtPnL(f.pnl || 0)}</span></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-fr-tip="${safeName}" class="px-2.5 py-1 rounded bg-win/15 hover:bg-win/25 text-win font-bold text-[11px] transition">Tip</button>
+                  <button type="button" data-fr-rm="${f._idx}" class="px-2 py-1 rounded bg-obsidian-800 hover:bg-crimson/20 text-ink-subtle hover:text-crimson font-bold text-[11px] transition">Remove</button>
+                </div>
+              </div>`;
+          }).join('');
+          rEl.querySelectorAll('[data-fr-prof]').forEach(b => b.addEventListener('click', () => window.openPlayerProfile(b.dataset.frProf)));
+          rEl.querySelectorAll('[data-fr-tip]').forEach(b => b.addEventListener('click', () => window.openQuickTip?.(b.dataset.frTip)));
+          rEl.querySelectorAll('[data-fr-rm]').forEach(b => b.addEventListener('click', async () => {
+            const idx = +b.dataset.frRm;
+            const target = state.friends[idx];
+            if (!target) return;
+            const ok = await window.spadeConfirm({
+              title: 'Remove Friend',
+              message: `Remove ${target.name} from your friends list?`,
+              confirmText: 'Remove',
+              danger: true
+            });
+            if (!ok) return;
+            state.friends.splice(idx, 1);
+            saveState(); updateBalanceUI(); renderFriendsView();
+            if (typeof window.refreshSocialSuite === 'function') window.refreshSocialSuite();
+            toast(`Removed ${target.name}`, 'info');
+          }));
+        }
+      }
+      if (typeof window.refreshSocialSuite === 'function') window.refreshSocialSuite();
     }
 
     const desk=id=>document.getElementById(id), motionOS=matchMedia('(prefers-reduced-motion: reduce)'), quietMotion={get matches(){return motionOS.matches || document.documentElement.classList.contains('less-motion')}};
@@ -7700,7 +7749,7 @@ main section:not(.hidden) {
       const pin=desk(locked?'new-vault-pin':'sf-vault-pin').value.trim();
       if(!remove&&(pin.length<4||pin.length>8))return toast('Use 4–8 characters for the new vault PIN.','err');
       if(locked&&!vaultUnlock('sf-vault-pin'))return;
-      if(remove&&(!locked||!confirm('Remove the vault PIN? Withdrawals will no longer require it.')))return;
+      if(remove&&(!locked||!await window.spadeConfirm({title:'Remove Vault PIN',message:'Withdrawals will no longer require a PIN.',confirmText:'Remove PIN',danger:true})))return;
       state.vaultPinHash=remove?'':simpleHash(pin);
       syncVaultControls();saveState();
       if(await flushProfile())toast(remove?'Vault PIN removed.':'Vault PIN saved.','info');
@@ -8119,7 +8168,7 @@ main section:not(.hidden) {
         toast(`Sold ${soldCnt} duplicates (+$${fmtMoney(sold)})`, 'win');
       });
 
-      document.getElementById('clear-history-btn').addEventListener('click', () => { if(!state.history.length || !confirm('Clear all saved rounds and their receipts on this device? Account totals will stay unchanged.'))return;
+      document.getElementById('clear-history-btn').addEventListener('click', async () => { if(!state.history.length || !await window.spadeConfirm({title:'Clear Round History',message:'Clear all saved rounds and receipts on this device? Account totals stay unchanged.',confirmText:'Clear History',danger:true}))return;
         state.history=[];replayRows=[];paintStrip();paintShared();resetLog();
         document.getElementById('history-filter').innerHTML = '<option value="all">All Games</option>'; saveState(); renderHistory(); });
 
@@ -8316,7 +8365,7 @@ main section:not(.hidden) {
         if (!staffAccess() || !fbConnected) return;
         const targetUid = document.getElementById('adm-target-sel').value;
         if (targetUid === OWNER_USERNAME) { toast('Cannot delete Owner account.', 'err'); return; }
-        if (!targetUid || targetUid===state.uid || !confirm('Permanently delete account '+targetUid+'?')) return;
+        if (!targetUid || targetUid===state.uid || !await window.spadeConfirm({title:'Delete Account',message:'Permanently delete account '+targetUid+'? This cannot be undone.',confirmText:'Delete Account',danger:true})) return;
         try {
         await changeRoomEntry('users/'+encodeURIComponent(targetUid),()=>null);window.logStaffAction('Deleted '+targetUid);
         toast(`Deleted ${targetUid}`, 'info');
@@ -8607,12 +8656,21 @@ main section:not(.hidden) {
       setInterval(syncDailyUI, 15000);
       window.addEventListener('refresh-clock',syncDailyUI);
 
-      // Direct Live Tip sender
+      // Direct Live Tip sender (friends list first, secondary username fallback)
       document.getElementById('live-tip-send-btn')?.addEventListener('click', async () => {
-        const field=desk('live-tip-amt');
-        if(await sendRoomTip(desk('live-tip-user').value,field.value.trim()))field.value='';
-
+        const field = desk('live-tip-amt');
+        const customUser = (desk('live-tip-username')?.value || '').trim();
+        const target = customUser || desk('live-tip-user')?.value || '';
+        if (!target) { toast('Choose a friend or enter a username.', 'err'); return; }
+        if (await sendRoomTip(target, field.value.trim())) {
+          field.value = '';
+          if (desk('live-tip-username')) desk('live-tip-username').value = '';
+        }
       });
+      document.querySelectorAll('[data-tipq]').forEach(b => b.addEventListener('click', () => {
+        const amt = desk('live-tip-amt');
+        if (amt) { amt.value = b.dataset.tipq; amt.focus(); }
+      }));
 
       // Staff Panel Audit Log & Room Settings
       window.logStaffAction = function(action) {
@@ -8723,7 +8781,7 @@ main section:not(.hidden) {
           if (!entries.length) { box.innerHTML = ''; return; }
           box.innerHTML = entries.map(([k, t]) => `
             <div class="bg-obsidian-950 border border-amber-500/40 rounded p-2 flex items-center justify-between gap-2 text-[10px]">
-              <span class="truncate text-white"><strong>${escapeHTML(t.from)}</strong> offers <strong>${escapeHTML(t.item.name)}</strong> for <strong class="text-win">$${fmtMoney(t.ask)}</strong></span>
+              <span class="truncate text-white"><button type="button" onclick="window.openPlayerProfile('${escapeHTML(t.from)}')" class="font-bold text-white hover:text-win hover:underline">${escapeHTML(t.from)}</button> offers <strong>${escapeHTML(t.item.name)}</strong> for <strong class="text-win">$${fmtMoney(t.ask)}</strong></span>
               <div class="flex gap-1 shrink-0">
                 <button data-tr-acc="${escapeHTML(k)}" class="px-2 py-0.5 rounded bg-win/20 text-win font-bold">Accept</button>
                 <button ${t.returned?'hidden':''} data-tr-dec="${escapeHTML(k)}" class="px-2 py-0.5 rounded bg-crimson/20 text-crimson font-bold">Decline</button>
@@ -8759,7 +8817,7 @@ main section:not(.hidden) {
       // Weekly Race Auto-Payout (Staff / Owner)
       document.getElementById('adm-race-payout-btn')?.addEventListener('click', async () => {
         if (!staffAccess() || !fbConnected) return;
-        if (!confirm('End the race and pay the three highest ranked players?')) return;
+        if (!await window.spadeConfirm({title:'End Weekly Race',message:'End the race now and pay the top three ranked players?',confirmText:'End & Pay Out'})) return;
         try {
           const res = await fbFetch(`${fbBase()}/users.json`);
           const data = await res.json();
@@ -10378,8 +10436,8 @@ main section:not(.hidden) {
           `<button type="button" data-pfemb="${e}" class="w-8 h-8 rounded-md bg-obsidian-950 border ${state.emblem === e ? 'border-crimson text-white' : 'border-obsidian-600 text-ink-muted hover:text-white'} font-bold text-sm transition">${e}</button>`
         ).join('');
         embWrap.querySelectorAll('[data-pfemb]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if(state.pfp&&!confirm('Replace your profile picture with this emblem?'))return;
+          btn.addEventListener('click', async () => {
+            if(state.pfp&&!await window.spadeConfirm({title:'Replace Profile Picture',message:'Replace your uploaded photo with this emblem?',confirmText:'Replace'}))return;
             state.emblem = btn.dataset.pfemb;
             state.pfp = '';
           state.photoVersion=Date.now();
@@ -10642,8 +10700,7 @@ main section:not(.hidden) {
         catch (_) { toast(url, 'info'); }
       });
       document.getElementById('pf-tip-btn')?.addEventListener('click', () => {
-        if (typeof navigate === 'function') navigate('friends');
-        toast(`Open Direct Tip to send cash to ${currentTargetName}`, 'info');
+        if (window.openQuickTip) window.openQuickTip(currentTargetName);
       });
       document.getElementById('pf-mute-btn')?.addEventListener('click', async () => {
         if(!staffAccess())return;
@@ -11960,6 +12017,444 @@ main section:not(.hidden) {
       });
       setInterval(autoPruneRoom, 60 * 60 * 1000);
     })();
+  </script>
+
+
+  <!-- IN-SITE CONFIRM DIALOG (replaces all browser confirm/alert/prompt) -->
+  <div id="spade-confirm-modal" class="hidden fixed inset-0 z-[120] bg-black/75 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <div class="w-full max-w-sm rounded-xl bg-obsidian-850 border border-obsidian-600 p-5 space-y-4 shadow-2xl">
+      <div class="space-y-1">
+        <h3 id="sc-title" class="text-base font-black text-white">Confirm Action</h3>
+        <p id="sc-msg" class="text-xs text-ink-muted leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="sc-cancel-btn" type="button" class="btn-secondary px-4 py-2 rounded-md text-xs font-bold">Cancel</button>
+        <button id="sc-ok-btn" type="button" class="btn-primary px-4 py-2 rounded-md text-xs font-extrabold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-SITE QUICK TIP MODAL -->
+  <div id="quick-tip-modal" class="hidden fixed inset-0 z-[115] bg-black/75 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qt-title">
+    <div class="w-full max-w-sm rounded-xl bg-obsidian-850 border border-obsidian-600 p-5 space-y-3 shadow-2xl text-xs">
+      <div class="flex items-center justify-between">
+        <h3 id="qt-title" class="text-base font-black text-white">Send Live Tip</h3>
+        <button id="qt-close-btn" type="button" class="p-1 rounded text-ink-subtle hover:text-white hover:bg-obsidian-700" aria-label="Close">×</button>
+      </div>
+      <div class="space-y-2">
+        <div>
+          <label for="qt-friend-sel" class="block text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1">Friend</label>
+          <select id="qt-friend-sel" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-2.5 py-2 font-bold text-white"></select>
+        </div>
+        <div>
+          <label for="qt-user-input" class="block text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1">Or Username (secondary)</label>
+          <input id="qt-user-input" type="text" maxlength="20" placeholder="Enter username..." autocomplete="off" class="w-full bg-obsidian-950 border border-obsidian-600 focus:border-win rounded-md px-2.5 py-2 font-semibold text-white focus:outline-none" />
+        </div>
+        <div>
+          <label for="qt-amt-input" class="block text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1">Amount ($)</label>
+          <input id="qt-amt-input" type="number" min="0.01" step="0.01" placeholder="10.00" class="w-full bg-obsidian-950 border border-obsidian-600 focus:border-win rounded-md px-2.5 py-2 font-bold text-white tabular focus:outline-none" />
+          <div class="grid grid-cols-5 gap-1 mt-1.5">
+            <button type="button" data-qtq="5" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win font-bold text-ink-muted hover:text-white">$5</button>
+            <button type="button" data-qtq="10" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win font-bold text-ink-muted hover:text-white">$10</button>
+            <button type="button" data-qtq="25" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win font-bold text-ink-muted hover:text-white">$25</button>
+            <button type="button" data-qtq="50" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win font-bold text-ink-muted hover:text-white">$50</button>
+            <button type="button" data-qtq="100" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win font-bold text-ink-muted hover:text-white">$100</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="qt-cancel-btn" type="button" class="btn-secondary px-4 py-2 rounded-md font-bold">Cancel</button>
+        <button id="qt-send-btn" type="button" class="btn-cashout px-5 py-2 rounded-md font-extrabold">Send Tip</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    // 1. Promise-based in-site confirmation dialog (zero native browser dialogs)
+    window.spadeConfirm = function({ title = 'Confirm', message = '', confirmText = 'Confirm', cancelText = 'Cancel', danger = false } = {}) {
+      return new Promise(resolve => {
+        const modal = document.getElementById('spade-confirm-modal');
+        const tEl = document.getElementById('sc-title');
+        const mEl = document.getElementById('sc-msg');
+        const okBtn = document.getElementById('sc-ok-btn');
+        const cnBtn = document.getElementById('sc-cancel-btn');
+        if (!modal || !okBtn || !cnBtn) { resolve(true); return; }
+        tEl.textContent = title;
+        mEl.textContent = message;
+        okBtn.textContent = confirmText;
+        cnBtn.textContent = cancelText;
+        okBtn.className = danger
+          ? 'btn-primary px-4 py-2 rounded-md text-xs font-extrabold'
+          : 'btn-cashout px-4 py-2 rounded-md text-xs font-extrabold';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        const finish = val => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          okBtn.onclick = cnBtn.onclick = modal.onclick = null;
+          window.removeEventListener('keydown', onKey);
+          resolve(val);
+        };
+        const onKey = e => { if (e.key === 'Escape') finish(false); };
+        okBtn.onclick = () => finish(true);
+        cnBtn.onclick = () => finish(false);
+        modal.onclick = e => { if (e.target === modal) finish(false); };
+        window.addEventListener('keydown', onKey);
+        setTimeout(() => okBtn.focus(), 20);
+      });
+    };
+
+    // 2. Quick Tip modal (friends list primary, username secondary)
+    const qtModal = document.getElementById('quick-tip-modal');
+    const qtSel = document.getElementById('qt-friend-sel');
+    const qtUser = document.getElementById('qt-user-input');
+    const qtAmt = document.getElementById('qt-amt-input');
+    const closeQT = () => { if (!qtModal) return; qtModal.classList.add('hidden'); qtModal.classList.remove('flex'); };
+
+    window.openQuickTip = function(preselectName = '') {
+      if (!qtModal) return;
+      const friends = Array.isArray(state.friends) ? state.friends : [];
+      qtSel.innerHTML = friends.length
+        ? friends.map(f => {
+            const uid = f.uid || String(f.name || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
+            return `<option value="${escapeHTML(uid)}">${escapeHTML(f.name)}${f.online ? ' (Online)' : ''}</option>`;
+          }).join('')
+        : '<option value="">No friends added yet</option>';
+      qtUser.value = '';
+      qtAmt.value = '';
+      if (preselectName) {
+        const lower = String(preselectName).toLowerCase().replace(/[^a-z0-9_]/g, '');
+        if ([...qtSel.options].some(o => o.value === lower)) {
+          qtSel.value = lower;
+        } else {
+          qtUser.value = preselectName;
+        }
+      }
+      qtModal.classList.remove('hidden');
+      qtModal.classList.add('flex');
+      setTimeout(() => qtAmt.focus(), 30);
+    };
+    document.getElementById('qt-close-btn')?.addEventListener('click', closeQT);
+    document.getElementById('qt-cancel-btn')?.addEventListener('click', closeQT);
+    qtModal?.addEventListener('click', e => { if (e.target === qtModal) closeQT(); });
+    document.querySelectorAll('[data-qtq]').forEach(b => b.addEventListener('click', () => { qtAmt.value = b.dataset.qtq; qtAmt.focus(); }));
+    document.getElementById('qt-send-btn')?.addEventListener('click', async () => {
+      const target = (qtUser.value || '').trim() || qtSel.value || '';
+      if (!target) { toast('Choose a friend or enter a username.', 'err'); return; }
+      const ok = await sendRoomTip(target, (qtAmt.value || '').trim());
+      if (ok) closeQT();
+    });
+
+    // 3. Social Suite Tabs + Firebase Friend Requests + Room Directory
+    const safeUid = s => String(s || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+    let incomingReqs = {};
+    let outgoingReqs = {};
+    let roomUsersCache = {};
+    let activeSocialTab = 'friends';
+
+    function setSocialTab(tab) {
+      activeSocialTab = tab;
+      document.querySelectorAll('#social-tabs [data-stab]').forEach(b => {
+        const on = b.dataset.stab === tab;
+        b.setAttribute('aria-pressed', String(on));
+        b.className = `py-2 rounded-md flex items-center justify-center gap-1.5 transition ${on ? 'bg-obsidian-700 text-white' : 'text-ink-muted hover:text-white'}`;
+      });
+      document.querySelectorAll('#view-friends [data-spane]').forEach(p => {
+        p.classList.toggle('hidden', p.dataset.spane !== tab);
+      });
+      if (tab === 'party' || tab === 'requests' || tab === 'friends') syncSocialData();
+    }
+    document.querySelectorAll('#social-tabs [data-stab]').forEach(b => b.addEventListener('click', () => {
+      if (typeof sfx === 'object') sfx.click?.();
+      setSocialTab(b.dataset.stab);
+    }));
+
+    function updateBadges() {
+      const inCount = Object.keys(incomingReqs).length;
+      const reqBadge = document.getElementById('fr-req-badge');
+      if (reqBadge) {
+        reqBadge.textContent = inCount;
+        reqBadge.classList.toggle('hidden', inCount === 0);
+      }
+      const inCountEl = document.getElementById('fr-in-count');
+      if (inCountEl) inCountEl.textContent = inCount;
+      const outCountEl = document.getElementById('fr-out-count');
+      if (outCountEl) outCountEl.textContent = Object.keys(outgoingReqs).length;
+      const sideBadge = document.getElementById('sidebar-friends-badge');
+      if (sideBadge) {
+        const fLen = (state.friends || []).length;
+        sideBadge.textContent = inCount > 0 ? `${fLen} (+${inCount})` : String(fLen);
+      }
+    }
+
+    function ensureFriendInState(uid, name, info = {}) {
+      if (!Array.isArray(state.friends)) state.friends = [];
+      const existing = state.friends.find(f => safeUid(f.uid || f.name) === uid);
+      const online = info.lastSeen ? (Date.now() - info.lastSeen < 120000) : !!existing?.online;
+      if (existing) {
+        existing.name = name || existing.name;
+        existing.uid = uid;
+        existing.online = online;
+        if (info.level) existing.lvl = info.level;
+        if (typeof info.wagered === 'number') existing.wagered = info.wagered;
+        if (typeof info.profit === 'number') existing.pnl = info.profit;
+        if (info.crewTag) existing.crewTag = info.crewTag;
+      } else {
+        state.friends.push({
+          uid,
+          name: name || uid,
+          online,
+          lvl: info.level || 1,
+          wagered: info.wagered || 0,
+          pnl: info.profit || 0,
+          crewTag: info.crewTag || ''
+        });
+      }
+    }
+
+    window.sendFriendRequest = async function(targetName) {
+      if (!fbConnected || !state.uid) return toast('Connecting to live room — try again in a second.', 'err');
+      const toUid = safeUid(targetName);
+      if (!toUid || toUid.length < 2) return toast('Enter a valid username.', 'err');
+      if (toUid === state.uid) return toast('You cannot add yourself.', 'err');
+      if ((state.friends || []).some(f => safeUid(f.uid || f.name) === toUid)) {
+        return toast(`${targetName} is already on your friends list.`, 'info');
+      }
+      try {
+        const uRes = await fbFetch(`${fbBase()}/users/${encodeURIComponent(toUid)}.json`);
+        const uData = await uRes.json();
+        if (!uData || !uData.uid) return toast('Player not found. Check the username.', 'err');
+        const displayName = uData.username || targetName;
+        // If they already sent us a request, accept it immediately!
+        if (incomingReqs[toUid]) {
+          await acceptFriendRequest(toUid, displayName, uData);
+          return;
+        }
+        await fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(toUid)}/${encodeURIComponent(state.uid)}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fromUid: state.uid, fromName: state.username, ts: Date.now() })
+        });
+        outgoingReqs[toUid] = { toUid, toName: displayName, ts: Date.now() };
+        try {
+          await fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(state.uid)}/${encodeURIComponent(toUid)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ toUid, toName: displayName, ts: Date.now() })
+          });
+        } catch (_) {}
+        toast(`Friend request sent to ${displayName}!`, 'win');
+        renderSocialLists();
+        updateProfileFriendButton();
+      } catch (_) {
+        toast('Could not send friend request.', 'err');
+      }
+    };
+
+    async function acceptFriendRequest(fromUid, fromName, uData) {
+      try {
+        const info = uData || roomUsersCache[fromUid] || {};
+        ensureFriendInState(fromUid, fromName || info.username || fromUid, info);
+        saveState();
+        delete incomingReqs[fromUid];
+        await fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(state.uid)}/${encodeURIComponent(fromUid)}.json`, { method: 'DELETE' });
+        await fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(fromUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
+        await fbFetch(`${fbBase()}/friends/${encodeURIComponent(state.uid)}/${encodeURIComponent(fromUid)}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ uid: fromUid, name: fromName || info.username || fromUid, ts: Date.now() })
+        }).catch(() => {});
+        await fbFetch(`${fbBase()}/friends/${encodeURIComponent(fromUid)}/${encodeURIComponent(state.uid)}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ uid: state.uid, name: state.username, ts: Date.now() })
+        }).catch(() => {});
+        toast(`You and ${fromName || fromUid} are now friends!`, 'win');
+        if (typeof sfx === 'object') sfx.win?.();
+        renderFriendsView();
+        renderSocialLists();
+        updateProfileFriendButton();
+      } catch (_) {
+        toast('Could not accept request.', 'err');
+      }
+    }
+
+    async function declineFriendRequest(fromUid) {
+      try {
+        delete incomingReqs[fromUid];
+        await fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(state.uid)}/${encodeURIComponent(fromUid)}.json`, { method: 'DELETE' });
+        await fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(fromUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
+        renderSocialLists();
+        toast('Request declined.', 'info');
+      } catch (_) {}
+    }
+
+    async function cancelSentRequest(toUid) {
+      try {
+        delete outgoingReqs[toUid];
+        await fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(state.uid)}/${encodeURIComponent(toUid)}.json`, { method: 'DELETE' });
+        await fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(toUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
+        renderSocialLists();
+        updateProfileFriendButton();
+        toast('Request canceled.', 'info');
+      } catch (_) {}
+    }
+
+    function renderSocialLists() {
+      updateBadges();
+      const inBox = document.getElementById('fr-in-list');
+      if (inBox) {
+        const rows = Object.values(incomingReqs || {});
+        inBox.innerHTML = rows.length ? rows.map(r => {
+          const nm = escapeHTML(r.fromName || r.fromUid);
+          return `<div class="flex items-center justify-between gap-2 bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2">
+            <button type="button" data-soc-prof="${nm}" class="font-bold text-white hover:text-win hover:underline truncate">${nm}</button>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" data-req-acc="${escapeHTML(r.fromUid)}" data-req-name="${nm}" class="px-2.5 py-1 rounded bg-win/20 hover:bg-win/30 text-win font-bold text-[11px]">Accept</button>
+              <button type="button" data-req-dec="${escapeHTML(r.fromUid)}" class="px-2.5 py-1 rounded bg-crimson/20 hover:bg-crimson/30 text-crimson font-bold text-[11px]">Decline</button>
+            </div>
+          </div>`;
+        }).join('') : '<div class="py-5 text-center text-ink-subtle">No incoming requests.</div>';
+        inBox.querySelectorAll('[data-soc-prof]').forEach(b => b.addEventListener('click', () => window.openPlayerProfile(b.dataset.socProf)));
+        inBox.querySelectorAll('[data-req-acc]').forEach(b => b.addEventListener('click', () => acceptFriendRequest(b.dataset.reqAcc, b.dataset.reqName)));
+        inBox.querySelectorAll('[data-req-dec]').forEach(b => b.addEventListener('click', () => declineFriendRequest(b.dataset.reqDec)));
+      }
+      const outBox = document.getElementById('fr-out-list');
+      if (outBox) {
+        const rows = Object.values(outgoingReqs || {});
+        outBox.innerHTML = rows.length ? rows.map(r => {
+          const nm = escapeHTML(r.toName || r.toUid);
+          return `<div class="flex items-center justify-between gap-2 bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2">
+            <button type="button" data-soc-prof="${nm}" class="font-bold text-white hover:text-win hover:underline truncate">${nm}</button>
+            <button type="button" data-req-can="${escapeHTML(r.toUid)}" class="px-2.5 py-1 rounded bg-obsidian-800 hover:bg-crimson/20 text-ink-subtle hover:text-crimson font-bold text-[11px]">Cancel</button>
+          </div>`;
+        }).join('') : '<div class="py-5 text-center text-ink-subtle">No pending sent requests.</div>';
+        outBox.querySelectorAll('[data-soc-prof]').forEach(b => b.addEventListener('click', () => window.openPlayerProfile(b.dataset.socProf)));
+        outBox.querySelectorAll('[data-req-can]').forEach(b => b.addEventListener('click', () => cancelSentRequest(b.dataset.reqCan)));
+      }
+      const roomBox = document.getElementById('social-room-list');
+      const roomCount = document.getElementById('social-room-count');
+      if (roomBox) {
+        const users = Object.values(roomUsersCache || {}).filter(u => u && u.uid && u.uid !== state.uid);
+        users.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+        if (roomCount) roomCount.textContent = users.length;
+        roomBox.innerHTML = users.length ? users.map(u => {
+          const online = u.lastSeen && (Date.now() - u.lastSeen < 120000);
+          const isFr = (state.friends || []).some(f => safeUid(f.uid || f.name) === safeUid(u.uid));
+          const isOut = !!outgoingReqs[safeUid(u.uid)];
+          const nm = escapeHTML(u.username || u.uid);
+          return `<div class="flex items-center justify-between gap-2 bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full shrink-0 ${online ? 'bg-win' : 'bg-ink-subtle'}"></span>
+              <button type="button" data-soc-prof="${nm}" class="font-bold text-white hover:text-win hover:underline truncate">${nm}</button>
+              <span class="text-[10px] text-ink-subtle">LVL ${u.level || 1}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-soc-tip="${nm}" class="px-2 py-0.5 rounded bg-obsidian-800 hover:bg-win/20 text-ink-muted hover:text-win font-bold text-[10px]">Tip</button>
+              ${isFr ? '<span class="px-2 py-0.5 rounded bg-win/15 text-win font-bold text-[10px]">Friend</span>'
+                : isOut ? '<span class="px-2 py-0.5 rounded bg-obsidian-800 text-ink-subtle font-bold text-[10px]">Pending</span>'
+                : `<button type="button" data-soc-add="${nm}" class="px-2 py-0.5 rounded bg-win/15 hover:bg-win/25 text-win font-bold text-[10px]">+ Add</button>`}
+            </div>
+          </div>`;
+        }).join('') : '<div class="py-5 text-center text-ink-subtle">No other players found in room yet.</div>';
+        roomBox.querySelectorAll('[data-soc-prof]').forEach(b => b.addEventListener('click', () => window.openPlayerProfile(b.dataset.socProf)));
+        roomBox.querySelectorAll('[data-soc-tip]').forEach(b => b.addEventListener('click', () => window.openQuickTip(b.dataset.socTip)));
+        roomBox.querySelectorAll('[data-soc-add]').forEach(b => b.addEventListener('click', () => window.sendFriendRequest(b.dataset.socAdd)));
+      }
+    }
+
+    async function syncSocialData() {
+      if (!fbConnected || !state.uid || signingOut) return;
+      try {
+        const [inR, outR, frR, usR] = await Promise.all([
+          fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(state.uid)}.json`).then(r => r.json()).catch(() => null),
+          fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(state.uid)}.json`).then(r => r.json()).catch(() => null),
+          fbFetch(`${fbBase()}/friends/${encodeURIComponent(state.uid)}.json`).then(r => r.json()).catch(() => null),
+          fbFetch(`${fbBase()}/users.json`).then(r => r.json()).catch(() => null)
+        ]);
+        incomingReqs = (inR && typeof inR === 'object') ? inR : {};
+        outgoingReqs = (outR && typeof outR === 'object') ? outR : {};
+        roomUsersCache = (usR && typeof usR === 'object') ? usR : {};
+        if (frR && typeof frR === 'object') {
+          for (const [k, v] of Object.entries(frR)) {
+            const uid = safeUid(v?.uid || k);
+            if (uid && uid !== state.uid) ensureFriendInState(uid, v?.name || roomUsersCache[uid]?.username || uid, roomUsersCache[uid] || {});
+          }
+        }
+        // Refresh live stats/online flags for existing friends
+        for (const f of (state.friends || [])) {
+          const uid = safeUid(f.uid || f.name);
+          const u = roomUsersCache[uid];
+          if (u) {
+            f.online = !!(u.lastSeen && (Date.now() - u.lastSeen < 120000));
+            if (u.level) f.lvl = u.level;
+            if (typeof u.wagered === 'number') f.wagered = u.wagered;
+            if (typeof u.profit === 'number') f.pnl = u.profit;
+            if (u.crewTag) f.crewTag = u.crewTag;
+          }
+        }
+        renderSocialLists();
+        updateProfileFriendButton();
+        if (currentView === 'friends' && activeSocialTab === 'friends') renderFriendsView();
+      } catch (_) {}
+    }
+
+    function updateProfileFriendButton() {
+      const btn = document.getElementById('pf-friend-btn');
+      if (!btn) return;
+      const target = (window._activeProfileUser || '').trim();
+      const targetUid = safeUid(target);
+      if (!target || !state.uid || targetUid === state.uid) { btn.classList.add('hidden'); return; }
+      btn.classList.remove('hidden');
+      const isFr = (state.friends || []).some(f => safeUid(f.uid || f.name) === targetUid);
+      const isIn = !!incomingReqs[targetUid];
+      const isOut = !!outgoingReqs[targetUid];
+      if (isFr) {
+        btn.textContent = 'Friends ✓';
+        btn.className = 'px-3 py-1.5 rounded-md bg-win/15 border border-win/40 text-xs font-bold text-win transition';
+        btn.onclick = async () => {
+          const ok = await window.spadeConfirm({ title: 'Remove Friend', message: `Remove ${target} from your friends list?`, confirmText: 'Remove', danger: true });
+          if (!ok) return;
+          state.friends = (state.friends || []).filter(f => safeUid(f.uid || f.name) !== targetUid);
+          saveState();
+          updateProfileFriendButton();
+          toast(`Removed ${target}`, 'info');
+        };
+      } else if (isIn) {
+        btn.textContent = 'Accept Request';
+        btn.className = 'px-3 py-1.5 rounded-md bg-win text-obsidian-950 text-xs font-extrabold transition';
+        btn.onclick = () => acceptFriendRequest(targetUid, target);
+      } else if (isOut) {
+        btn.textContent = 'Request Sent';
+        btn.className = 'px-3 py-1.5 rounded-md bg-obsidian-800 border border-obsidian-600 text-xs font-bold text-ink-muted transition';
+        btn.onclick = () => cancelSentRequest(targetUid);
+      } else {
+        btn.textContent = 'Add Friend';
+        btn.className = 'px-3 py-1.5 rounded-md bg-obsidian-800 border border-obsidian-600 hover:border-win text-xs font-bold text-white transition';
+        btn.onclick = () => window.sendFriendRequest(target);
+      }
+    }
+
+    document.getElementById('fr-add-btn')?.addEventListener('click', () => {
+      const inp = document.getElementById('fr-add-input');
+      const val = (inp?.value || '').trim();
+      if (!val) { toast('Enter a username first.', 'err'); return; }
+      window.sendFriendRequest(val);
+      inp.value = '';
+    });
+    document.getElementById('fr-add-input')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('fr-add-btn')?.click();
+    });
+
+    window.refreshSocialSuite = renderSocialLists;
+    const origRenderProfile = window.renderProfilePage;
+    if (typeof origRenderProfile === 'function') {
+      window.renderProfilePage = async function(uname) {
+        await origRenderProfile(uname);
+        updateProfileFriendButton();
+      };
+    }
+    window.addEventListener('spade-roster', syncSocialData);
+    setTimeout(syncSocialData, 2000);
+    setInterval(syncSocialData, 18000);
+  })();
   </script>
 
 </body>
