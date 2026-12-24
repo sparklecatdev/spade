@@ -1031,9 +1031,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,.game-search:focus
       line-height: 1.3; white-space: nowrap;
     }
     .pf-badge-pill svg { width: 12px; height: 12px; flex-shrink: 0; }
+    #pf-tabs { position: relative; z-index: 2; }
     .pf-tab-btn {
       padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700;
-      color: #8b94a3; transition: background .15s, color .15s;
+      color: #8b94a3; cursor: pointer; position: relative; transition: background .15s, color .15s;
     }
     .pf-tab-btn:hover { color: #ffffff; }
     .pf-tab-btn.active { background: #21252b; color: #ffffff; }
@@ -3652,7 +3653,7 @@ main section:not(.hidden) {
     }
     function renderRaceView(){
       const entries = state.realOnlyMode
-        ? (state.friends || []).map(f => ({ name: (f.crewTag ? '[' + f.crewTag + '] ' : '') + f.name, lvl: f.lvl || 1, wagered: f.wagered || 0, isYou: false }))
+        ? (window.roomPlayers || []).map(f => ({ name: (f.crewTag ? '[' + f.crewTag + '] ' : '') + f.name, lvl: f.lvl || 1, wagered: f.wagered || 0, isYou: false }))
         : RIVAL_PLAYERS.map(p => ({ ...p, isYou: false }));
       entries.push({ name: (state.crewTag ? '[' + state.crewTag + '] ' : '') + state.username, lvl: state.level, wagered: state.wagered, isYou: true });
       entries.sort((a, b) => b.wagered - a.wagered);
@@ -7199,13 +7200,15 @@ main section:not(.hidden) {
           const pData = await pRes.json();
           if (pData === null || typeof pData === 'object') {
             const list = Object.values(pData || {}).sort((a,b)=>(b?.ts||0)-(a?.ts||0)).filter(p => p && typeof p.name === 'string' && p.name && (p.uid ? p.uid !== state.uid : p.name !== state.username));
-            state.friends = list.filter((f,i)=> !f.uid || list.findIndex(p=>p.uid===f.uid)===i);
+            window.roomPlayers = list.filter((f,i)=> !f.uid || list.findIndex(p=>p.uid===f.uid)===i);
             window.dispatchEvent(new Event('room-presence'));
             if(activeHistoryTab==="all" || activeHistoryTab==="high") renderHistory();
             if (currentView==='friends') window.dispatchEvent(new Event('spade-roster'));
-
-            const sfb = document.getElementById('sidebar-friends-badge');
-            if (sfb) sfb.textContent = state.friends.length || '';
+            if (typeof window.refreshSocialSuite === 'function') window.refreshSocialSuite();
+            else {
+              const sfb = document.getElementById('sidebar-friends-badge');
+              if (sfb) sfb.textContent = (state.friends || []).length || '';
+            }
             if (currentView === 'friends') renderFriendsView();
             if (currentView === 'race') renderRaceView();
           }
@@ -7394,7 +7397,12 @@ main section:not(.hidden) {
               danger: true
             });
             if (!ok) return;
+            const rmUid = String(target.uid || target.name || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
             state.friends.splice(idx, 1);
+            if (fbConnected && state.uid && rmUid) {
+              fbFetch(`${fbBase()}/friends/${encodeURIComponent(state.uid)}/${encodeURIComponent(rmUid)}.json`, { method: 'DELETE' }).catch(() => {});
+              fbFetch(`${fbBase()}/friends/${encodeURIComponent(rmUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
+            }
             saveState(); updateBalanceUI(); renderFriendsView();
             if (typeof window.refreshSocialSuite === 'function') window.refreshSocialSuite();
             toast(`Removed ${target.name}`, 'info');
@@ -7444,7 +7452,7 @@ main section:not(.hidden) {
     function readLedger(){
       const items=state.history.map((h,i)=>({...h,index:i,user:state.username||'You'}));
       if(['all','high'].includes(activeHistoryTab)){
-        for(const p of state.friends||[]){
+        for(const p of window.roomPlayers||[]){
           if(!Array.isArray(p?.recentBets)||typeof p.name!=='string'||p.uid===state.uid||p.name===state.username) continue;
           for(const r of p.recentBets.slice(0,10)){
             if(!r || (!GAMES.some(g=>g.name===r.game)&&!['Shared Crash','Shared Roulette','Live Case Battle'].includes(r.game))||![r.payout,r.mult,r.bet,r.ts].every(v=>Number.isFinite(v)&&v>=0)||r.ts>Date.now()+60000||Date.now()-r.ts>86400000) continue;
@@ -8247,28 +8255,75 @@ main section:not(.hidden) {
       });
       syncPartyUI();
 
+      async function deleteAdminUser(key, label) {
+        if (!staffAccess() || !fbConnected || !key) return;
+        const kLow = String(key).toLowerCase();
+        if (kLow === OWNER_USERNAME) { toast('Cannot delete Owner account.', 'err'); return; }
+        if (kLow === String(state.uid || '').toLowerCase()) { toast('Cannot delete your own account.', 'err'); return; }
+        const ok = await window.spadeConfirm({
+          title: 'Delete Account',
+          message: `Permanently delete ${label || key} (key: ${key}) from Users and Room Players? This cannot be undone.`,
+          confirmText: 'Delete Account',
+          danger: true
+        });
+        if (!ok) return;
+        try {
+          const delUser = await fbFetch(`${fbBase()}/users/${encodeURIComponent(key)}.json`, { method: 'DELETE' });
+          if (!delUser.ok) throw new Error('HTTP ' + delUser.status);
+          // Also remove matching ghost entry from /players so it disappears everywhere immediately
+          await fbFetch(`${fbBase()}/players/${encodeURIComponent(key)}.json`, { method: 'DELETE' }).catch(() => {});
+          if (kLow !== key) {
+            await fbFetch(`${fbBase()}/players/${encodeURIComponent(kLow)}.json`, { method: 'DELETE' }).catch(() => {});
+          }
+          window.logStaffAction('Deleted ' + key);
+          toast(`Deleted ${label || key}`, 'win');
+          window.renderAdminPanel();
+        } catch (err) {
+          toast('Account deletion failed: ' + (err?.message || 'network error'), 'err');
+        }
+      }
+
       window.renderAdminPanel = async function() {
         if (!staffAccess()) return;
         const sel = document.getElementById('adm-target-sel');
         const body = document.getElementById('adm-users-body');
-        let users = [{ uid: state.uid, username: state.username, balance: state.balance, wagered: state.wagered, banned: false }];
+        let users = [{ _key: state.uid, uid: state.uid, username: state.username, balance: state.balance, wagered: state.wagered, banned: false }];
         if (fbConnected) {
           try {
-            const res = await fetch(`${fbBase()}/users.json`);
+            const res = await fbFetch(`${fbBase()}/users.json`);
             const data = await res.json();
-            if (data && typeof data === 'object') users = Object.values(data).filter(Boolean);
+            if (data && typeof data === 'object') {
+              users = Object.entries(data)
+                .filter(([, u]) => u && typeof u === 'object')
+                .map(([k, u]) => ({ ...u, _key: k }));
+            }
           } catch (_) {}
         }
-        sel.innerHTML = users.map(u => `<option value="${escapeHTML(u.uid)}">${escapeHTML(u.username)} (${escapeHTML(u.uid)}) — $${fmtMoney(u.balance)}</option>`).join('');
-        body.innerHTML = users.map(u => `
+        sel.innerHTML = users.map(u => {
+          const key = u._key || u.uid || '';
+          const idLbl = u.uid ? u.uid : `${key} · no uid`;
+          return `<option value="${escapeHTML(key)}">${escapeHTML(u.username || key)} (${escapeHTML(idLbl)}) — $${fmtMoney(u.balance || 0)}</option>`;
+        }).join('');
+        body.innerHTML = users.map(u => {
+          const key = u._key || u.uid || '';
+          const isProtected = String(key).toLowerCase() === OWNER_USERNAME || String(key).toLowerCase() === String(state.uid || '').toLowerCase();
+          return `
           <tr>
-            <td class="px-4 py-2 font-mono text-amber-400 font-bold">${escapeHTML(u.uid)}</td>
-            <td class="px-4 py-2 font-bold text-white">${escapeHTML(u.username)}</td>
-            <td class="px-4 py-2 text-right font-bold text-win tabular">$${fmtMoney(u.balance)}</td>
-            <td class="px-4 py-2 text-right tabular text-ink-muted">$${fmtMoney(u.wagered)}</td>
-            <td class="px-4 py-2 text-right font-bold ${u.banned ? 'text-crimson' : 'text-win'}">${u.banned ? 'BANNED' : 'ACTIVE'}</td>
-          </tr>
-        `).join('');
+            <td class="px-4 py-2 font-mono text-amber-400 font-bold">${escapeHTML(u.uid || key)}${!u.uid ? ' <span class="text-[9px] text-crimson">(no uid)</span>' : ''}</td>
+            <td class="px-4 py-2 font-bold text-white">${escapeHTML(u.username || key)}</td>
+            <td class="px-4 py-2 text-right font-bold text-win tabular">$${fmtMoney(u.balance || 0)}</td>
+            <td class="px-4 py-2 text-right tabular text-ink-muted">$${fmtMoney(u.wagered || 0)}</td>
+            <td class="px-4 py-2 text-right font-bold ${u.banned ? 'text-crimson' : 'text-win'}">
+              <div class="inline-flex items-center gap-2 justify-end">
+                <span>${u.banned ? 'BANNED' : 'ACTIVE'}</span>
+                ${!isProtected ? `<button type="button" data-adm-del="${escapeHTML(key)}" data-adm-lbl="${escapeHTML(u.username || key)}" class="px-1.5 py-0.5 rounded bg-crimson/15 hover:bg-crimson/30 text-crimson text-[10px] font-bold">Del</button>` : ''}
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+        body.querySelectorAll('[data-adm-del]').forEach(b => b.addEventListener('click', () => {
+          deleteAdminUser(b.dataset.admDel, b.dataset.admLbl);
+        }));
         const mc = document.getElementById('adm-maint-chk');
         const mb = document.getElementById('adm-maxbet-input');
         if (mc) mc.checked = !!roomSettings.maintenance;
@@ -8361,16 +8416,11 @@ main section:not(.hidden) {
 
         } catch { toast('Could not read that account.', 'err'); }
       });
-      document.getElementById('adm-del-btn')?.addEventListener('click', async () => {
-        if (!staffAccess() || !fbConnected) return;
-        const targetUid = document.getElementById('adm-target-sel').value;
-        if (targetUid === OWNER_USERNAME) { toast('Cannot delete Owner account.', 'err'); return; }
-        if (!targetUid || targetUid===state.uid || !await window.spadeConfirm({title:'Delete Account',message:'Permanently delete account '+targetUid+'? This cannot be undone.',confirmText:'Delete Account',danger:true})) return;
-        try {
-        await changeRoomEntry('users/'+encodeURIComponent(targetUid),()=>null);window.logStaffAction('Deleted '+targetUid);
-        toast(`Deleted ${targetUid}`, 'info');
-        window.renderAdminPanel();
-        } catch { toast('Account deletion failed.', 'err'); }
+      document.getElementById('adm-del-btn')?.addEventListener('click', () => {
+        const sel = document.getElementById('adm-target-sel');
+        const key = sel?.value || '';
+        const lbl = sel?.selectedOptions?.[0]?.textContent?.split(' (')[0] || key;
+        deleteAdminUser(key, lbl);
       });
       document.getElementById('adm-ban-btn')?.addEventListener('click', async () => {
         if (!staffAccess() || !fbConnected) return;
@@ -8379,7 +8429,7 @@ main section:not(.hidden) {
         if (!targetUid || targetUid === OWNER_USERNAME) return;
         try {
           const old = await changeRoomEntry('users/'+encodeURIComponent(targetUid),u=>({...u,banned:!u.banned}));
-          toast(old.username + (old.banned ? ' unbanned.' : ' banned.'), 'info');
+          toast((old.username || targetUid) + (old.banned ? ' unbanned.' : ' banned.'), 'info');
           window.renderAdminPanel();
         } catch { toast('Could not update ban.', 'err'); }
 
@@ -8863,7 +8913,7 @@ main section:not(.hidden) {
         toast('Friend card code ready — send it to a friend!', 'win');
       });
       document.getElementById('fr-tip-create-btn')?.addEventListener('click', () => {
-        const amt = Math.round((parseFloat(document.getElementById('fr-tip-amt').value) || 0) * 100) / 100;
+        const amt = Math.round((parseFloat(document.getElementById('fr-tip-amt')?.value) || 0) * 100) / 100;
         if (amt <= 0 || !deductBet(amt, false)) return;
         const id = 'tip_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         showGeneratedCode(encodeSpade('SPADE-TIP:', { id, from: state.username, amt }));
@@ -8871,7 +8921,7 @@ main section:not(.hidden) {
         toast(`Created $${fmtMoney(amt)} tip check!`, 'win');
       });
       document.getElementById('fr-gift-create-btn')?.addEventListener('click', () => {
-        const val = document.getElementById('fr-gift-sel').value;
+        const val = document.getElementById('fr-gift-sel')?.value || '';
         if (val === '') { toast('No unlocked item selected', 'err'); return; }
         const idx = parseInt(val, 10);
         const item = state.inventory[idx];
@@ -8883,7 +8933,7 @@ main section:not(.hidden) {
         toast(`Created gift code for ${item.name}!`, 'win');
       });
       document.getElementById('fr-case-create-btn')?.addEventListener('click', () => {
-        const val = document.getElementById('fr-case-sel').value;
+        const val = document.getElementById('fr-case-sel')?.value || '';
         if (val === '') { toast('Build a custom case first in Cases', 'err'); return; }
         const c = (state.customCases || [])[parseInt(val, 10)];
         if (!c) return;
@@ -8891,8 +8941,8 @@ main section:not(.hidden) {
         toast(`Share code ready for "${c.name}"!`, 'win');
       });
       document.getElementById('fr-1v1-create-btn')?.addEventListener('click', () => {
-        const amt = Math.round((parseFloat(document.getElementById('fr-1v1-amt').value) || 0) * 100) / 100;
-        const side = document.getElementById('fr-1v1-side').value;
+        const amt = Math.round((parseFloat(document.getElementById('fr-1v1-amt')?.value) || 0) * 100) / 100;
+        const side = document.getElementById('fr-1v1-side')?.value || 'heads';
         if (amt <= 0 || !deductBet(amt)) return;
         const id = '1v1_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         const winSide = nextRand() < 0.5 ? 'heads' : 'tails';
@@ -10352,14 +10402,24 @@ main section:not(.hidden) {
       let currentProfileData = null;
 
       function setProfileTab(tab) {
+        if (!['overview', 'edit', 'shop'].includes(tab)) tab = 'overview';
         activeTab = tab;
-        document.querySelectorAll('#pf-tabs [data-pftab]').forEach(b => b.classList.toggle('active', b.dataset.pftab === tab));
+        document.querySelectorAll('#pf-tabs [data-pftab]').forEach(b => {
+          const on = b.dataset.pftab === tab;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
         document.getElementById('pf-pane-overview')?.classList.toggle('hidden', tab !== 'overview');
         document.getElementById('pf-pane-edit')?.classList.toggle('hidden', tab !== 'edit');
         document.getElementById('pf-pane-shop')?.classList.toggle('hidden', tab !== 'shop');
-        if (tab === 'edit') renderEditPane();
-        if (tab === 'shop') renderShopPane();
+        try {
+          if (tab === 'edit') renderEditPane();
+          if (tab === 'shop') renderShopPane();
+        } catch (err) {
+          console.error('Profile tab render error:', err);
+        }
       }
+      window.setProfileTab = setProfileTab;
 
       function renderOverviewStats(data, isMe) {
         const bets = Number(data.betsCount || 0);
@@ -10592,7 +10652,7 @@ main section:not(.hidden) {
 
       async function fetchRemoteProfile(uname) {
         if (typeof fbBase !== 'function' || !fbConnected) return null;
-        const player = (state.friends || []).find(f => f.name && f.name.toLowerCase() === uname.toLowerCase());
+        const player = [...(window.roomPlayers || []), ...(state.friends || [])].find(f => f.name && f.name.toLowerCase() === uname.toLowerCase());
         let uid = player?.uid || '';
         if (!uid) {
           // Try players index first for exact UID mapping
@@ -10618,7 +10678,7 @@ main section:not(.hidden) {
         if (!target) return;
         currentTargetName = target;
         window._activeProfileUser = target;
-        const isMe = !!(state.username && target.toLowerCase() === state.username.toLowerCase());
+        const tLow = target.toLowerCase(); const isMe = !!((state.username && tLow === state.username.toLowerCase()) || (state.uid && tLow === String(state.uid).toLowerCase()));
 
         document.getElementById('pf-name').textContent = target;
         document.getElementById('pf-tab-edit-btn')?.classList.toggle('hidden', !isMe);
@@ -10683,7 +10743,7 @@ main section:not(.hidden) {
         if (location.hash !== '#/profile/' + encodeURIComponent(uname)) {
           history.replaceState(null, '', '#/profile/' + encodeURIComponent(uname));
         }
-        desk('jp-close-btn').click();
+        desk('jp-close-btn')?.click();
 
         if (typeof navigate === 'function') navigate('profile');
       };
@@ -10715,12 +10775,19 @@ main section:not(.hidden) {
           toast(`${target} muted for 15 minutes.`, 'win');
         } catch (_) { toast('Could not mute player.', 'err'); }
       });
-      document.querySelectorAll('#pf-tabs [data-pftab]').forEach(btn => {
-        btn.addEventListener('click', () => setProfileTab(btn.dataset.pftab));
+      document.getElementById('pf-tabs')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pftab]');
+        if (!btn) return;
+        e.preventDefault();
+        setProfileTab(btn.dataset.pftab);
       });
       document.getElementById('pf-goto-shop-btn')?.addEventListener('click', () => setProfileTab('shop'));
-      document.querySelectorAll('#pf-shop-filters [data-shopcat]').forEach(btn => {
-        btn.addEventListener('click', () => { shopCat = btn.dataset.shopcat; renderShopPane(); });
+      document.getElementById('pf-shop-filters')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-shopcat]');
+        if (!btn) return;
+        e.preventDefault();
+        shopCat = btn.dataset.shopcat;
+        try { renderShopPane(); } catch (err) { console.error(err); }
       });
 
       document.getElementById('pf-bio-input')?.addEventListener('input', (e) => {
@@ -11047,7 +11114,7 @@ main section:not(.hidden) {
       function identity(name,record){
         const me=record.uid?record.uid===state.uid:name===state.username;
         const person=me?{uid:state.uid,lvl:state.level,emblem:state.emblem,...state.equipped}:
-          state.friends?.find(p=>record.uid?p.uid===record.uid:p.name===name)||record;
+          (window.roomPlayers||[]).find(p=>record.uid?p.uid===record.uid:p.name===name)||state.friends?.find(p=>record.uid?p.uid===record.uid:p.name===name)||record;
         const uid=String(person.uid||name).toLowerCase();
         const frame=String(person.frame||'none').replace(/[^a-z0-9_]/gi,'');
         const lvl=Math.max(1,Number(person.lvl)||1);
@@ -11063,7 +11130,7 @@ main section:not(.hidden) {
           const uid=el.dataset.face;
           if(!/^[a-z0-9_]{2,20}$/.test(uid))return;
           let cached=photos.get(uid);
-          const version=state.friends?.find(p=>p.uid===uid)?.photoVersion||0;
+          const version=(window.roomPlayers||[]).find(p=>p.uid===uid)?.photoVersion||state.friends?.find(p=>p.uid===uid)?.photoVersion||0;
           if(uid===state.uid)cached={src:Promise.resolve(state.pfp)};
           else if(!cached||version!==cached.version||cached.until<Date.now()){
             const src=fbFetch(fbBase()+'/users/'+uid+'/pfp.json').then(r=>r.json()).catch(()=>null);
@@ -11160,7 +11227,7 @@ main section:not(.hidden) {
         if (!bar) return;
         try {
           const now=Date.now();
-          const online=(state.friends||[]).filter(p=>p?.name && now-(p.ts||0)<120000);
+          const online=(window.roomPlayers||[]).filter(p=>p?.name && now-(p.ts||0)<120000);
           if(!online.some(p=>p.uid===state.uid)) online.unshift({name:state.username,uid:state.uid});
 
           document.getElementById('lp-count').textContent = `${online.length} online`;
@@ -11179,7 +11246,7 @@ main section:not(.hidden) {
       window.addEventListener('room-presence',pollPresenceBar);
       let lastIdentity='';
       window.addEventListener('room-presence',()=>{
-        const fingerprint=JSON.stringify((state.friends||[]).map(p=>[p.uid,p.photoVersion,p.emblem,p.frame,p.lvl,p.badges]).sort());
+        const fingerprint=JSON.stringify((window.roomPlayers||[]).map(p=>[p.uid,p.photoVersion,p.emblem,p.frame,p.lvl,p.badges]).sort());
         if(lastIdentity!==fingerprint){lastIdentity=fingerprint;renderChat()}
       });
       // === 6. AUTOMATED LEADERBOARDS (IN #view-race) ===
@@ -12165,10 +12232,13 @@ main section:not(.hidden) {
       });
       if (tab === 'party' || tab === 'requests' || tab === 'friends') syncSocialData();
     }
-    document.querySelectorAll('#social-tabs [data-stab]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('social-tabs')?.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-stab]');
+      if (!b) return;
+      e.preventDefault();
       if (typeof sfx === 'object') sfx.click?.();
       setSocialTab(b.dataset.stab);
-    }));
+    });
 
     function updateBadges() {
       const inCount = Object.keys(incomingReqs).length;
@@ -12413,6 +12483,10 @@ main section:not(.hidden) {
           const ok = await window.spadeConfirm({ title: 'Remove Friend', message: `Remove ${target} from your friends list?`, confirmText: 'Remove', danger: true });
           if (!ok) return;
           state.friends = (state.friends || []).filter(f => safeUid(f.uid || f.name) !== targetUid);
+          if (fbConnected && state.uid && targetUid) {
+            fbFetch(`${fbBase()}/friends/${encodeURIComponent(state.uid)}/${encodeURIComponent(targetUid)}.json`, { method: 'DELETE' }).catch(() => {});
+            fbFetch(`${fbBase()}/friends/${encodeURIComponent(targetUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
+          }
           saveState();
           updateProfileFriendButton();
           toast(`Removed ${target}`, 'info');
