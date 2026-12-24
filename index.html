@@ -1417,6 +1417,108 @@ html{scroll-padding-top:66px}
  #view-lobby #live-presence-bar>div:first-child{flex-basis:100%}
 }
 
+
+/* === STAKE VISUAL PARITY, ACCOUNT/STAFF SEPARATION, DEDUPLICATION & FLUID MOTION === */
+.side-account-group {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #262933;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#sidebar .side-acc-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px !important;
+  border-radius: 6px;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--soft);
+  text-align: left;
+  text-decoration: none;
+  transition: background-color .16s cubic-bezier(.22,1,.36,1), color .16s cubic-bezier(.22,1,.36,1);
+}
+#sidebar .side-acc-btn svg {
+  width: 16px;
+  height: 16px;
+  color: #969bab;
+  flex-shrink: 0;
+  transition: color .16s cubic-bezier(.22,1,.36,1);
+}
+#sidebar .side-acc-btn:hover {
+  background: #24262f;
+  color: #fff;
+}
+#sidebar .side-acc-btn:hover svg {
+  color: #ff5664;
+}
+.side-staff-wrap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(245, 158, 11, 0.25);
+}
+.side-staff-wrap:has(#sidebar-admin-btn.hidden) {
+  display: none;
+}
+/* Deduplicate Live Stats icon in Ledger when Game Tools already displays it */
+#view-game:not(.hidden) ~ #ledger .stats-open {
+  display: none;
+}
+/* Stake-style crisp game tools footer */
+#game-tools .game-tools-actions button,
+#game-tools .game-tools-actions label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9aa3b2;
+  white-space: nowrap;
+}
+#game-tools .game-tools-actions button:hover,
+#game-tools .game-tools-actions label:hover {
+  color: #fff;
+}
+/* Fluid GPU-composited animations across views, cards, buttons & live stats */
+@keyframes spadeViewIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+main section:not(.hidden) {
+  animation: spadeViewIn .22s cubic-bezier(.22, 1, .36, 1) both;
+}
+#desk-stats:not([hidden]) {
+  animation: spadeViewIn .18s cubic-bezier(.22, 1, .36, 1) both;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  border-color: #2f3441;
+  background: #14171f;
+}
+.game-card, .btn-primary, .btn-secondary, .btn-cashout, .cat-btn, .nav-item {
+  transition: transform .16s cubic-bezier(.22, 1, .36, 1),
+              background-color .16s cubic-bezier(.22, 1, .36, 1),
+              border-color .16s cubic-bezier(.22, 1, .36, 1),
+              color .16s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.game-card:hover {
+  transform: translate3d(0, -3px, 0);
+}
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.btn-cashout:active:not(:disabled),
+.cat-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+@media (max-width: 640px) {
+  #game-tools .game-tools-actions span { display: none; }
+  #game-tools .game-tools-actions #footer-fair-btn span { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main section:not(.hidden), #desk-stats:not([hidden]) { animation: none !important; }
+  .game-card, .btn-primary, .btn-secondary, .btn-cashout, .cat-btn, .nav-item { transition: none !important; transform: none !important; }
+}
+
 </style>
 </head>
 <body class="bg-obsidian-900 text-white min-h-screen flex flex-col">
@@ -1574,15 +1676,6 @@ html{scroll-padding-top:66px}
           <span id="sidebar-friends-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-win/15 text-win tabular">0</span>
         </button>
 
-        <button id="sidebar-admin-btn" data-nav="admin" class="nav-item hidden w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-amber-400 hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
-            <span>Staff panel</span>
-          </span>
-
-        </button>
-<div class="group-title">Account</div>              <button id="lp-safety-btn" type="button" class="text-[11px] font-bold text-ink-muted hover:text-white hover:underline whitespace-nowrap"><i data-lucide="settings-2"></i>Settings &amp; limits</button>              <button id="lp-recap-btn" type="button" class="text-[11px] font-bold text-win hover:underline whitespace-nowrap"><i data-lucide="chart-no-axes-combined"></i>Session summary</button>
-
       </div>
 
       <div class="side-level flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-obsidian-800 border border-obsidian-600 hover:border-crimson transition">
@@ -1590,12 +1683,29 @@ html{scroll-padding-top:66px}
         <div class="flex-1 h-1.5 bg-obsidian-950 rounded-full overflow-hidden">
           <div id="header-xp-bar" class="h-full bg-crimson transition-all duration-300" style="width:0%"></div>
         </div>
-</div>
-      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Slots & Cases</div>
+      </div>
+
+      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Slots &amp; Cases</div>
       <nav id="sidebar-featured" class="space-y-0.5 mb-4"></nav>
 
       <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-subtle">Originals &amp; Tables</div>
       <nav id="sidebar-originals" class="space-y-0.5 flex-1"></nav>
+
+      <div class="side-account-group">
+        <div class="group-title">Account</div>
+        <button type="button" class="stats-open side-acc-btn" title="Open Live Stats"><i data-lucide="activity"></i><span>Live Stats</span></button>
+        <button id="lp-recap-btn" type="button" class="side-acc-btn"><i data-lucide="chart-no-axes-combined"></i><span>Session summary</span></button>
+        <button id="lp-safety-btn" type="button" class="side-acc-btn"><i data-lucide="settings-2"></i><span>Settings &amp; limits</span></button>
+      </div>
+
+      <div class="side-staff-wrap">
+        <button id="sidebar-admin-btn" data-nav="admin" class="nav-item hidden w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-amber-400 hover:text-white hover:bg-obsidian-750 transition">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
+            <span>Staff panel</span>
+          </span>
+        </button>
+      </div>
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -2347,16 +2457,17 @@ html{scroll-padding-top:66px}
 <div id="stage-log"></div>
 
                 <div id="game-stage" class="relative flex-1 min-h-[400px] sm:min-h-[460px] p-4 sm:p-6 flex flex-col items-center justify-center"></div>
-              <div id="game-tools" class="h-11 px-4 bg-obsidian-950 border-t border-obsidian-600 flex items-center justify-between text-xs text-ink-subtle">
-                <span id="stage-footer-edge">99.00% RTP target</span>
-<button class="stats-open" title="Live Stats" aria-label="Live Stats"><i data-lucide="chart-no-axes-combined"></i><span>Stats</span></button>
-<label title="Space to bet, Q to halve and E to double"><input type="checkbox" id="hotkeys"> Hotkeys</label>
-
-                <button id="play-settings" title="Game settings" aria-label="Game settings"><i data-lucide="settings-2"></i></button>
-                <button id="footer-fair-btn" class="flex items-center gap-1.5 hover:text-white transition">
-                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-win"></i>
-                  <span>Fairness</span>
-                </button>
+              <div id="game-tools" class="h-11 px-4 bg-obsidian-950 border-t border-obsidian-600 flex items-center justify-between gap-3 text-xs text-ink-subtle">
+                <span id="stage-footer-edge" class="font-semibold tracking-wide text-[11px] text-ink-subtle shrink-0">99.00% RTP target</span>
+                <div class="game-tools-actions flex items-center gap-1.5 sm:gap-2.5">
+                  <button type="button" class="stats-open flex items-center gap-1.5 px-2 py-1 rounded hover:bg-obsidian-800 hover:text-white transition" title="Live Stats" aria-label="Live Stats"><i data-lucide="activity" class="w-3.5 h-3.5"></i><span>Live Stats</span></button>
+                  <label class="flex items-center gap-1.5 px-2 py-1 rounded hover:bg-obsidian-800 hover:text-white cursor-pointer transition" title="Space to bet, Q to halve and E to double"><input type="checkbox" id="hotkeys"> <span>Hotkeys</span></label>
+                  <button type="button" id="play-settings" class="p-1.5 rounded hover:bg-obsidian-800 hover:text-white transition" title="Game settings" aria-label="Game settings"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i></button>
+                  <button type="button" id="footer-fair-btn" class="flex items-center gap-1.5 px-2 py-1 rounded hover:bg-obsidian-800 hover:text-white transition">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-win"></i>
+                    <span>Fairness</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -5843,96 +5954,250 @@ html{scroll-padding-top:66px}
     // =========================================================================
     function initUpgrader(ctrl, stage) {
       let mult = 2, over = true, spinning = false, angle = 0, animId = null;
+      let upMode = 'cash'; // 'cash' | 'items'
+      const selItems = new Set();
       const getChance = () => Math.max(1, Math.min(85, 99 / mult));
+      const tierForVal = v => v >= 500 ? 'legendary' : v >= 180 ? 'epic' : v >= 60 ? 'rare' : v >= 20 ? 'uncommon' : 'common';
+      const getSelectedEntries = () => {
+        const inv = state.inventory || [];
+        return [...selItems].map(i => ({ idx: i, item: inv[i] })).filter(x => x.item && !x.item.locked);
+      };
+      const getStake = () => upMode === 'items'
+        ? Math.round(getSelectedEntries().reduce((s, x) => s + (+x.item.val || 0), 0) * 100) / 100
+        : getBet();
 
       ctrl.innerHTML = `
-        <div><label class="block text-xs font-semibold text-ink-muted mb-1">Target Multiplier</label>
-          <div class="grid grid-cols-3 gap-1.5">
-            ${[1.5, 2, 3, 5, 10, 20].map(m => `<button data-upm="${m}" class="upm-btn py-2 rounded border text-xs font-bold tabular ${m===2?'border-crimson bg-crimson text-white':'border-obsidian-600 bg-obsidian-950 text-ink-muted'}">${m}×</button>`).join('')}
+        <div class="up-mode-seg bg-obsidian-950 border border-obsidian-600 rounded p-0.5 grid grid-cols-2 gap-0.5 text-[11px] font-bold">
+          <button type="button" id="up-src-cash" aria-pressed="true" class="py-1.5 rounded bg-obsidian-700 text-white transition">Cash</button>
+          <button type="button" id="up-src-items" aria-pressed="false" class="py-1.5 rounded text-ink-muted hover:text-white transition">Items</button>
+        </div>
+        <div id="up-items-summary" class="hidden bg-obsidian-950 border border-obsidian-600 rounded p-2.5 text-xs space-y-1.5">
+          <div class="flex justify-between"><span class="text-ink-subtle">Selected Items</span><span id="up-sel-cnt" class="font-bold text-white tabular">0</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">Item Value</span><span id="up-sel-val" class="font-bold text-white tabular">$0.00</span></div>
+          <div class="flex gap-1.5 pt-1">
+            <button type="button" id="up-sel-clear" class="flex-1 py-1 rounded bg-obsidian-800 hover:bg-obsidian-700 text-[11px] font-bold text-ink-muted hover:text-white transition">Clear</button>
+            <button type="button" id="up-sel-all" class="flex-1 py-1 rounded bg-obsidian-800 hover:bg-obsidian-700 text-[11px] font-bold text-ink-muted hover:text-white transition">Select All</button>
           </div>
         </div>
-        <button id="up-mode-btn" class="btn-secondary w-full py-2 rounded text-xs font-bold">Roll Over ⇄</button>
+        <div><label class="block text-xs font-semibold text-ink-muted mb-1">Target Multiplier</label>
+          <div class="grid grid-cols-3 gap-1.5">
+            ${[1.5, 2, 3, 5, 10, 20].map(m => `<button type="button" data-upm="${m}" class="upm-btn py-2 rounded border text-xs font-bold tabular transition ${m===2?'border-crimson bg-crimson text-white':'border-obsidian-600 bg-obsidian-950 text-ink-muted hover:text-white'}">${m}×</button>`).join('')}
+          </div>
+        </div>
+        <button type="button" id="up-mode-btn" class="btn-secondary w-full py-2 rounded text-xs font-bold">Roll Over ⇄</button>
         <div class="bg-obsidian-950 border border-obsidian-600 rounded p-2.5 text-xs space-y-1">
           <div class="flex justify-between"><span class="text-ink-subtle">Win Chance</span><span id="up-ch" class="font-bold text-win tabular">49.50%</span></div>
-          <div class="flex justify-between"><span class="text-ink-subtle">Target Payout</span><span id="up-pay" class="font-bold text-white tabular">$20.00</span></div>
+          <div class="flex justify-between"><span id="up-pay-label" class="text-ink-subtle">Target Payout</span><span id="up-pay" class="font-bold text-white tabular">$20.00</span></div>
+          <div id="up-tier-row" class="hidden flex justify-between"><span class="text-ink-subtle">Result Rarity</span><span id="up-tier-val" class="font-bold uppercase text-[10px]">Common</span></div>
         </div>
-        <button id="up-spin-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Upgrade</button>
+        <button type="button" id="up-spin-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Upgrade</button>
       `;
 
       stage.innerHTML = `
-        <div class="flex flex-col items-center gap-5">
-          <div class="relative w-64 h-64 sm:w-72 sm:h-72">
+        <div class="w-full max-w-2xl flex flex-col items-center gap-4">
+          <div class="relative w-60 h-60 sm:w-64 sm:h-64 shrink-0">
             <canvas id="up-canvas" class="w-full h-full block"></canvas>
             <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <div id="up-mid" class="text-3xl font-black tabular text-white">49.0%</div>
-              <div id="up-res" class="text-xs font-bold text-ink-subtle mt-1">Ready</div>
+              <div id="up-mid" class="text-3xl font-black tabular text-white">49.5%</div>
+              <div id="up-res" class="text-xs font-bold text-ink-subtle mt-1 text-center px-3">Ready</div>
             </div>
+          </div>
+          <div id="up-item-picker" class="hidden w-full bg-obsidian-850 border border-obsidian-600 rounded-lg p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-ink-muted">Choose inventory items to upgrade</span>
+              <span id="up-picker-total" class="font-bold text-win tabular">$0.00 selected</span>
+            </div>
+            <div id="up-item-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto pr-0.5"></div>
           </div>
         </div>
       `;
 
       const canvas = document.getElementById('up-canvas'), ctx = canvas.getContext('2d');
+      let ringGlow = null;
       function drawDial() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const s = canvas.getBoundingClientRect().width || 260;
-        fitSurface(canvas,ctx,s,s,dpr);
+        const s = canvas.getBoundingClientRect().width || 256;
+        fitSurface(canvas, ctx, s, s, dpr);
         const cx = s/2, cy = s/2, r = s/2 - 14;
         ctx.clearRect(0, 0, s, s);
-        // Base ring
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = '#252732'; ctx.lineWidth = 14; ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = '#252933'; ctx.lineWidth = 14; ctx.stroke();
         // Green win arc
         const ch = getChance() / 100;
         const startA = -Math.PI/2 + (over ? (1 - ch) * Math.PI * 2 : 0);
         const endA = startA + ch * Math.PI * 2;
-        ctx.beginPath(); ctx.arc(cx, cy, r, startA, endA); ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 14; ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, r, startA, endA);
+        ctx.strokeStyle = ringGlow === 'loss' ? '#ef4444' : '#22c55e';
+        ctx.lineWidth = ringGlow ? 16 : 14; ctx.stroke();
+        // Subtle tick ring
+        ctx.beginPath(); ctx.arc(cx, cy, r - 11, 0, Math.PI * 2);
+        ctx.strokeStyle = '#1b1e26'; ctx.lineWidth = 1.5; ctx.stroke();
         // Pointer tick
-        const px = cx + Math.cos(angle - Math.PI/2) * (r + 8);
-        const py = cy + Math.sin(angle - Math.PI/2) * (r + 8);
-        const ix = cx + Math.cos(angle - Math.PI/2) * (r - 12);
-        const iy = cy + Math.sin(angle - Math.PI/2) * (r - 12);
-        ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(px, py); ctx.strokeStyle = '#e23744'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.stroke();
+        const px = cx + Math.cos(angle - Math.PI/2) * (r + 9);
+        const py = cy + Math.sin(angle - Math.PI/2) * (r + 9);
+        const ix = cx + Math.cos(angle - Math.PI/2) * (r - 13);
+        const iy = cy + Math.sin(angle - Math.PI/2) * (r - 13);
+        ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(px, py);
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.stroke();
+      }
+      function renderItemPicker() {
+        const grid = document.getElementById('up-item-grid');
+        if (!grid) return;
+        const inv = state.inventory || [];
+        if (!inv.length) {
+          grid.innerHTML = '<div class="col-span-full py-6 text-center text-xs text-ink-subtle">Inventory empty — open Cases or visit the Shop first.</div>';
+          return;
+        }
+        grid.innerHTML = inv.map((it, idx) => {
+          const rr = COS2_RARITY[it.r] || COS2_RARITY.common;
+          const act = selItems.has(idx);
+          return `<button type="button" ${it.locked ? 'disabled title="Locked"' : ''} data-upi="${idx}" class="p-2 rounded-md border text-left transition ${act ? 'border-win bg-win/10' : 'border-obsidian-600 bg-obsidian-950 hover:border-obsidian-500'} ${it.locked ? 'opacity-45 cursor-not-allowed' : ''}">
+            <div class="text-[11px] font-bold text-white truncate">${escapeHTML(it.name)}</div>
+            <div class="text-[11px] font-black tabular" style="color:${rr.text}">$${fmtMoney(it.val)}</div>
+          </button>`;
+        }).join('');
+        grid.querySelectorAll('[data-upi]').forEach(b => b.addEventListener('click', () => {
+          if (spinning) return;
+          const idx = +b.dataset.upi;
+          if (selItems.has(idx)) selItems.delete(idx); else selItems.add(idx);
+          sfx.click(); sync(); renderItemPicker();
+        }));
+      }
+      function setSourceMode(m) {
+        if (spinning) return;
+        upMode = m;
+        const isItems = m === 'items';
+        const betWrap = document.getElementById('shared-bet-wrap');
+        if (betWrap) betWrap.classList.toggle('hidden', isItems);
+        const btnC = document.getElementById('up-src-cash');
+        const btnI = document.getElementById('up-src-items');
+        btnC.setAttribute('aria-pressed', String(!isItems));
+        btnI.setAttribute('aria-pressed', String(isItems));
+        btnC.className = `py-1.5 rounded transition ${!isItems ? 'bg-obsidian-700 text-white' : 'text-ink-muted hover:text-white'}`;
+        btnI.className = `py-1.5 rounded transition ${isItems ? 'bg-obsidian-700 text-white' : 'text-ink-muted hover:text-white'}`;
+        document.getElementById('up-items-summary').classList.toggle('hidden', !isItems);
+        document.getElementById('up-item-picker').classList.toggle('hidden', !isItems);
+        document.getElementById('up-tier-row').classList.toggle('hidden', !isItems);
+        document.getElementById('up-pay-label').textContent = isItems ? 'Upgraded Item' : 'Target Payout';
+        if (isItems) renderItemPicker();
+        sync();
+        if (typeof syncQuote === 'function') syncQuote();
       }
       function sync() {
         const ch = getChance();
+        const stake = getStake();
+        const targetVal = Math.round(stake * mult * 100) / 100;
+        const sel = getSelectedEntries();
         document.getElementById('up-ch').textContent = ch.toFixed(2) + '%';
         document.getElementById('up-mid').textContent = ch.toFixed(1) + '%';
-        document.getElementById('up-pay').textContent = '$' + fmtMoney(getBet() * mult);
+        document.getElementById('up-pay').textContent = '$' + fmtMoney(targetVal);
         document.getElementById('up-mode-btn').textContent = over ? 'Roll Over ⇄' : 'Roll Under ⇄';
+        if (upMode === 'items') {
+          document.getElementById('up-sel-cnt').textContent = sel.length;
+          document.getElementById('up-sel-val').textContent = '$' + fmtMoney(stake);
+          document.getElementById('up-picker-total').textContent = '$' + fmtMoney(stake) + ' selected';
+          const tier = tierForVal(targetVal);
+          const rr = COS2_RARITY[tier] || COS2_RARITY.common;
+          const tv = document.getElementById('up-tier-val');
+          tv.textContent = tier;
+          tv.style.color = rr.text;
+          document.getElementById('up-spin-btn').textContent = sel.length ? `Upgrade ${sel.length} Item${sel.length > 1 ? 's' : ''}` : 'Select Items';
+        } else {
+          document.getElementById('up-spin-btn').textContent = 'Upgrade';
+        }
         drawDial();
       }
       updateSharedProfitHints = sync;
+      document.getElementById('up-src-cash').addEventListener('click', () => { sfx.click(); setSourceMode('cash'); });
+      document.getElementById('up-src-items').addEventListener('click', () => { sfx.click(); setSourceMode('items'); });
+      document.getElementById('up-sel-clear').addEventListener('click', () => {
+        if (spinning) return; selItems.clear(); sfx.click(); renderItemPicker(); sync();
+      });
+      document.getElementById('up-sel-all').addEventListener('click', () => {
+        if (spinning) return;
+        selItems.clear();
+        (state.inventory || []).forEach((it, i) => { if (it && !it.locked) selItems.add(i); });
+        sfx.click(); renderItemPicker(); sync();
+      });
       ctrl.querySelectorAll('.upm-btn').forEach(b => b.addEventListener('click', () => {
         if (spinning) return; mult = +b.dataset.upm; sfx.click();
-        ctrl.querySelectorAll('.upm-btn').forEach(x => x.className = `upm-btn py-2 rounded border text-xs font-bold tabular ${+x.dataset.upm===mult?'border-crimson bg-crimson text-white':'border-obsidian-600 bg-obsidian-950 text-ink-muted'}`);
+        ctrl.querySelectorAll('.upm-btn').forEach(x => x.className = `upm-btn py-2 rounded border text-xs font-bold tabular transition ${+x.dataset.upm===mult?'border-crimson bg-crimson text-white':'border-obsidian-600 bg-obsidian-950 text-ink-muted hover:text-white'}`);
         sync();
       }));
       document.getElementById('up-mode-btn').addEventListener('click', () => { if (!spinning) { over = !over; sfx.click(); sync(); } });
       document.getElementById('up-spin-btn').addEventListener('click', () => {
-        if (spinning) return; const bet = getBet(); if (!startRound(bet)) return;
-        spinning = true;
+        if (spinning) return;
+        let bet = 0, usedItems = false, targetVal = 0;
+        if (upMode === 'items') {
+          const idxs = getSelectedEntries().map(x => x.idx).sort((a, b) => b - a);
+          if (!idxs.length) { toast('Select at least 1 inventory item', 'err'); return; }
+          bet = Math.round(idxs.reduce((s, i) => s + (+state.inventory[i]?.val || 0), 0) * 100) / 100;
+          if (!allowStake(bet)) return;
+          idxs.forEach(i => state.inventory.splice(i, 1));
+          selItems.clear();
+          usedItems = true;
+          targetVal = Math.max(0.01, Math.round(bet * mult * 100) / 100);
+          renderItemPicker();
+        } else {
+          bet = getBet();
+          if (!startRound(bet)) return;
+          targetVal = Math.round(bet * mult * 100) / 100;
+        }
+        spinning = true; ringGlow = null;
+        document.getElementById('up-res').textContent = 'Spinning…';
+        document.getElementById('up-res').className = 'text-xs font-bold text-ink-subtle mt-1 text-center px-3';
         const roll = nextRand(); // 0..1
         const ch = getChance() / 100;
         const win = over ? roll >= (1 - ch) : roll <= ch;
-        const targetA = Math.PI * 2 * 4 + roll * Math.PI * 2;
+        const targetA = Math.PI * 2 * 5 + roll * Math.PI * 2;
         const startA = angle % (Math.PI * 2), t0 = performance.now();
         const step = now => {
-          const p = quietMotion.matches ? 1 : Math.min(1, (now - t0) / 1800);
-          angle = startA + (targetA - startA) * (1 - Math.pow(1 - p, 3));
+          const p = quietMotion.matches ? 1 : Math.min(1, (now - t0) / 1650);
+          const eased = 1 - Math.pow(1 - p, 4);
+          angle = startA + (targetA - startA) * eased;
           drawDial();
           if (p < 1) animId = requestAnimationFrame(step);
           else {
             spinning = false;
+            ringGlow = win ? 'win' : 'loss';
+            drawDial();
             const res = document.getElementById('up-res');
-            res.textContent = win ? `UPGRADED! +$${fmtMoney(bet * mult)}` : 'Missed Upgrade';
-            res.className = `text-xs font-extrabold mt-1 ${win ? 'text-win' : 'text-crimson'}`;
-            win ? sfx.bigWin() : sfx.loss();
-            finishRound('Upgrader', bet, win ? mult : 0, win ? bet * mult : 0);
+            if (usedItems) {
+              if (win) {
+                const outR = tierForVal(targetVal);
+                const newItem = { name: `Upgraded ${mult}× #${Math.floor(100 + nextRand() * 900)}`, val: targetVal, r: outR, icon: 'gem', uid: Date.now() + Math.random() };
+                state.inventory.unshift(newItem);
+                res.textContent = `WON ${newItem.name} ($${fmtMoney(targetVal)})`;
+                res.className = 'text-xs font-extrabold mt-1 text-win text-center px-3';
+                sfx.bigWin();
+                recordResult('Upgrader', bet, mult, targetVal, false);
+              } else {
+                res.textContent = 'Upgrade Missed';
+                res.className = 'text-xs font-extrabold mt-1 text-crimson text-center px-3';
+                sfx.loss();
+                recordResult('Upgrader', bet, 0, 0, false);
+              }
+              renderItemPicker();
+              sync();
+              if (typeof renderInventoryPage === 'function' && !document.getElementById('view-inventory')?.classList.contains('hidden')) renderInventoryPage();
+            } else {
+              res.textContent = win ? `UPGRADED! +$${fmtMoney(targetVal)}` : 'Missed Upgrade';
+              res.className = `text-xs font-extrabold mt-1 ${win ? 'text-win' : 'text-crimson'} text-center px-3`;
+              win ? sfx.bigWin() : sfx.loss();
+              finishRound('Upgrader', bet, win ? mult : 0, win ? targetVal : 0);
+            }
           }
         };
         animId = requestAnimationFrame(step);
       });
-      const watch=new ResizeObserver(drawDial);watch.observe(canvas);
-      sync(); activeCleanup = () => { watch.disconnect(); if (animId) cancelAnimationFrame(animId); };
+      const watch = new ResizeObserver(drawDial); watch.observe(canvas);
+      sync();
+      activeCleanup = () => {
+        watch.disconnect();
+        if (animId) cancelAnimationFrame(animId);
+        const bw = document.getElementById('shared-bet-wrap');
+        if (bw) bw.classList.remove('hidden');
+      };
     }
 
     // =========================================================================
@@ -7222,7 +7487,7 @@ html{scroll-padding-top:66px}
       }
       if(v==='plinko'){label='Max profit';m=parseFloat(desk('pk-odds').textContent)}
       if(v==='videopoker'){label='Royal flush profit';m=800}
-      if(v==='upgrader')m=+document.querySelector('[data-upm].bg-crimson')?.dataset.upm;
+      if(v==='upgrader'){if(desk('up-src-items')?.getAttribute('aria-pressed')==='true'){quote.hidden=true;return;}m=+document.querySelector('[data-upm].bg-crimson')?.dataset.upm;}
       if(v==='baccarat')m=({player:2.005,tie:10.375,banker:1.951})[document.querySelector('[data-bc][aria-pressed=true]')?.dataset.bc||'player'];
       if(v==='dragontiger')m=document.querySelector('[data-dt][aria-pressed=true]')?.dataset.dt==='tie'?12.87:2.062;
       if(v==='blackjack'){label='Blackjack profit';m=2.5}
