@@ -2945,8 +2945,8 @@ body:not(.inside) header {
 const el=id=>document.getElementById(id);
 let version=0,busy=false,review=null,mustEnroll=false;
 const backend='https://jolly-fog-4671.jsjfamilyemail.workers.dev';
-const localWorker=location.origin!== 'https://gamble.sparklecat.dev';
-const endpoint=localWorker?'/api':backend+'/api';
+const localWorker=true;
+const endpoint='/api';
 function localCleanup(){
  for(const k of ['spade_sess_pin','spade_sess_uid','spade_sess_room'])try{localStorage.removeItem(k)}catch{}
 }
