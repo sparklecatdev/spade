@@ -1629,6 +1629,9 @@ main section:not(.hidden) {
         <span id="header-avatar" class="w-5 h-5 rounded-full bg-crimson text-[10px] font-black flex items-center justify-center">P</span>
         <span id="header-username" class="hidden sm:inline max-w-[84px] truncate">Player1</span>
       </button>
+      <button id="player-search-btn" type="button" title="Search players" aria-label="Search players" class="p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
+        <i data-lucide="search" class="w-4 h-4"></i>
+      </button>
       <button id="fair-open-btn" title="Fairness" class="hidden sm:flex p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
         <i data-lucide="shield-check" class="w-4 h-4 text-win"></i>
       </button>
@@ -2352,9 +2355,12 @@ main section:not(.hidden) {
           </div>
 
           <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg overflow-hidden">
-            <div class="px-4 py-2.5 border-b border-obsidian-600 text-xs font-bold text-white flex items-center justify-between">
+            <div class="px-4 py-2.5 border-b border-obsidian-600 text-xs font-bold text-white flex flex-wrap items-center justify-between gap-2">
               <span>Registered Room Users</span>
-              <button id="adm-refresh-btn" class="text-[11px] font-bold text-amber-400 hover:underline">Refresh</button>
+              <div class="flex items-center gap-2">
+                <input id="adm-search-inp" type="text" placeholder="Search UID or username..." class="bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1 text-[11px] text-white w-44 sm:w-56" />
+                <button id="adm-refresh-btn" type="button" class="text-[11px] font-bold text-amber-400 hover:underline shrink-0">Refresh</button>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
@@ -8613,7 +8619,11 @@ main section:not(.hidden) {
         if (!staffAccess()) return null;
         const targetId = getAdmTarget();
         if (!targetId) { toast('Enter a target player UID or username.', 'err'); return null; }
-        if (targetId === OWNER_USERNAME) { toast('Owner account is protected.', 'err'); return null; }
+        const OWNER_SELF_SAFE = new Set(['review', 'adjust', 'set', 'level', 'rename', 'rank']);
+        if (targetId === OWNER_USERNAME && !(String(state.uid || '').toLowerCase() === OWNER_USERNAME && OWNER_SELF_SAFE.has(payload.task))) {
+          toast('Owner account is protected from this action.', 'err');
+          return null;
+        }
         try {
           const req = { ...payload, targetId };
           if (req.task !== 'review') req.requestId = crypto.randomUUID();
@@ -8654,24 +8664,63 @@ main section:not(.hidden) {
         await runAdmTask({ task: 'archive' }, `Archived ${label || kLow}`);
       }
 
+      let cachedAdmUsers = [];
+      function drawAdmUsersTable() {
+        const body = document.getElementById('adm-users-body');
+        if (!body) return;
+        const q = (document.getElementById('adm-search-inp')?.value || '').trim().toLowerCase();
+        const filtered = cachedAdmUsers.filter(u => !q || String(u.uid || '').toLowerCase().includes(q) || String(u.username || '').toLowerCase().includes(q));
+        if (!filtered.length) {
+          body.innerHTML = `<tr><td colspan="5" class="px-4 py-4 text-center text-ink-subtle">${q ? 'No matching users.' : 'No users loaded. Click Refresh.'}</td></tr>`;
+          return;
+        }
+        body.innerHTML = filtered.slice(0, 100).map(u => {
+          const id = u.uid || u.id || '';
+          const nm = u.username || id;
+          const bal = typeof u.balance === 'number' ? '$' + fmtMoney(u.balance) : '—';
+          const wag = typeof u.wagered === 'number' ? '$' + fmtMoney(u.wagered) : '—';
+          const st = u.banned ? 'BANNED' : (id === state.uid ? 'YOU' : (u.rank ? String(u.rank).toUpperCase() : 'ACTIVE'));
+          const stCls = u.banned ? 'text-crimson' : 'text-win';
+          return `
+          <tr data-adm-pick="${escapeHTML(id)}" class="hover:bg-obsidian-800 cursor-pointer transition">
+            <td class="px-4 py-2 font-mono text-amber-400 font-bold">${escapeHTML(id)}</td>
+            <td class="px-4 py-2 font-bold text-white">${escapeHTML(nm)}</td>
+            <td class="px-4 py-2 text-right font-bold text-win tabular">${bal}</td>
+            <td class="px-4 py-2 text-right tabular text-ink-muted">${wag}</td>
+            <td class="px-4 py-2 text-right font-bold ${stCls}">${escapeHTML(st)}</td>
+          </tr>`;
+        }).join('');
+        body.querySelectorAll('[data-adm-pick]').forEach(tr => tr.addEventListener('click', () => {
+          const id = tr.dataset.admPick;
+          const inp = document.getElementById('adm-target-sel');
+          if (inp && id) {
+            inp.value = id;
+            runAdmTask({ task: 'review' }, `Loaded ${id}`);
+          }
+        }));
+      }
+      document.getElementById('adm-search-inp')?.addEventListener('input', drawAdmUsersTable);
+
       window.renderAdminPanel = async function() {
         if (!staffAccess()) return;
-        const body = document.getElementById('adm-users-body');
-        if (body) {
-          const rows = [];
-          if (lastReviewedUser) {
-            rows.push({ uid: lastReviewedUser.uid, username: lastReviewedUser.uid, balance: lastReviewedUser.balance, wagered: 0, status: `${lastReviewedUser.role.toUpperCase()} · ${lastReviewedUser.rank}` });
+        let loaded = [];
+        try {
+          if (String(state.uid || '').toLowerCase() === OWNER_USERNAME) {
+            const dir = await window.spadeApi('directory', {});
+            if (Array.isArray(dir?.rows)) loaded = dir.rows.map(r => ({ ...r, uid: r.uid || r.id || '' }));
           }
-          rows.push({ uid: state.uid, username: state.username, balance: state.balance, wagered: state.wagered, status: 'YOU' });
-          body.innerHTML = rows.map(u => `
-          <tr>
-            <td class="px-4 py-2 font-mono text-amber-400 font-bold">${escapeHTML(u.uid || '')}</td>
-            <td class="px-4 py-2 font-bold text-white">${escapeHTML(u.username || u.uid || '')}</td>
-            <td class="px-4 py-2 text-right font-bold text-win tabular">$${fmtMoney(u.balance || 0)}</td>
-            <td class="px-4 py-2 text-right tabular text-ink-muted">$${fmtMoney(u.wagered || 0)}</td>
-            <td class="px-4 py-2 text-right font-bold text-win">${escapeHTML(u.status || 'ACTIVE')}</td>
-          </tr>`).join('');
+        } catch (_) {}
+        if (!loaded.length) {
+          try {
+            const comm = await window.spadeCommunity?.(true);
+            if (Array.isArray(comm?.people)) loaded = comm.people.map(p => ({ ...p, uid: p.uid || p.id || '' }));
+          } catch (_) {}
         }
+        if (!loaded.length) {
+          loaded = [{ uid: state.uid, username: state.username, balance: state.balance, wagered: state.wagered, rank: state.rank || '' }];
+        }
+        cachedAdmUsers = loaded;
+        drawAdmUsersTable();
         const mc = document.getElementById('adm-maint-chk');
         const mb = document.getElementById('adm-maxbet-input');
         if (mc) mc.checked = !!roomSettings.maintenance;
@@ -12868,7 +12917,7 @@ main section:not(.hidden) {
       if (!staffAccess()) return;
       const key = (document.getElementById('adm-target-sel')?.value || '').trim().toLowerCase();
       if (!key) return toast('Enter a target player UID or username.', 'err');
-      if (key === OWNER_USERNAME) return toast('Owner already inherits all rank permissions.', 'info');
+      if (key === OWNER_USERNAME && String(state.uid || '').toLowerCase() !== OWNER_USERNAME) return toast('Owner account is protected.', 'err');
       const rank = (document.getElementById('adm-rank-sel')?.value || '').toLowerCase();
       if (!['vip', 'legend', 'god'].includes(rank)) return toast('Choose VIP, Legend, or God.', 'err');
       try {
@@ -13065,5 +13114,67 @@ main section:not(.hidden) {
 })();
 </script>
 
+
+<div id="player-search-modal" class="hidden fixed inset-0 z-[95] bg-black/75 items-center justify-center p-4">
+  <div class="w-full max-w-md bg-obsidian-850 border border-obsidian-600 rounded-xl overflow-hidden max-h-[80vh] flex flex-col">
+    <div class="px-4 py-3 border-b border-obsidian-600 flex items-center justify-between">
+      <h3 class="text-sm font-black text-white">Find Players</h3>
+      <button id="ps-close-btn" type="button" class="text-ink-subtle hover:text-white text-xl font-bold px-1">&times;</button>
+    </div>
+    <div class="p-3 border-b border-obsidian-700">
+      <input id="ps-search-inp" type="text" maxlength="32" placeholder="Search username or UID..." class="w-full bg-obsidian-950 border border-obsidian-600 rounded-lg px-3 py-2 text-xs text-white" />
+    </div>
+    <div id="ps-results" class="p-3 overflow-y-auto space-y-1.5 text-xs"></div>
+  </div>
+</div>
+<script>
+(function() {
+  let psPeople = [];
+  const modal = document.getElementById('player-search-modal');
+  const inp = document.getElementById('ps-search-inp');
+  const res = document.getElementById('ps-results');
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function renderPS() {
+    if (!res) return;
+    const q = (inp?.value || '').trim().toLowerCase();
+    const list = psPeople.filter(p => !q || String(p.username || '').toLowerCase().includes(q) || String(p.uid || p.id || '').toLowerCase().includes(q));
+    if (!list.length) {
+      res.innerHTML = `<div class="text-center text-ink-subtle py-4">${q ? 'No matching players found.' : 'No players loaded yet.'}</div>`;
+      return;
+    }
+    res.innerHTML = list.slice(0, 50).map(p => {
+      const uid = p.uid || p.id || '';
+      const nm = p.username || uid;
+      const lvl = p.level || 1;
+      const dot = p.online ? '<span class="w-2 h-2 rounded-full bg-win inline-block"></span>' : '<span class="w-2 h-2 rounded-full bg-obsidian-600 inline-block"></span>';
+      const rk = p.rank && p.rank !== 'none' ? `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300">${esc(p.rank)}</span>` : '';
+      return `<button type="button" data-ps-user="${esc(nm)}" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-obsidian-950 border border-obsidian-700 hover:border-amber-400/50 text-left transition">
+        <div class="min-w-0 flex items-center gap-2">${dot}<div class="min-w-0"><div class="font-bold text-white truncate">${esc(nm)} ${rk}</div><div class="text-[10px] font-mono text-ink-subtle truncate">@${esc(uid)} · Lv ${lvl}</div></div></div>
+        <span class="text-[10px] font-bold text-amber-400 shrink-0">View</span>
+      </button>`;
+    }).join('');
+    res.querySelectorAll('[data-ps-user]').forEach(b => b.addEventListener('click', () => {
+      modal?.classList.add('hidden');
+      modal?.classList.remove('flex');
+      if (typeof window.openPlayerProfile === 'function') window.openPlayerProfile(b.dataset.psUser);
+    }));
+  }
+  async function openPS() {
+    modal?.classList.remove('hidden');
+    modal?.classList.add('flex');
+    if (res) res.innerHTML = '<div class="text-center text-ink-subtle py-4">Loading players...</div>';
+    try {
+      const c = await window.spadeCommunity?.(true);
+      psPeople = Array.isArray(c?.people) ? c.people : [];
+    } catch (_) { psPeople = []; }
+    renderPS();
+    setTimeout(() => inp?.focus(), 50);
+  }
+  document.getElementById('player-search-btn')?.addEventListener('click', openPS);
+  document.getElementById('ps-close-btn')?.addEventListener('click', () => { modal?.classList.add('hidden'); modal?.classList.remove('flex'); });
+  modal?.addEventListener('click', e => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
+  inp?.addEventListener('input', renderPS);
+})();
+</script>
 </body>
 </html>
