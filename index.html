@@ -4623,6 +4623,12 @@ let version=0,busy=false,review=null,mustEnroll=false;
 const backend='https://jolly-fog-4671.jsjfamilyemail.workers.dev';
 const localWorker=location.origin!=='https://gamble.sparklecat.dev';
 const endpoint=localWorker?'/api':backend+'/api';
+let tabCredential='';
+function apiHeaders(){
+ const headers={'Content-Type':'application/json'};
+ if(!localWorker&&tabCredential)headers.Authorization='Bearer '+tabCredential;
+ return headers
+}
 function localCleanup(){
  for(const k of ['spade_sess_pin','spade_sess_uid','spade_sess_room'])try{localStorage.removeItem(k)}catch{}
 }
@@ -4643,7 +4649,7 @@ el('copyBuyer').onclick=async()=>{
  catch{el('status').textContent='Copy the selected account ID'}
 };
 let loginEpoch=0;
-function signedOut(){loginEpoch++;running=false;autoRun++;el('stopAuto').hidden=true;
+function signedOut(){tabCredential='';loginEpoch++;running=false;autoRun++;el('stopAuto').hidden=true;
  clearCommunity();
  el('buyer').value='';el('receipts').textContent='';el('checkout').hidden=true;
  uid='';recent=[];mustEnroll=false;review=null;handActive=false;category='all';favGames=[];available=0;
@@ -5274,13 +5280,19 @@ async function send(action,data={}){
  if(busy)return;
  busy=true;const buttons=document.querySelectorAll('button:not(#stopAuto):not(:disabled)');buttons.forEach(b=>b.disabled=true);
  try{
-  const r=await fetch(endpoint,{credentials:'include',redirect:'error',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,action,version})});
+  const authenticating=!localWorker&&['register','login','transfer'].includes(action);
+  if(authenticating){
+   const probe=await fetch(endpoint,{credentials:'include',redirect:'error',method:'POST',headers:apiHeaders(),body:JSON.stringify({action:'cookieProbe'})});
+   if(!probe.ok)throw Error('Sign-in service unavailable. Check the Worker update and try again.');
+   data={...data,tabFallback:true}
+  }
+  const r=await fetch(endpoint,{credentials:'include',redirect:'error',method:'POST',headers:apiHeaders(),body:JSON.stringify({...data,action,version})});
   const s=await r.json();
-  if(!localWorker&&r.ok&&['register','login','transfer'].includes(action)){
-   const verify=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',redirect:'error',body:JSON.stringify({action:'session'})});
+  if(authenticating&&r.ok){
+   tabCredential=s.tabCredential||'';delete s.tabCredential;
+   const verify=await fetch(endpoint,{method:'POST',headers:apiHeaders(),credentials:'include',redirect:'error',body:JSON.stringify({action:'session'})});
    if(!verify.ok||(await verify.json()).uid!==s.uid){
-    signedOut();el('status').textContent='Sign in with your new or existing password on the direct site. Your browser blocked the session. ';
-    const link=document.createElement('a');link.href=backend;link.textContent='Open Spade';el('status').append(link);return
+    signedOut();el('status').textContent='Session could not be verified. Sign in again with your existing password.';return
    }
   }
   if(s.anonymous){signedOut();return}
@@ -5713,7 +5725,7 @@ function paintRoom(){
 }
 async function readExtra(action){
  const sessionUid=uid,sessionEpoch=loginEpoch;
- const r=await fetch(endpoint,{credentials:'include',method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})});
+ const r=await fetch(endpoint,{credentials:'include',method:'POST',redirect:'error',headers:apiHeaders(),body:JSON.stringify({action})});
  const data=await r.json();
  if(sessionEpoch!==loginEpoch||uid!==sessionUid)throw Error('Session changed');
  if(r.status===401&&!busy)signedOut();
