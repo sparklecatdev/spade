@@ -2022,9 +2022,38 @@ body.dense #lobby-grid { gap: 8px; }
   width: 100%;
   outline: none;
 }
-#lobby-cats .cat-btn[aria-pressed="true"] {
-  background: #e52d49 !important;
-  border-color: #e52d49 !important;
+#lobby .catalog-bar {
+  border-bottom: 1px solid #242933;
+  padding-bottom: 0;
+  gap: 10px;
+}
+#lobby #lobby-cats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#lobby #lobby-cats::-webkit-scrollbar { display: none; }
+#lobby #lobby-cats .cat-btn {
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-bottom: 3px solid transparent !important;
+  background: transparent !important;
+  padding: 12px 2px 11px !important;
+  margin-bottom: -1px !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  color: #969bac !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#lobby #lobby-cats .cat-btn:hover { color: #ffffff !important; }
+#lobby #lobby-cats .cat-btn[aria-pressed="true"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-bottom-color: #f93a51 !important;
   color: #ffffff !important;
 }
 #lobby .tile-tool {
@@ -3800,6 +3829,212 @@ label:has(#turbo) {
   cursor: pointer;
 }
 label:has(#turbo) input { accent-color: #fbbf24; }
+
+
+/* === Pass 1 (5 Screens): Lobby, Shell/Header/Sidebar, Auth Gate, Game Table, Chat Rail === */
+
+/* 1. Shell: Header, Sidebar, Mobile Bottom Bar */
+header {
+  background: #14151b !important;
+  border-bottom: 1px solid #21222b !important;
+}
+#sidebar {
+  background: #14151b !important;
+  border-right: 1px solid #21222b !important;
+}
+#sidebar button {
+  border-radius: 7px;
+  color: #9ba3b4;
+}
+#sidebar button.active {
+  background: #21232d !important;
+  color: #ffffff !important;
+}
+#mobile-bottom-bar {
+  background: #111218 !important;
+  border-top: 1px solid #21222b !important;
+}
+
+/* 2. Lobby: Spotlight, Ticker, Presence, Game Cards */
+#lobby .spotlight {
+  border-radius: 13px !important;
+  border: 1px solid rgba(255,255,255,0.06);
+  min-height: 158px;
+}
+#lobby .spotlight h1 {
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+#lobby #lobby-grid {
+  gap: 10px;
+}
+#lobby .game-card {
+  border-radius: 10px !important;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+#lobby .game-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.18);
+}
+
+/* 3. Sign-in Gate (#auth) */
+#auth {
+  background: #0e0f14 !important;
+  background-image: radial-gradient(circle at 50% 0%, rgba(233, 43, 66, 0.14), transparent 52%) !important;
+}
+#auth .auth-card {
+  background: #14151b !important;
+  border: 1px solid #232632 !important;
+  border-radius: 14px !important;
+}
+#auth input {
+  background: #0e0f14 !important;
+  border: 1px solid #272b38 !important;
+}
+#auth button[value="login"] {
+  background: #e92b42 !important;
+  border-color: #e92b42 !important;
+}
+
+/* 4. Game Table (#table, #play, #stage) */
+#table {
+  background: #14151b !important;
+  border: 1px solid #21222b !important;
+  border-radius: 12px !important;
+}
+#play {
+  background: #1b1d25 !important;
+  border: 1px solid #252834 !important;
+  border-radius: 10px !important;
+}
+#play select,
+#play input:not([type="checkbox"]) {
+  background: #0e0f14 !important;
+  border: 1px solid #282c3a !important;
+}
+#play button[value="bet"] {
+  background: #e92b42 !important;
+  border-color: #e92b42 !important;
+  border-radius: 8px !important;
+}
+#stage {
+  background: #0f1016 !important;
+  border: 1px solid #21222b !important;
+  border-radius: 10px !important;
+}
+
+/* 5. Community Chat Rail (#conversation) */
+#conversation {
+  background: #14151b !important;
+  border-left: 1px solid #21222b !important;
+}
+#messages p {
+  background: #1b1d25 !important;
+  border: 1px solid #232632;
+  border-radius: 9px !important;
+}
+#compose input {
+  background: #0e0f14 !important;
+  border: 1px solid #272b38 !important;
+}
+
+
+/* === Pass 2 (Final 5 Screen Groups): Rewards, Shop/Inv, Account/2FA/Limits, Wallet/Store/Staking, Hub/Social/Staff/Ledger === */
+
+/* Global inner section cards aligned to #14151b / #21222b */
+#room > section:not(#lobby):not(#table),
+#room > form {
+  background: #14151b !important;
+  border: 1px solid #21222b !important;
+  border-radius: 12px !important;
+}
+
+/* 1. Rewards */
+#ready, #invite, .sp-task, #room #rewards > form {
+  background: #0e0f14 !important;
+  border-color: #232632 !important;
+}
+#room #rewards button[data-act="daily"],
+#room #tasks .sp-task button {
+  background: #e92b42 !important;
+  border-color: #e92b42 !important;
+}
+
+/* 2. Shop, Inventory & Cosmetics */
+.sp-item {
+  background: #0e0f14 !important;
+  border-color: #232632 !important;
+}
+#room #shop .sp-item button {
+  background: #e92b42 !important;
+  border-color: #e92b42 !important;
+}
+#cosmetics details,
+#account details,
+#store details,
+#activity details,
+#controls details,
+#liveActions details {
+  background: #0e0f14 !important;
+  border-color: #232632 !important;
+}
+
+/* 3. Account, 2FA & Play Limits */
+#editor {
+  background: #0e0f14 !important;
+  border-color: #232632 !important;
+}
+.sp-ed-row {
+  background: #14151b !important;
+  border-color: #232632 !important;
+}
+#limits label:has(input[type="checkbox"]) {
+  background: #0e0f14 !important;
+  border-color: #232632 !important;
+}
+
+/* 4. Wallet, Staking & Ko-fi Store */
+#wallet input, #staking input, #staking select, #limits input:not([type="checkbox"]),
+#factor input, #admin input, #admin select, #store input {
+  background: #0e0f14 !important;
+  border-color: #272b38 !important;
+}
+#room button[value="deposit"],
+#room button[value="stake"],
+#room button[value="limits"],
+#room button[value="enable"],
+#room button[value="admin"] {
+  background: #e92b42 !important;
+  border-color: #e92b42 !important;
+}
+
+/* 5. Live Hub, Rankings, Friends, Staff, Ledger, Dialog & Live Stats */
+#leaders .line, #contacts .line, #feed .line,
+#partyMenu .line, #offers .line, #stakes .line,
+#person .line, #directory .line,
+#lb-list .line, #lp-list .line, #liveActions .line {
+  background: #0e0f14 !important;
+  border-color: #232632 !important;
+}
+#roomLedger table, #activity table {
+  background: #0e0f14 !important;
+  border-color: #232632 !important;
+}
+#roomLedger thead th, #activity thead th {
+  background: #14151b !important;
+}
+#popup, #desk-stats {
+  background: #14151b !important;
+  border-color: #232632 !important;
+}
+#hub .lh-tab[aria-pressed="true"] {
+  border-bottom-color: #e92b42 !important;
+}
+#stopAuto {
+  background: #e92b42 !important;
+  border-color: #e92b42 !important;
+}
 
 </style>
 </head>
