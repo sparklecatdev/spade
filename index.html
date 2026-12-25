@@ -1521,122 +1521,988 @@ main section:not(.hidden) {
 }
 
 </style>
-<style>#status{position:sticky;top:0;padding:14px 0;background:#0f1115;color:#50dbaa}form,section{background:#191c22;padding:18px;border:1px solid #292d35;border-radius:8px;min-width:0}#auth{max-width:380px;margin:6vh auto}h2{font-size:16px;margin:0 0 12px}input,select,#room form button,#auth button,#hand button,#back,#account button,#rewards button{color:inherit;border:1px solid #363c46;border-radius:6px;padding:11px;background:#101317;font:inherit;margin:5px 3px 10px 0}input,label{display:block;width:100%}button{cursor:pointer;font-weight:650;background:#303641}button[value=bet],button[value=login]{background:#e52d49;color:white}#room form button:hover{border-color:white}#room:not([hidden]){display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr))}#room>section:first-child{grid-column:1/-1}button:disabled{opacity:.5}[hidden]{display:none}
-main{max-width:1160px}header{flex-wrap:wrap}#status{z-index:2}#lobby,#table{grid-column:1/-1;scroll-margin-top:64px}#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}#tiles button{margin:0;background:#111419;transition:transform .18s,border-color .18s}#tiles #room form button:hover{transform:translateY(-2px);border-color:#cb4455}#tiles svg{display:block;width:100%}#table{display:flex;gap:12px;padding:10px}#play{width:285px}#play select,button[value=bet]{width:100%}#stage{flex:1;min-width:0;background:#101318;border-radius:6px;text-align:center;align-content:center;padding:14px}#stage svg{width:min(210px,80%)}#stage:has(.card) svg{display:none}a{color:#d6dfed}label{font-size:12px;font-weight:600;color:#bdc4cf}input,select{font-size:16px;max-width:100%}.card{display:inline-block;padding:16px 6px;background:#fcfcfc;color:#161a20;border-radius:5px;font-weight:800;margin:12px 2px}.red{color:#b01e31}.card[aria-pressed=true]{outline:3px solid #36cf90;transform:translateY(-6px)}section form{padding:0;border:0}#play{padding:12px}#round{color:#57e6ad}#search{margin-bottom:14px}#user{display:inline-block;margin-right:18px;overflow-wrap:anywhere}#secret{user-select:all}
-@media(max-width:650px){main{padding:9px}section,form{padding:12px}#table{flex-direction:column-reverse}#play{width:100%}#stage svg{width:100px}#tiles{grid-template-columns:repeat(2,1fr)}#status{position:static}#tiles button{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#activity{grid-column:1/-1}details div{overflow:auto}summary{cursor:pointer}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #2c3036}td:first-child,th:first-child{text-align:left}.positive td:last-child{color:#54d9a1}.negative td:last-child{color:#fa8191}
-[hidden]{display:none!important}body{font-size:14px;font-variant-numeric:tabular-nums}body:not(.inside) header button:not(.wordmark){visibility:hidden}header{height:60px;gap:6px;flex-wrap:nowrap}#sidebar{position:fixed;top:60px;bottom:0;left:0;width:196px;z-index:32;padding:16px 10px;background:#16181d;border-right:1px solid #292c34;overflow:auto}#sidebar button{display:flex;gap:12px;align-items:center;width:100%;padding:13px;color:#bbc0ce;font-weight:600;border-radius:6px}#sidebar .active,#sidebar button:hover{color:white;background:#272a32}#sidebar svg{width:17px;height:17px}main{width:min(100%,1200px);margin:0 auto;padding:0 18px}#status{top:60px;padding:10px 0;font-size:12px;z-index:5}#room{width:100%}#room>*,#lobby{min-width:0}#lobby{grid-column:1/-1}#lobby-grid{margin-top:15px}#lobby .catalog-bar{margin-top:16px}#search{background:transparent;border:0;margin:0;padding:0;width:100%}#lobby label{margin:0;width:auto}#chips:not([hidden]){display:flex;gap:5px}#chips button{flex:1}#room button[value=bet],#auth button[value=login]{background:#db2641;color:#fff;font-weight:750}#stage{padding:22px}#stage>svg{width:min(220px,65%)}#hand .card{background:white;color:#16181d}#hand .red{color:#c41638}#room>section,#room>form{align-self:start}#room>form,#room>section,#auth{border-radius:8px;border:1px solid #30333c;background:#191c22;padding:16px}#room>form,#auth{overflow-wrap:anywhere}#room>form h2,#auth h2,#room>section h2{font-size:17px;font-weight:700;margin-bottom:12px}#auth{margin:6vh auto;max-width:400px}#room>form p,#account span{overflow-wrap:anywhere}#stage p{overflow-wrap:anywhere}#room #play{max-width:100%}#room input[type=checkbox]{width:auto}#room #activity{max-width:100%}#room button{cursor:pointer}#balance{font-variant-numeric:tabular-nums}#room #table{padding:10px}
-@media(min-width:1024px){body.inside main{width:min(calc(100% - 196px),1200px);margin-left:max(196px,calc(50% - 502px))}}
-@media(max-width:1023px){#sidebar:not(.expanded){display:none}main{padding:0 10px}header .wordmark{font-size:17px}#lobby label.game-search{width:100%}}
-#lobby{container-type:inline-size}#profileLink{width:38px;display:grid;place-items:center;height:38px;flex:none;border-radius:6px}header #logo-btn,#sidebar button:not(:hover):not(.active),header #mobile-menu-btn{background:transparent}#mobile-menu-btn{margin-right:5px}#sidebar button{margin-bottom:4px}#lobby #search{color:#fff;font-size:16px}#lobby .hero-art{max-height:100%}#lobby .catalog-bar{padding-bottom:4px}#lobby-cats button{white-space:nowrap}#lobby .tile-tool{background:transparent}#lobby .tile-tool[aria-pressed=true]{color:#ffc441}#status:empty{display:none}#room #account{display:flex;align-items:center;flex-wrap:wrap}#room #user{width:100%;margin-bottom:10px}
-@container(max-width:570px){#lobby .hero-art{width:56%;right:-5%}#lobby .spotlight h1{font-size:clamp(18px,5.5cqw,26px)}#lobby .game-search{max-width:none;width:100%}#lobby #lobby-cats{gap:0;flex-wrap:wrap}#lobby #lobby-cats button{font-size:clamp(11px,3.4cqw,14px)}}
-</style><style>
-#room #details,#room #reviewOut,#room #ticketOut,#room #ready{width:100%;padding:6px 0 14px;line-height:1.6;color:#cbd2de;overflow-wrap:anywhere}
-#room #ticketOut{user-select:all;color:#63e7ae}#room p:empty{display:none}#auth details{margin-top:14px;padding:10px 0;border-top:1px solid #353840}#auth details p{padding:10px 0;color:#cbd2de}
-</style><style>#stage:has(#visual:not(:empty))>svg,#stage:has(#hand:not(:empty))>svg{display:none}
-#stage #visual{max-width:520px;margin:12px auto;overflow-wrap:anywhere}#stage .draw-value{display:block;color:#fff;font-size:clamp(19px,3vw,36px);letter-spacing:-.03em}
-#visual p{font-size:20px;font-weight:750;margin-top:12px}#pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}#pills span{padding:4px 8px;background:#242832;border-radius:12px;color:#adb4c2;font-size:12px}
-#stage .won,#stage .safe{color:#51dfa6}#stage .safe{background:#15382f;border:1px solid #317a60}
-.steps,.outcome-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:14px auto;max-width:380px}.steps.mine{max-width:310px}
-#stage .steps>*,.outcome-grid span{border-radius:6px;font-weight:750;display:grid;place-items:center;background:#242a34;min-width:0;aspect-ratio:1;margin:0;padding:2px}
-#stage .steps button:hover{background:#374455}.outcome-grid span{font-size:clamp(12px,2vw,18px);overflow-wrap:anywhere;color:#ffc45e}.outcome-grid svg{width:100%;height:100%}#stage #visual .card{padding:14px 8px;margin:4px;font-size:18px}
-#stage .card{animation:dealIn .25s ease-out}@keyframes dealIn{from{opacity:.2;transform:perspective(400px) rotateY(-58deg) translateY(-8px)}to{transform:none;opacity:1}}
-#play #modeRow{margin:8px 0 12px}#play #modeRow select{margin:4px 0}
-@media(max-width:650px){#room #stage{padding:12px}.outcome-grid span{font-size:12px}.steps.mine{max-width:250px}#stage #visual .card{font-size:15px;margin:2px}}
-@media(prefers-reduced-motion:reduce){#stage .card{animation:none}}
-</style><style>#store{min-width:0;overflow-wrap:anywhere}#store a{display:inline-block;color:#55dfae;padding:14px 0;font-weight:700}#store summary{cursor:pointer;padding-top:12px}#store p{line-height:1.55}#receipts{white-space:pre-line}#buyer{max-width:100%}</style><style>#sidebar{display:block!important;transform:none!important;overflow-y:auto;height:calc(100dvh - 60px);padding:10px}
-#sidebar[hidden],#sidebar button[hidden]{display:none!important}
-#sidebar button{font-size:12px;padding:8px;gap:7px;margin:0;line-height:1.4}
-#sidebar nav{margin-bottom:10px}
-#sidebar nav button{font-weight:500;color:#adb5c2}
-.header-tools button{display:inline-flex;align-items:center;justify-content:center;min-width:29px;height:32px;padding:6px}
-.header-tools svg{width:16px;height:16px}
-#header-username{max-width:95px;text-overflow:ellipsis;overflow:hidden}
-#conversation,#popup{background:#181b22;border:1px solid #333842;color:#edf0f4;padding:14px;overflow:auto}
-#conversation{position:fixed;z-index:80;right:0;top:60px;width:min(100%,345px);bottom:0;display:flex;flex-direction:column;gap:10px}
-#popup{width:min(420px,94vw);margin:auto;border-radius:8px;max-height:85dvh}
-#popup::backdrop{background:#0009}
-#dismiss,#closeChat{float:right;align-self:end}
-#messages{flex:1;overflow:auto}
-#compose{display:flex;padding:0;gap:4px}
-#compose input{min-width:0}
-#messages p,#info,#person,#editor,.line,#tasks,#notice{overflow-wrap:anywhere;white-space:pre-line;line-height:1.65}
-#messages p{padding:6px 0}
-.line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid #30333b;padding:9px 0}
-.line>span:first-child{margin-right:auto}
-#room .line button,#presence-list button,#conversation button,#popup button,#recentGames button{padding:5px 8px;font-size:12px;min-height:28px}
-.portrait{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:5px;background:#343841}
-.portrait img{width:100%;height:100%;object-fit:cover}
-#room .who,#conversation .who{display:inline-flex;align-items:center;background:transparent;color:#f3f4f7;font-weight:600;font-size:12px;gap:3px;padding:3px}
-#recentGames,#live-ticker,#presence-list{overflow:auto;white-space:nowrap;display:flex;gap:7px}
-#recentGames>*{flex-shrink:0}
-#lobby>div,#room>section{min-width:0}
-#desk-stats{position:fixed;z-index:90;right:16px;bottom:18px;width:250px;background:#191d24;border-radius:8px;padding:12px}
-#stats-grip{touch-action:none;cursor:move}
-#stats-metrics{white-space:pre-line}
-body.dense #sidebar button{padding:5px}
-body.dense #lobby-grid{gap:6px}
-@media(max-width:1023px){#sidebar:not(.expanded){display:none!important}#sidebar.expanded{display:block!important;width:224px}#header-username,#compact-toggle-btn,#fair-open-btn{display:none!important}}
-@media(max-width:680px){#sound-toggle-btn,#notif-btn{display:none!important}.header-tools{gap:1px!important}header #profileLink{padding:0}#header-avatar{margin:0}#live-presence-bar>div{max-width:100%}}
-#live-presence-bar>div:first-child{display:flex!important;max-width:100%}
-#live-presence-bar{margin:6px 0 12px}
-#recentGames:not(:empty){margin-bottom:12px}
-header .header-tools #profileLink{display:flex!important;width:auto!important}
-#header-avatar{display:grid;place-items:center;background:transparent}
-#header-avatar .portrait{width:26px;height:26px}
-#sidebar button>span{white-space:nowrap}
-#sidebar .side-main button{font-size:11px;gap:3px;padding:8px 4px}
-#sidebar .side-main button>span:first-child{gap:5px}
-#sidebar #sidebar-inv-badge,#sidebar #sidebar-friends-badge{padding:2px}
-#sidebar #sidebar-inv-badge:empty,#sidebar #sidebar-friends-badge:empty{display:none}
-#sidebar .side-main #side-store-btn>span:last-child{font-size:9px}
-#room #tasks{display:block}
-#desk-stats svg{width:100%}
-#autoPanel input{max-width:100%;width:100%;min-width:0}
-#autoPanel label{display:block;font-size:11px}
-#stopAuto{position:fixed;bottom:20px;right:18px;z-index:120}
-#room #autoPanel{padding:8px}
-#room .who{white-space:nowrap}
-#live-ticker{min-width:0}
-#room #play{min-width:0}
-#hub .hidden{display:none!important}
-#hub .lh-tab[aria-pressed=true]{background:#b82038}
-#hub input{min-width:0}
-#hub .grid>*{min-width:0}
-#hub>div:first-of-type{padding:4px 0;flex-wrap:wrap}
-#hub .lh-tab{padding:8px 7px;border:0;font-size:11px}
-#hub>div:nth-of-type(2){padding:12px 0}
-#sr-roul-num{min-width:52px;flex-shrink:0}
-#hub button:not([class]),#room :is(#management,#inventory,#friends,#race,#account,#rewards,#limits,#member,#activity,#store,#factor,#admin,#wallet,#staking) button:not(.who),#popup button,#conversation button:not(.who){padding:8px 10px;border-radius:6px;margin:3px 2px;line-height:1.4;background:#30363f;color:#edf2f7;font-weight:600;font-size:12px}
-#popup input,#editor input:not([type=color]){width:100%;padding:8px;background:#101216;border:1px solid #30363f;border-radius:6px}
-#info p{margin:12px 0}
-#hub .lh-tab[aria-pressed=false]{background:transparent;color:#c2cad4}
-#room #rewards button[data-act=daily],#room #editor button:first-of-type{background:#db2641}
-#room #play #autoPanel{margin-top:10px;line-height:1.5;font-size:12px;cursor:pointer}
-#room #play #autoPanel p{font-size:11px;color:#a2a9b4}
-#room #play #autoPanel button,#stopAuto{background:#d82c45;color:white;padding:10px;border-radius:6px;font-weight:700}
-#hotkeys{width:auto;height:auto;display:inline;margin-right:4px}
-#stage label:has(#hotkeys){font-size:11px;display:inline-flex;align-items:center;gap:4px}
-#sr-roul-num{font-size:18px}
-.tokenFace{display:grid;place-items:center;margin:40px auto 15px;width:105px;height:105px;border-radius:50%;font-size:58px;color:#593618;border:6px double #ffd87f;background:#e5ac48}
-#prog-jp-pill{display:inline-block;padding:6px 10px;font-weight:700;color:#f6c875;border-radius:6px;margin-bottom:10px}
-#auth .wordmark{display:flex;justify-content:center;align-items:center;gap:7px;font-style:italic;font-size:23px}
-#auth .wordmark svg{width:28px;height:32px}
-#auth .signin-brand{margin-bottom:15px}
-#hub .lh-tab{flex:1 1 auto}
-#cosmetics summary{padding:10px 0;cursor:pointer}
-#itemChoices input{width:auto;margin:0}
-#itemChoices{font-size:12px}
-#roomLedger{overflow:auto}
-#roomLedger table{width:100%;font-size:12px;text-align:right;white-space:nowrap}
-#roomLedger :is(td,th){padding:10px;border-bottom:1px solid #2a303b}
-#roomLedger :is(td,th):first-child{text-align:left}
-#roomLedger th{color:#b4bcc9}
-#ledgerTabs button{padding:7px 10px;margin:0 5px 8px 0;border-radius:6px;font-size:12px}
-#status:empty{display:none}
-#ledger{grid-column:1/-1}
-</style></head><body class="bg-obsidian-900 text-white min-h-screen flex flex-col">
+<style id="spade-worker-ui">
+[hidden] { display: none !important; }
+body {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  background-color: #111316;
+  color: #edf0f5;
+  overflow-x: hidden;
+}
+body:not(.inside) header,
+body:not(.inside) #sidebar,
+body:not(.inside) #mobile-bottom-bar,
+body:not(.inside) #sidebar-backdrop { display: none !important; }
+
+/* Header polish matching original Spade */
+header {
+  height: 60px;
+  background: #14171c;
+  border-bottom: 1px solid #242933;
+}
+header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+header .wordmark svg { width: 24px; height: 26px; }
+.header-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#header-avatar .portrait { width: 22px; height: 22px; margin: 0; border-width: 1.5px; }
+#profileLink { height: 34px; }
+
+/* Status banner: sleek subtle pill, hidden when empty */
+#status:empty { display: none !important; }
+#status {
+  margin: 0 0 12px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  color: #50dbaa;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Auth gate matching original Spade #auth-gate */
+#auth {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0c0e11;
+  background-image: radial-gradient(circle at 50% 0%, rgba(229, 45, 73, 0.12), transparent 55%);
+  padding: 16px;
+  overflow-y: auto;
+}
+#auth .auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: #14171c;
+  border: 1px solid #242933;
+  border-radius: 14px;
+  padding: 28px 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+#auth .signin-brand {
+  text-align: center;
+  margin-bottom: 20px;
+}
+#auth .wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+#auth .wordmark svg { width: 30px; height: 32px; }
+#auth .signin-brand p {
+  color: #9ba3b4;
+  font-size: 13px;
+  margin: 0;
+}
+#auth label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9ba3b4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+#auth input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #0c0e11;
+  border: 1px solid #2b313d;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s;
+}
+#auth input:focus { border-color: #e52d49; }
+#auth .auth-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+#auth button {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #2b313d;
+  background: #1f242d;
+  color: #edf0f5;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+#auth button:hover { background: #282e39; }
+#auth button[value="login"] {
+  background: #e52d49;
+  border-color: #e52d49;
+  color: #ffffff;
+}
+#auth button[value="login"]:hover { background: #f03854; }
+#auth details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #242933;
+}
+#auth details summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ba3b4;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#auth details summary:hover { color: #ffffff; }
+#auth details p {
+  font-size: 12px;
+  color: #87909f;
+  line-height: 1.5;
+  margin: 10px 0 12px;
+}
+#auth details button[value="transfer"] { width: 100%; }
+
+/* Sidebar: exact old desktop static rail + smooth mobile slide-over drawer */
+#sidebar {
+  width: 224px;
+  background: #14171c;
+  border-right: 1px solid #242933;
+  z-index: 45;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+@media (min-width: 1024px) {
+  #sidebar {
+    position: sticky;
+    top: 60px;
+    height: calc(100dvh - 60px);
+    transform: none !important;
+    flex-shrink: 0;
+  }
+  #sidebar-backdrop { display: none !important; }
+}
+@media (max-width: 1023px) {
+  #sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    height: 100dvh;
+    width: 248px;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+  #sidebar.expanded {
+    transform: translateX(0);
+  }
+  #sidebar.expanded ~ main #sidebar-backdrop,
+  body.sidebar-open #sidebar-backdrop {
+    display: block !important;
+  }
+}
+#sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ba3b4;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+#sidebar button:hover {
+  background: #1e222b;
+  color: #ffffff;
+}
+#sidebar button.active {
+  background: #242933;
+  color: #ffffff;
+}
+#sidebar nav button {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+#sidebar .side-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+#sidebar .side-main button {
+  justify-content: space-between;
+}
+#sidebar .side-level {
+  margin: 8px 0 14px;
+}
+#sidebar .side-account-group {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #242933;
+}
+#sidebar .side-account-group .group-title {
+  padding: 0 10px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+#sidebar .side-staff-wrap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #242933;
+}
+#sidebar #sidebar-inv-badge:empty,
+#sidebar #sidebar-friends-badge:empty { display: none; }
+#sidebar svg { width: 15px; height: 15px; flex-shrink: 0; }
+body.dense #sidebar button { padding: 5px 8px; font-size: 11px; }
+body.dense #lobby-grid { gap: 8px; }
+
+/* Main room layout */
+#room {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+#room > section:not(#lobby):not(#table),
+#room > form {
+  background: #14171c;
+  border: 1px solid #242933;
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+#room > section h2,
+#room > form h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+#room form:not(#play) input:not([type="checkbox"]):not([type="color"]),
+#room form:not(#play) select,
+#room section input:not([type="checkbox"]):not([type="color"]):not(#search):not(#sr-crash-bet):not(#sr-roul-bet):not(#lb-name):not(#lb-amt),
+#room section select:not(#game):not(#choice):not([name="mode"]) {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  padding: 9px 12px;
+  margin: 6px 0 10px;
+  background: #0c0e11;
+  border: 1px solid #2b313d;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+#room form:not(#play) input:focus,
+#room form:not(#play) select:focus {
+  border-color: #e52d49;
+}
+#room input[type="checkbox"] {
+  width: auto;
+  display: inline-block;
+  accent-color: #e52d49;
+  cursor: pointer;
+}
+#room label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ba3b4;
+}
+#room button:disabled { opacity: 0.45; cursor: not-allowed; }
+#room :is(#management,#inventory,#friends,#race,#account,#rewards,#limits,#member,#activity,#store,#factor,#admin,#wallet,#staking,#ledgerTabs) button:not(.who):not(.cat-btn):not(.tile-play):not(.tile-tool):not(.lh-tab),
+#popup button,
+#conversation button:not(.who) {
+  padding: 7px 12px;
+  border-radius: 7px;
+  margin: 3px 4px 3px 0;
+  background: #222732;
+  border: 1px solid #2f3644;
+  color: #edf0f5;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+#room :is(#management,#inventory,#friends,#race,#account,#rewards,#limits,#member,#activity,#store,#factor,#admin,#wallet,#staking,#ledgerTabs) button:not(.who):not(.cat-btn):not(.tile-play):not(.tile-tool):not(.lh-tab):hover,
+#popup button:hover,
+#conversation button:not(.who):hover {
+  background: #2c3340;
+  border-color: #3f485a;
+}
+#room #rewards button[data-act="daily"],
+#room #editor button:first-of-type,
+#room button[value="bet"],
+#room button[value="admin"],
+#room button[value="limits"],
+#room button[value="stake"],
+#room button[value="deposit"],
+#room button[value="enable"],
+#room button[value="promo"],
+#room button[value="password"],
+#room #runAuto,
+#stopAuto {
+  background: #e52d49;
+  border-color: #e52d49;
+  color: #ffffff;
+  font-weight: 700;
+}
+#room #rewards button[data-act="daily"]:hover,
+#room button[value="bet"]:hover,
+#room button[value="admin"]:hover,
+#room #runAuto:hover,
+#stopAuto:hover {
+  background: #f03854;
+}
+
+/* Lobby polish */
+#lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  container-type: inline-size;
+}
+#notice:empty { display: none; }
+#notice {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #1a1f28;
+  border: 1px solid #2b313d;
+  color: #cbd5e1;
+  font-size: 12px;
+  margin: 0;
+}
+#live-ticker {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  color: #9ba3b4;
+}
+#live-ticker::-webkit-scrollbar { display: none; }
+#live-presence-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#presence-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+#presence-list::-webkit-scrollbar { display: none; }
+#prog-jp-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.04));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#recentGames:empty { display: none; }
+#recentGames {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 2px;
+}
+#recentGames button {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #1a1e26;
+  border: 1px solid #292f3b;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#recentGames button:hover { border-color: #e52d49; color: #fff; }
+#lobby .catalog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#lobby .game-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #0c0e11;
+  border: 1px solid #2b313d;
+  min-width: 190px;
+  max-width: 280px;
+  flex: 1 1 190px;
+}
+#lobby .game-search svg { width: 14px; height: 14px; color: #6b7280; flex-shrink: 0; }
+#lobby #search {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: #ffffff;
+  font-size: 13px;
+  width: 100%;
+  outline: none;
+}
+#lobby-cats .cat-btn[aria-pressed="true"] {
+  background: #e52d49 !important;
+  border-color: #e52d49 !important;
+  color: #ffffff !important;
+}
+#lobby .tile-tool {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+#lobby .tile-tool[aria-pressed="true"] { color: #fbbf24; }
+#empty {
+  text-align: center;
+  padding: 28px 12px;
+  color: #87909f;
+  font-size: 13px;
+}
+
+/* Game Table: Stake-style left bet rail + right stage */
+#table {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  background: #14171c;
+  border: 1px solid #242933;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+#play {
+  width: 296px;
+  flex-shrink: 0;
+  background: #181c23;
+  border: 1px solid #252b36;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#play h2 {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ba3b4;
+  margin: 0 0 2px;
+}
+#play select,
+#play input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  background: #0c0e11;
+  border: 1px solid #2b313d;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 4px;
+  outline: none;
+}
+#play select:focus,
+#play input:focus { border-color: #e52d49; }
+#play #chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#play #chips button {
+  padding: 7px 6px;
+  border-radius: 6px;
+  background: #232833;
+  border: 1px solid #2f3644;
+  color: #edf0f5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#play #chips button:hover { background: #2c3340; }
+#play button[value="bet"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 2px;
+}
+#play #hint {
+  font-size: 11px;
+  color: #87909f;
+  margin: 0;
+  line-height: 1.4;
+}
+#play #autoPanel {
+  margin-top: 6px;
+  padding: 10px;
+  background: #12151b;
+  border: 1px solid #252b36;
+  border-radius: 8px;
+  font-size: 12px;
+}
+#play #autoPanel summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+#play #autoPanel p { font-size: 11px; color: #87909f; margin: 6px 0; }
+#play #autoPanel button { width: 100%; padding: 9px; border-radius: 7px; margin-top: 4px; }
+#itemChoices { font-size: 12px; }
+#itemChoices input { width: auto; margin: 0 6px 0 0; }
+
+#stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 360px;
+  background: #0c0e11;
+  border: 1px solid #242933;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+#stage > svg { width: min(220px, 68%); }
+#stage:has(.card) > svg,
+#stage:has(#visual:not(:empty)) > svg,
+#stage:has(#hand:not(:empty)) > svg { display: none; }
+#stage #title {
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0;
+}
+#stage #round {
+  color: #50dbaa;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#stage #visual {
+  width: 100%;
+  max-width: 540px;
+  margin: 6px auto;
+  overflow-wrap: anywhere;
+}
+#stage .draw-value {
+  display: block;
+  color: #ffffff;
+  font-size: clamp(24px, 3.6vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+#pills {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#pills span {
+  padding: 3px 9px;
+  background: #1a1f28;
+  border: 1px solid #2b313d;
+  border-radius: 999px;
+  color: #9ba3b4;
+  font-size: 11px;
+  font-weight: 600;
+}
+.card {
+  display: inline-block;
+  padding: 14px 10px;
+  background: #fcfcfc;
+  color: #161a20;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 18px;
+  margin: 6px 3px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  animation: dealIn 0.22s ease-out;
+}
+.red { color: #c41638 !important; }
+.card[aria-pressed="true"] {
+  outline: 3px solid #36cf90;
+  transform: translateY(-6px);
+}
+@keyframes dealIn {
+  from { opacity: 0.2; transform: perspective(400px) rotateY(-50deg) translateY(-6px); }
+  to { transform: none; opacity: 1; }
+}
+.steps, .outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px auto;
+  max-width: 390px;
+  width: 100%;
+}
+.steps.mine { max-width: 320px; }
+#stage .steps > *, .outcome-grid span {
+  border-radius: 7px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  background: #1e242f;
+  border: 1px solid #2c3545;
+  color: #edf0f5;
+  min-width: 0;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 2px;
+}
+#stage .steps button:hover { background: #2c3647; border-color: #4b5a73; }
+#stage .won, #stage .safe { color: #51dfa6; }
+#stage .safe { background: #14362c; border-color: #2f7b60; }
+.outcome-grid span { font-size: clamp(11px, 2vw, 17px); color: #fbbf24; }
+.outcome-grid svg { width: 100%; height: 100%; }
+.tokenFace {
+  display: grid;
+  place-items: center;
+  margin: 24px auto 12px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  font-size: 56px;
+  color: #593618;
+  border: 6px double #ffd87f;
+  background: #e5ac48;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+#stage label:has(#hotkeys) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #87909f;
+  cursor: pointer;
+}
+#back {
+  padding: 7px 14px;
+  border-radius: 7px;
+  background: #1e232c;
+  border: 1px solid #2f3644;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#back:hover { background: #282e39; color: #fff; }
+#hand button {
+  padding: 8px 12px;
+  border-radius: 7px;
+  margin: 4px 3px;
+  background: #232833;
+  border: 1px solid #353d4d;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+#hand .card { background: #fcfcfc; color: #161a20; }
+
+/* Tables & Ledger */
+#roomLedger, #activity details div { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 12px;
+}
+td, th {
+  padding: 10px 12px;
+  border-bottom: 1px solid #242933;
+}
+th { color: #87909f; font-weight: 700; font-size: 11px; text-transform: uppercase; }
+td:first-child, th:first-child { text-align: left; }
+.positive td:last-child { color: #54d9a1; font-weight: 700; }
+.negative td:last-child { color: #fa8191; font-weight: 700; }
+
+/* Rows / Users / Portraits */
+.line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #222731;
+  padding: 9px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.line:last-child { border-bottom: 0; }
+.line > span:first-child { margin-right: auto; }
+.portrait {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #4b5563;
+  border-radius: 50%;
+  overflow: hidden;
+  vertical-align: middle;
+  background: #262b35;
+  flex-shrink: 0;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  color: #f3f4f7;
+  font-weight: 650;
+  font-size: 12px;
+  padding: 2px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.who:hover { color: #fbbf24; }
+
+/* Live Hub tabs */
+#hub .lh-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+#hub .lh-tab[aria-pressed="true"] {
+  border-bottom-color: #e52d49;
+  color: #ffffff;
+}
+#hub .shared-roulette-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Chat rail */
+#conversation {
+  position: fixed;
+  z-index: 80;
+  right: 0;
+  top: 60px;
+  bottom: 0;
+  width: min(100%, 340px);
+  background: #14171c;
+  border-left: 1px solid #242933;
+  color: #edf0f5;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.4);
+}
+#conversation .chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#conversation h2 { margin: 0; font-size: 14px; font-weight: 800; color: #fff; }
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+#messages p {
+  padding: 8px 10px;
+  margin: 0 0 6px;
+  border-radius: 8px;
+  background: #1a1e26;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+#compose {
+  display: flex;
+  gap: 6px;
+}
+#compose input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 11px;
+  background: #0c0e11;
+  border: 1px solid #2b313d;
+  border-radius: 7px;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+}
+#compose input:focus { border-color: #e52d49; }
+
+/* Dialog modal */
+#popup {
+  width: min(440px, 94vw);
+  max-height: 85dvh;
+  margin: auto;
+  background: #14171c;
+  border: 1px solid #2b313d;
+  border-radius: 12px;
+  color: #edf0f5;
+  padding: 20px;
+  overflow: auto;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+#popup::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(2px); }
+#dismiss { float: right; }
+#info p { margin: 10px 0; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; font-size: 13px; }
+#info h2 { font-size: 16px; font-weight: 800; color: #fff; margin: 0 0 8px; }
+
+/* Floating Live Stats */
+#desk-stats {
+  position: fixed;
+  z-index: 90;
+  right: 16px;
+  bottom: 70px;
+  width: 248px;
+  background: #14171c;
+  border: 1px solid #2b313d;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+#stats-grip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  touch-action: none;
+  cursor: move;
+  margin-bottom: 8px;
+}
+#stats-grip svg { width: 14px; height: 14px; color: #6b7280; }
+#stats-grip button {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #232833;
+  border: 0;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+#stats-fold { margin-left: auto; }
+#stats-metrics {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  white-space: pre-line;
+  margin-bottom: 8px;
+}
+#desk-stats svg { width: 100%; }
+
+/* Stop auto floating pill */
+#stopAuto {
+  position: fixed;
+  bottom: 72px;
+  right: 18px;
+  z-index: 120;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(229, 45, 73, 0.4);
+  cursor: pointer;
+}
+
+/* Ko-fi Store & Account specifics */
+#store a { display: inline-block; color: #50dbaa; font-weight: 700; padding: 10px 0; }
+#store summary, #account details summary, #cosmetics summary { cursor: pointer; font-weight: 700; color: #cbd5e1; padding: 6px 0; }
+#receipts, #details, #reviewOut, #ticketOut, #ready { white-space: pre-line; line-height: 1.55; color: #cbd5e1; overflow-wrap: anywhere; font-size: 13px; }
+#ticketOut { user-select: all; color: #50dbaa; font-weight: 700; }
+#secret { user-select: all; font-family: monospace; color: #fbbf24; word-break: break-all; }
+#room p:empty { display: none; }
+
+/* Responsive mobile layout */
+@media (max-width: 1023px) {
+  #table { flex-direction: column-reverse; }
+  #play { width: 100%; }
+  #header-username, #compact-toggle-btn, #fair-open-btn { display: none !important; }
+  #conversation { bottom: 56px; width: 100%; }
+}
+@media (max-width: 650px) {
+  #stage { min-height: 280px; padding: 14px; }
+  #stage > svg { width: 130px; }
+  .steps.mine { max-width: 260px; }
+  #sound-toggle-btn, #notif-btn { display: none !important; }
+  #room > section:not(#lobby):not(#table), #room > form { padding: 14px; }
+  #lobby .hero-art { width: 58%; right: -6%; max-height: 100%; }
+  #lobby .spotlight h1 { font-size: clamp(19px, 6cqw, 28px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, #stage .card { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body class="bg-obsidian-900 text-white min-h-screen flex flex-col">
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
 <linearGradient id="ink-gold" x2=".72" y2="1"><stop offset="0.000" stop-color="#fffecc"/><stop offset="0.333" stop-color="#ffde65"/><stop offset="0.667" stop-color="#f99c21"/><stop offset="1.000" stop-color="#a64302"/></linearGradient><linearGradient id="ink-rim" x2="1" y2="0"><stop offset="0.000" stop-color="#9b3807"/><stop offset="0.167" stop-color="#ffb830"/><stop offset="0.333" stop-color="#fff7aa"/><stop offset="0.500" stop-color="#f89519"/><stop offset="0.667" stop-color="#9c3802"/><stop offset="0.833" stop-color="#ffd459"/><stop offset="1.000" stop-color="#fff9b4"/></linearGradient><linearGradient id="ink-red" x2=".72" y2="1"><stop offset="0.000" stop-color="#ffb08a"/><stop offset="0.333" stop-color="#ff384a"/><stop offset="0.667" stop-color="#c70829"/><stop offset="1.000" stop-color="#6d0226"/></linearGradient><linearGradient id="ink-steel" x2="1" y2="0"><stop offset="0.000" stop-color="#657fa7"/><stop offset="0.200" stop-color="#fcffff"/><stop offset="0.400" stop-color="#8293b4"/><stop offset="0.600" stop-color="#485675"/><stop offset="0.800" stop-color="#97add2"/><stop offset="1.000" stop-color="#ffffff"/></linearGradient><linearGradient id="ink-white" x2=".72" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.500" stop-color="#f2f5ff"/><stop offset="1.000" stop-color="#b9c6e2"/></linearGradient><linearGradient id="ink-paper" x2="0" y2="1"><stop offset="0.000" stop-color="#6a7190"/><stop offset="0.200" stop-color="#ece5df"/><stop offset="0.400" stop-color="#fffefa"/><stop offset="0.600" stop-color="#ffffff"/><stop offset="0.800" stop-color="#f0e1d9"/><stop offset="1.000" stop-color="#9d7f89"/></linearGradient><linearGradient id="ink-cyan" x2=".72" y2="1"><stop offset="0.000" stop-color="#d4fffe"/><stop offset="0.333" stop-color="#4feaff"/><stop offset="0.667" stop-color="#1960f7"/><stop offset="1.000" stop-color="#142085"/></linearGradient><linearGradient id="ink-violet" x2=".72" y2="1"><stop offset="0.000" stop-color="#fff3ff"/><stop offset="0.333" stop-color="#d99fff"/><stop offset="0.667" stop-color="#7b41ff"/><stop offset="1.000" stop-color="#450491"/></linearGradient><linearGradient id="ink-green" x2=".72" y2="1"><stop offset="0.000" stop-color="#f8ffaf"/><stop offset="0.333" stop-color="#75fca2"/><stop offset="0.667" stop-color="#12b582"/><stop offset="1.000" stop-color="#006858"/></linearGradient><linearGradient id="ink-dark" x2=".72" y2="1"><stop offset="0.000" stop-color="#6777a0"/><stop offset="0.333" stop-color="#28324d"/><stop offset="0.667" stop-color="#16182a"/><stop offset="1.000" stop-color="#0a0a17"/></linearGradient>
 <g id="art-mark"><path d="M0 -22 C-4 -15 -19 -8 -19 2 A11 11 0 0 0 -3 13 L-7 20 H7 L3 13 A11 11 0 0 0 19 2 C19 -8 4 -15 0 -22" fill="#fa384e"/></g>
@@ -1686,113 +2552,110 @@ header .header-tools #profileLink{display:flex!important;width:auto!important}
 <g id="art-sym-C"><path d="M-16 10Q-18 -15 6 -26Q8 -14 18 5" fill="none" stroke="#2cc18d" stroke-width="4"/><path d="M4 -25Q-14 -34 -22 -19Q-9 -14 4 -25" fill="#2cc18d"/><circle cx="-13" cy="10" r="15" fill="#ef3e53"/><circle cx="14" cy="8" r="16" fill="#ef3e53"/><circle cx="-19" cy="4" r="3" fill="#edf1f9"/><circle cx="8" cy="1" r="4" fill="#edf1f9"/></g>
 <g id="art-sym-S"><path d="M0 -32L10 -10L32 -8L15 7L21 29L0 17L-21 29L-15 7L-32 -8L-10 -10Z" fill="#f6b542" stroke="#fff7aa" stroke-width="2"/></g>
 </defs></svg>
-  <header class="sticky top-0 z-40 h-15 h-[60px] bg-obsidian-850 border-b border-obsidian-600 px-3 sm:px-5 flex items-center justify-between gap-2">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 h-[60px] bg-obsidian-850 border-b border-obsidian-600 px-3 sm:px-5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2 sm:gap-3">
-      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
-      <button id="logo-btn" class="wordmark" aria-label="Spade lobby"><svg viewBox="-22 -23 44 46" aria-hidden="true"><use href="#art-mark"/></svg><span>SPADE</span></button>
-
+      <button id="logo-btn" type="button" class="wordmark" aria-label="Spade lobby">
+        <svg viewBox="-22 -23 44 46" aria-hidden="true"><use href="#art-mark"/></svg>
+        <span class="font-black italic tracking-tight text-lg text-white">SPADE</span>
+      </button>
     </div>
 
     <!-- Center Balance Pill -->
-    <button type="button" id="wallet-open-btn" aria-label="Open wallet" class="cash-tools flex items-center bg-obsidian-950 rounded-md overflow-hidden border border-obsidian-600">
-      <span id="balance-pill-btn" class="flex items-center gap-2 px-3 py-1.5 hover:bg-obsidian-800 transition" title="Open Wallet & Stats">
+    <button type="button" id="wallet-open-btn" aria-label="Open wallet" class="cash-tools flex items-center bg-obsidian-950 rounded-md overflow-hidden border border-obsidian-600 hover:border-obsidian-500 transition">
+      <span id="balance-pill-btn" class="flex items-center gap-2 px-3 py-1.5 hover:bg-obsidian-800 transition" title="Open Wallet &amp; Stats">
         <span class="w-4 h-4 rounded-full bg-win text-obsidian-950 flex items-center justify-center text-[10px] font-black">$</span>
         <span id="balance" class="text-sm sm:text-[15px] font-bold tabular text-white">—</span>
       </span>
       <span id="wallet-label" class="btn-primary text-xs font-bold px-2.5 sm:px-4 py-2 flex items-center gap-1 shrink-0" title="Wallet">
-        <span class="hidden xs:inline sm:inline">Wallet</span>
+        <span class="hidden sm:inline">Wallet</span>
         <span class="sm:hidden">+</span>
       </span>
     </button>
+
     <!-- Right Utilities -->
     <div class="header-tools flex items-center gap-1.5">
-
-      <button id="profileLink" title="My profile" aria-label="My profile" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-obsidian-800 border border-obsidian-600 hover:border-obsidian-500 text-xs font-semibold text-white transition">
+      <button id="profileLink" type="button" title="My profile" aria-label="My profile" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-obsidian-800 border border-obsidian-600 hover:border-obsidian-500 text-xs font-semibold text-white transition">
         <span id="header-avatar" class="w-5 h-5 rounded-full bg-crimson text-[10px] font-black flex items-center justify-center">P</span>
-        <span id="header-username" class="hidden sm:inline max-w-[84px] truncate">Player1</span>
+        <span id="header-username" class="hidden sm:inline max-w-[84px] truncate">Player</span>
       </button>
-      <button id="fair-open-btn" title="Fairness" class="hidden sm:flex p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
+      <button id="fair-open-btn" type="button" title="Fairness" class="hidden sm:flex p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
         <i data-lucide="shield-check" class="w-4 h-4 text-win"></i>
       </button>
-
       <button id="notif-btn" type="button" title="Notifications" class="relative p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
         <i data-lucide="bell" class="w-4 h-4"></i>
         <span id="notif-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-crimson text-white text-[9px] font-black flex items-center justify-center tabular">0</span>
       </button>
-      <button id="chat-toggle-btn" title="Community Chat" class="p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
+      <button id="chat-toggle-btn" type="button" title="Community Chat" class="p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
         <i data-lucide="message-square" class="w-4 h-4"></i>
       </button>
-      <button id="compact-toggle-btn" title="Compact Mode" class="hidden sm:flex p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
+      <button id="compact-toggle-btn" type="button" title="Compact Mode" class="hidden sm:flex p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
         <i data-lucide="minimize-2" class="w-4 h-4" id="compact-icon"></i>
       </button>
-      <button id="sound-toggle-btn" title="Toggle Sound" class="hidden sm:flex p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
+      <button id="sound-toggle-btn" type="button" title="Toggle Sound" class="hidden sm:flex p-2 rounded-md text-ink-muted hover:text-white hover:bg-obsidian-700 transition">
         <i data-lucide="volume-2" class="w-4 h-4" id="sound-icon"></i>
       </button>
     </div>
   </header>
 
-<aside id="desk-stats" hidden aria-label="Live session stats">
-<div id="stats-grip"><i data-lucide="grip-vertical"></i> Live Stats <button id="stats-fold" aria-label="Collapse stats" aria-expanded="true">−</button><button class="stats-open" aria-label="Close stats">×</button></div>
-<div id="stats-data"><div id="stats-metrics"></div><svg viewBox="0 0 230 60" aria-label="Session profit"></svg></div></aside>
-    <aside id="sidebar" hidden class="fixed lg:static inset-y-0 left-0 z-30 w-56 bg-obsidian-850 border-r border-obsidian-600 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col py-3 px-2.5 overflow-y-auto shrink-0">
+  <!-- FLOATING LIVE STATS -->
+  <aside id="desk-stats" hidden aria-label="Live session stats">
+    <div id="stats-grip">
+      <i data-lucide="grip-vertical"></i>
+      <span>Live Stats</span>
+      <button id="stats-fold" type="button" aria-label="Collapse stats" aria-expanded="true">−</button>
+      <button type="button" class="stats-open" aria-label="Close stats">×</button>
+    </div>
+    <div id="stats-data">
+      <div id="stats-metrics"></div>
+      <svg viewBox="0 0 230 60" aria-label="Session profit"></svg>
+    </div>
+  </aside>
+
+  <!-- APP SHELL -->
+  <div class="flex flex-1 min-h-0 relative">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" hidden class="flex flex-col py-3 px-2.5 shrink-0">
       <div class="flex items-center justify-between lg:hidden px-2 mb-2">
         <span class="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">Menu</span>
-        <button id="sidebar-close-btn" class="p-1 text-ink-muted hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button id="sidebar-close-btn" type="button" class="p-1 text-ink-muted hover:text-white" style="width:auto"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
       <div class="side-main">
-        <button data-page="lobby" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs font-semibold text-white bg-obsidian-700 transition">
-          <i data-lucide="layout-grid" class="w-4 h-4 text-crimson"></i>
-          <span>Lobby</span>
+        <button type="button" data-page="lobby" class="nav-item active">
+          <span class="flex items-center gap-2.5"><i data-lucide="layout-grid" class="w-4 h-4 text-crimson"></i><span>Lobby</span></span>
         </button>
-        <button id="side-livehub-btn" data-page="hub" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="radio" class="w-4 h-4"></i>
-            <span>Live Hub</span>
-          </span>
-
+        <button id="side-livehub-btn" type="button" data-page="hub">
+          <span class="flex items-center gap-2.5"><i data-lucide="radio" class="w-4 h-4"></i><span>Live Hub</span></span>
         </button>
-        <button id="side-rewards-btn" data-page="rewards" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="gift" class="w-4 h-4"></i>
-            <span>Rewards</span>
-          </span>
-<span id="ready-count" hidden></span>
+        <button id="side-rewards-btn" type="button" data-page="rewards">
+          <span class="flex items-center gap-2.5"><i data-lucide="gift" class="w-4 h-4"></i><span>Rewards</span></span>
+          <span id="ready-count" hidden class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-win/15 text-win tabular"></span>
         </button>
-        <button data-page="race" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
-<span>Rankings</span>
-          </span>
-
+        <button type="button" data-page="race" class="nav-item">
+          <span class="flex items-center gap-2.5"><i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i><span>Rankings</span></span>
         </button>
-        <button data-page="inventory" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="briefcase" class="w-4 h-4 text-sky-400"></i>
-<span>Shop &amp; inventory</span>
-          </span>
+        <button type="button" data-page="inventory" class="nav-item">
+          <span class="flex items-center gap-2.5"><i data-lucide="briefcase" class="w-4 h-4 text-sky-400"></i><span>Shop &amp; inventory</span></span>
           <span id="sidebar-inv-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-obsidian-700 text-ink-muted tabular">0</span>
         </button>
-        <button id="side-store-btn" data-page="wallet" type="button" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-amber-400 hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
-            <span>Ranks &amp; Store</span>
-          </span>
+        <button id="side-store-btn" type="button" data-page="wallet" class="nav-item text-amber-400">
+          <span class="flex items-center gap-2.5"><i data-lucide="crown" class="w-4 h-4 text-amber-400"></i><span>Ranks &amp; Store</span></span>
           <span class="text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400">KO-FI</span>
         </button>
-        <button data-page="friends" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="users" class="w-4 h-4 text-win"></i>
-            <span>Friends</span>
-          </span>
+        <button type="button" data-page="friends" class="nav-item">
+          <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4 text-win"></i><span>Friends</span></span>
           <span id="sidebar-friends-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-win/15 text-win tabular">0</span>
         </button>
-
       </div>
 
-      <div class="side-level flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-obsidian-800 border border-obsidian-600 hover:border-crimson transition">
+      <div class="side-level flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-obsidian-800 border border-obsidian-600">
         <span id="header-lvl" class="text-[11px] font-extrabold text-crimson tabular">LVL 1</span>
         <div class="flex-1 h-1.5 bg-obsidian-950 rounded-full overflow-hidden">
           <div id="header-xp-bar" class="h-full bg-crimson transition-all duration-300" style="width:0%"></div>
@@ -1822,122 +2685,217 @@ header .header-tools #profileLink{display:flex!important;width:auto!important}
       </div>
 
       <div class="side-staff-wrap">
-        <button id="sidebar-admin-btn" hidden data-page="admin" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-amber-400 hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
-            <span>Staff panel</span>
-          </span>
+        <button id="sidebar-admin-btn" hidden data-page="admin" type="button" class="nav-item text-amber-400">
+          <span class="flex items-center gap-2.5"><i data-lucide="shield" class="w-4 h-4 text-amber-400"></i><span>Staff panel</span></span>
         </button>
       </div>
     </aside>
-<main><p id="status" role="status">Sign in to Spade</p>
-<form id="auth">      <div class="signin-brand">
-        <h1 class="wordmark"><svg viewBox="-22 -23 44 46" aria-hidden="true"><use href="#art-mark"/></svg><span>SPADE</span></h1>
-        <p>New accounts start with $100.00.</p>
-      </div>
-<label>Username<input autocapitalize="none" spellcheck="false" name="uid" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><label>Authenticator code if enabled<input name="code" autocomplete="one-time-code" inputmode="numeric"></label><button value="login">Sign in</button><button value="register">Register</button><details><summary>Recover or move an account</summary><p>Use your existing login ID and choose a new password above (12+ characters). If enabled, enter your authenticator code too.</p><label>Private recovery or transfer code<input type="password" name="ticket" autocomplete="off"></label><button value="transfer">Move my account</button></details></form>
-<div id="room" hidden>
-<section id="hub"><h2>Live Hub</h2>      <div class="px-5 pt-3 flex items-center gap-1.5 border-b border-obsidian-700 text-xs font-bold overflow-x-auto">
-        <button type="button" data-lh-tab="rounds" class="lh-tab px-3 py-2 border-b-2 border-crimson text-white shrink-0">Shared Rounds</button>
-        <button type="button" data-lh-tab="battles" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">Case Battles</button>
-        <button type="button" data-lh-tab="props" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">Sportsbook / Props</button>
 
-      </div>
-      <div class="p-5 overflow-y-auto flex-1 text-xs space-y-4">
-        <!-- TAB: SHARED ROUNDS -->
-        <div id="lh-panel-rounds" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-white">Shared Crash</span>
-                <span id="sr-crash-phase" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-win tabular">Next 15s</span>
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-3 sm:p-5 pb-20 lg:pb-8 overflow-x-hidden">
+      <p id="status" role="status">Sign in to Spade</p>
+
+      <!-- POLISHED AUTH GATE -->
+      <form id="auth">
+        <div class="auth-card">
+          <div class="signin-brand">
+            <h1 class="wordmark"><svg viewBox="-22 -23 44 46" aria-hidden="true"><use href="#art-mark"/></svg><span>SPADE</span></h1>
+            <p>New accounts start with $100.00.</p>
+          </div>
+          <label>Username<input autocapitalize="none" spellcheck="false" name="uid" autocomplete="username" placeholder="Username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Password" required></label>
+          <label>Authenticator code (if enabled)<input name="code" autocomplete="one-time-code" inputmode="numeric" placeholder="6-digit code"></label>
+          <div class="auth-actions">
+            <button value="login">Sign in</button>
+            <button value="register">Register</button>
+          </div>
+          <details>
+            <summary>Recover or move an account</summary>
+            <p>Use your existing login ID and choose a new password above (12+ characters). If enabled, enter your authenticator code too.</p>
+            <label>Private recovery or transfer code<input type="password" name="ticket" autocomplete="off" placeholder="Paste private code"></label>
+            <button value="transfer">Move my account</button>
+          </details>
+        </div>
+      </form>
+
+      <!-- AUTHENTICATED ROOM -->
+      <div id="room" hidden>
+
+        <!-- LIVE HUB -->
+        <section id="hub">
+          <h2>Live Hub</h2>
+          <div class="flex items-center gap-1.5 border-b border-obsidian-700 text-xs font-bold overflow-x-auto mb-4">
+            <button type="button" data-lh-tab="rounds" class="lh-tab px-3 py-2 border-b-2 border-crimson text-white shrink-0">Shared Rounds</button>
+            <button type="button" data-lh-tab="battles" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">Case Battles</button>
+            <button type="button" data-lh-tab="props" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">Sportsbook / Props</button>
+          </div>
+          <div class="space-y-4 text-xs">
+            <div id="lh-panel-rounds" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-white">Shared Crash</span>
+                    <span id="sr-crash-phase" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-win tabular">Next 15s</span>
+                  </div>
+                  <div id="sr-crash-mult" class="text-3xl font-black text-white tabular">1.00×</div>
+                  <div class="text-[10px] text-ink-subtle font-mono">Round #<span id="sr-crash-id">—</span> · Last: <span id="sr-crash-last" class="text-ink-muted">—</span></div>
+                  <div class="flex gap-1.5">
+                    <input id="sr-crash-bet" type="number" min="1" value="10" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
+                    <button id="sr-crash-btn" type="button" class="flex-1 btn-primary py-1.5 rounded font-bold">Bet Next</button>
+                  </div>
+                </div>
+                <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-white">Shared Roulette</span>
+                    <span id="sr-roul-cd" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-amber-400 tabular">—</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div id="sr-roul-num" class="w-12 h-12 rounded-lg bg-obsidian-900 border border-obsidian-600 flex items-center justify-center text-xl font-black text-white tabular">—</div>
+                    <div class="text-[11px] text-ink-muted">Last result · 37 pockets · Red or black pays 2.035×. Zero pays 36.63×.</div>
+                  </div>
+                  <div class="shared-roulette-controls">
+                    <input id="sr-roul-bet" type="number" min="1" value="10" class="w-20 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
+                    <button type="button" data-sr-roul="red" class="flex-1 py-1.5 rounded font-bold bg-crimson/20 text-crimson border border-crimson/40 hover:bg-crimson hover:text-white transition">Red 2.035×</button>
+                    <button type="button" data-sr-roul="black" class="flex-1 py-1.5 rounded font-bold bg-obsidian-800 text-white border border-obsidian-600 hover:bg-obsidian-700 transition">Black 2.035×</button>
+                    <button type="button" data-sr-roul="green" class="px-2.5 py-1.5 rounded font-bold bg-win/20 text-win border border-win/40 hover:bg-win hover:text-black transition">0 · 36.63×</button>
+                  </div>
+                </div>
               </div>
-              <div id="sr-crash-mult" class="text-3xl font-black text-white tabular">1.00×</div>
-              <div class="text-[10px] text-ink-subtle font-mono">Round #<span id="sr-crash-id">—</span> · Last: <span id="sr-crash-last" class="text-ink-muted">—</span></div>
-              <div class="flex gap-1.5">
-                <input id="sr-crash-bet" type="number" min="1" value="10" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
-                <button id="sr-crash-btn" type="button" class="flex-1 btn-primary py-1.5 rounded font-bold">Bet Next</button>
-              </div>
+              <div id="sr-bets-status" class="bg-obsidian-950 border border-obsidian-700 rounded px-3 py-2 text-[11px] text-ink-muted">No active shared bets. Place a bet above to join the current room round.</div>
             </div>
-            <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
+
+            <div id="lh-panel-battles" class="hidden space-y-3">
+              <p class="text-xs text-ink-muted">Each player has a 50% chance to win 1.98× their entry. Unfilled entries are refunded after 30 minutes.</p>
+              <div class="flex flex-wrap items-center gap-2 bg-obsidian-950 border border-obsidian-600 rounded-lg p-3">
+                <input id="lb-name" type="text" maxlength="24" placeholder="Battle name (e.g. Friday 1v1)" class="flex-1 min-w-[140px] bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 text-white" />
+                <input id="lb-amt" type="number" min="5" value="25" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 font-bold text-white tabular" />
+                <button id="lb-create-btn" type="button" class="btn-primary px-4 py-1.5 rounded font-bold">Create Room</button>
+              </div>
+              <div id="lb-list" class="space-y-2"></div>
+            </div>
+
+            <div id="lh-panel-props" class="hidden space-y-3">
               <div class="flex items-center justify-between">
-                <span class="font-extrabold text-white">Shared Roulette</span>
-                <span id="sr-roul-cd" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-amber-400 tabular">—</span>
+                <span class="text-[11px] text-ink-subtle">Staff markets · Returns vary by outcome</span>
+                <button id="lp-refresh-btn" type="button" class="text-[11px] font-bold text-ink-muted hover:text-white">Refresh</button>
               </div>
-              <div class="flex items-center gap-2">
-                <div id="sr-roul-num" class="w-12 h-12 rounded-lg bg-obsidian-900 border border-obsidian-600 flex items-center justify-center text-xl font-black text-white tabular">—</div>
-                <div class="text-[11px] text-ink-muted">Last result · 37 pockets · Red or black pays 2.035×. Zero pays 36.63×.</div>
+              <div id="lp-list" class="space-y-2.5"></div>
+            </div>
+
+            <div id="liveActions"></div>
+            <div class="pt-4 border-t border-obsidian-700">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h2 style="margin:0">Room bets</h2>
+                <button id="showChat" type="button" class="px-3 py-1.5 rounded-md bg-obsidian-800 border border-obsidian-600 text-xs font-bold text-white hover:bg-obsidian-700">Community chat</button>
               </div>
-              <div class="shared-roulette-controls">
-                <input id="sr-roul-bet" type="number" min="1" value="10" class="w-20 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
-                <button type="button" data-sr-roul="red" class="flex-1 py-1.5 rounded font-bold bg-crimson/20 text-crimson border border-crimson/40 hover:bg-crimson hover:text-white transition">Red 2.035×</button>
-                <button type="button" data-sr-roul="black" class="flex-1 py-1.5 rounded font-bold bg-obsidian-800 text-white border border-obsidian-600 hover:bg-obsidian-700 transition">Black 2.035×</button>
-                <button type="button" data-sr-roul="green" class="px-2.5 py-1.5 rounded font-bold bg-win/20 text-win border border-win/40 hover:bg-win hover:text-black transition">0 · 36.63×</button>
-              </div>
+              <div id="filters" class="mb-2"></div>
+              <div id="feed"></div>
             </div>
           </div>
-          <div id="sr-bets-status" class="bg-obsidian-950 border border-obsidian-700 rounded px-3 py-2 text-[11px] text-ink-muted">No active shared bets. Place a bet above to join the current room round.</div>
-        </div>
+        </section>
 
-        <!-- TAB: CASE BATTLES -->
-        <div id="lh-panel-battles" class="hidden space-y-3">
-          <p class="text-xs text-ink-muted">Each player has a 50% chance to win 1.98× their entry. Unfilled entries are refunded after 30 minutes.</p>
-          <div class="flex flex-wrap items-center gap-2 bg-obsidian-950 border border-obsidian-600 rounded-lg p-3">
-            <input id="lb-name" type="text" maxlength="24" placeholder="Battle name (e.g. Friday 1v1)" class="flex-1 min-w-[140px] bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 text-white" />
-            <input id="lb-amt" type="number" min="5" value="25" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 font-bold text-white tabular" />
-            <button id="lb-create-btn" type="button" class="btn-primary px-4 py-1.5 rounded font-bold">Create Room</button>
+        <!-- FRIENDS -->
+        <section id="friends">
+          <h2>Friends</h2>
+          <p class="text-xs text-ink-muted mb-3">Follow each other to become friends.</p>
+          <div id="partyMenu" class="mb-3"></div>
+          <div id="contacts"></div>
+        </section>
+
+        <!-- RANKINGS -->
+        <section id="race">
+          <h2>Rankings</h2>
+          <div id="sortBy" class="mb-3"></div>
+          <div id="leaders"></div>
+        </section>
+
+        <!-- INVENTORY & SHOP -->
+        <section id="inventory">
+          <h2>My inventory</h2>
+          <div id="offers" class="mb-3"></div>
+          <div id="bag" class="mb-6"></div>
+          <h2>Shop</h2>
+          <div id="shop" class="mb-6"></div>
+          <h2>Profile cosmetics</h2>
+          <div id="cosmetics"></div>
+        </section>
+
+        <!-- MEMBER PROFILE -->
+        <section id="member">
+          <h2>Profile</h2>
+          <div id="person"></div>
+        </section>
+
+        <!-- MANAGEMENT (OWNER) -->
+        <section id="management">
+          <h2>Room controls</h2>
+          <div id="controls" class="mb-4"></div>
+          <div id="directory"></div>
+        </section>
+
+        <!-- ACCOUNT -->
+        <section id="account">
+          <h2>Account</h2>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-obsidian-700">
+            <div>
+              <div id="user" class="text-sm font-bold text-white"></div>
+              <p id="details" class="mt-1"></p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-act="me">Refresh</button>
+              <button type="button" data-act="logout">Sign out</button>
+            </div>
           </div>
-          <div id="lb-list" class="space-y-2"></div>
-        </div>
+          <div id="editor" class="mb-4"></div>
+          <details class="pt-3 border-t border-obsidian-700">
+            <summary>Change password</summary>
+            <form class="mt-2">
+              <input name="old" type="password" placeholder="Current password" required autocomplete="current-password">
+              <input name="next" type="password" placeholder="New password · 12+ characters" minlength="12" required autocomplete="new-password">
+              <button value="password">Save new password</button>
+            </form>
+          </details>
+        </section>
 
-        <!-- TAB: SPORTSBOOK / PROPS -->
-        <div id="lh-panel-props" class="hidden space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] text-ink-subtle">Staff markets · Returns vary by outcome</span>
-            <button id="lp-refresh-btn" type="button" class="text-[11px] font-bold text-ink-muted hover:text-white">Refresh</button>
+        <!-- LOBBY -->
+        <div id="lobby">
+          <p id="notice"></p>
+          <div class="bg-obsidian-850 border border-obsidian-600 rounded-md px-3 py-1.5 flex items-center gap-3 overflow-hidden">
+            <span class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-crimson shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+              Live
+            </span>
+            <div id="live-ticker" class="flex items-center gap-3 overflow-x-auto no-select text-[11px] whitespace-nowrap flex-1"></div>
           </div>
-          <div id="lp-list" class="space-y-2.5"></div>
-        </div>
 
-<div id="liveActions"></div><h2>Room bets</h2><button id="showChat">Community chat</button><div id="filters"></div><div id="feed"></div></section>
-<section id="friends"><h2>Friends</h2><p>Follow each other to become friends.</p><div id="partyMenu"></div><div id="contacts"></div></section>
-<section id="race"><h2>Rankings</h2><div id="sortBy"></div><div id="leaders"></div></section>
-<section id="inventory"><h2>My inventory</h2><div id="offers"></div><div id="bag"></div><h2>Shop</h2><div id="shop"></div><h2>Profile cosmetics</h2><div id="cosmetics"></div></section>
-<section id="member"><h2>Profile</h2><div id="person"></div></section>
-<section id="management"><h2>Room controls</h2><div id="controls"></div><div id="directory"></div></section>
-<section id="account"><details><summary>Change password</summary><form><input name="old" type="password" placeholder="Current password" required autocomplete="current-password"><input name="next" type="password" placeholder="New password · 12+ characters" minlength="12" required autocomplete="new-password"><button value="password">Save new password</button></form></details><div id="editor"></div><span id="user"></span><p id="details"></p> <button data-act="me">Refresh</button><button data-act="logout">Sign out</button></section>
-<div id="lobby"><p id="notice"></p>        <div class="bg-obsidian-850 border border-obsidian-600 rounded-md px-3 py-1.5 flex items-center gap-3 overflow-hidden">
-          <span class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-crimson shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
-            Live
-          </span>
-          <div id="live-ticker" class="flex items-center gap-3 overflow-x-auto no-select text-[11px] whitespace-nowrap flex-1"></div>
-        </div>
-          <div id="live-presence-bar" class="bg-obsidian-850 border border-obsidian-600 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="live-presence-bar" class="bg-obsidian-850 border border-obsidian-600 rounded-lg px-3 py-2 text-xs">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-2 h-2 rounded-full bg-win shrink-0"></span>
-<span id="lp-count" role="status">Room</span>
+              <span id="lp-count" role="status" class="font-semibold text-white shrink-0">Room</span>
               <div id="presence-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
             </div>
-</div><button id="prog-jp-pill">Jackpot</button><div id="recentGames"></div>
+            <button id="prog-jp-pill" type="button">Jackpot</button>
+          </div>
+
+          <div id="recentGames"></div>
+
           <article class="spotlight">
             <div class="spot-copy">
               <span class="kicker">Featured slot</span>
               <h1>Crimson Vault</h1>
-              <button data-nav="slots" class="btn-primary"><svg width="11" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1L11 7L1 13Z"/></svg>Play now</button>
+              <button type="button" data-nav="slots" class="btn-primary"><svg width="11" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1L11 7L1 13Z"/></svg>Play now</button>
             </div>
             <svg class="hero-art" aria-hidden="true" viewBox="-290 -112 580 224"><use href="#art-hero"/></svg>
           </article>
 
-          <!-- Category Filter Tabs -->
           <div class="catalog-bar">
             <div id="lobby-cats" class="flex items-center gap-1.5 flex-wrap">
-              <button data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-bold bg-crimson text-white transition">All Games</button>
-              <button data-cat="slots" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Slots</button>
-              <button data-cat="originals" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Originals</button>
-              <button data-cat="tables" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Tables</button>
-              <button data-cat="cases" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Cases</button>
-              <button id="lobby-favs-toggle" type="button" class="cat-btn" data-cat="saved" title="Favorites" aria-label="Favorites"><i data-lucide="star"></i></button>
+              <button type="button" data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-bold bg-crimson text-white transition">All Games</button>
+              <button type="button" data-cat="slots" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Slots</button>
+              <button type="button" data-cat="originals" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Originals</button>
+              <button type="button" data-cat="tables" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Tables</button>
+              <button type="button" data-cat="cases" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Cases</button>
+              <button id="lobby-favs-toggle" type="button" class="cat-btn px-2.5 py-1.5 rounded-md bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition" data-cat="saved" title="Favorites" aria-label="Favorites"><i data-lucide="star" class="w-3.5 h-3.5"></i></button>
             </div>
             <label class="game-search">
               <i data-lucide="search"></i>
@@ -1945,38 +2903,221 @@ header .header-tools #profileLink{display:flex!important;width:auto!important}
             </label>
             <span id="lobby-count" role="status" class="sr-only"></span>
           </div>
+
           <div id="lobby-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
-<p id="empty" hidden>No games match this filter.</p></div><section id="table"><form id="play"><h2>Place a bet</h2><select id="game" name="game" aria-label="Game"><option>Coinflip</option><option>Dice</option><option>Roulette</option><option>Limbo</option></select>
-<select id="choice" name="choice" aria-label="Pick"></select><label id="modeRow" hidden>Play mode<select name="mode"><option value="manual">Manual picks</option><option value="automatic">Automatic cashout</option></select></label><label id="targetLabel">Target<input name="target" type="number" step="0.01" value="2"></label><label>Bet amount<input name="amount" type="number" min="0.01" step="0.01" value="1" required></label><button type="button" id="buildCase" hidden>Build a custom case</button><div id="itemChoices"></div><p id="hint"></p><div id="chips"><button type="button">½</button><button type="button">2×</button><button type="button">Max</button></div><button value="bet">Bet</button><details id="autoPanel"><summary>Auto bet</summary>
-<label>Number of bets<input id="repeatCount" type="number" min="1" max="500" value="10"></label>
-<label>On win · increase % (0 resets)<input id="afterWin" type="number" min="0" max="100" value="0"></label>
-<label>On loss · increase % (0 resets)<input id="afterLoss" type="number" min="0" max="100" value="0"></label>
-<label>Stop on profit<input id="stopProfit" type="number" step=".01" min="0" value="0"></label>
-<label>Stop on loss<input id="stopLoss" type="number" step=".01" min="0" value="0"></label>
-<p>Zero leaves a stop limit off. Uses automatic cashout.</p>
-<button id="runAuto" type="button">Start auto bet</button></details>
-</form><div id="stage"><div id="pills"></div><h2 id="title"></h2><svg viewBox="-80 -60 160 120" aria-hidden="true"><use id="art"/></svg><div id="visual"></div><div id="hand"></div><p id="round" aria-live="polite"></p><label><input id="hotkeys" type="checkbox"> Space to bet</label><button id="back">All games</button></div></section>
-<section id="ledger"><div id="ledgerTabs"></div><div id="roomLedger"></div></section><section id="activity"><h2>My bets</h2><p id="summary"></p><details><summary>Last 20 rounds</summary><div><table><thead><tr><th>Game</th><th>Time</th><th>Bet</th><th>Multiplier</th><th>Payout</th></tr></thead><tbody id="history"></tbody></table></div></details></section>
-<section id="rewards"><h2>Rewards</h2><div id="availableDrops"></div><div id="invite"></div><div id="tasks"></div><p id="ready"></p><button data-act="daily">Daily</button><button data-act="hourly">Hourly</button><button data-act="rakeback">Rakeback</button><form><input name="promo" placeholder="Drop code" required><button value="promo">Redeem</button></form></section>
-<section id="store" hidden><h2>Ko-fi credits</h2>
-<p>Credits are for games only. They have no cash value and cannot be withdrawn.</p>
-<p id="paused">Purchases are closed.</p>
-<div id="checkout" hidden><p>Enter only this account ID in the Ko-fi message. Leave out the @ sign and any other text.</p>
-<input id="buyer" aria-label="Ko-fi message" readonly>
-<button type="button" id="copyBuyer">Copy ID</button>
-<details><summary>USD pricing and monthly memberships</summary>
-<p>One-time donations earn 1,000 credits per dollar. The highest matching bonus applies to the full amount up to $300.</p>
-<p>$5 +5% · $15 +10% · $50 +15% · $100 +20% · $300 +25%</p>
-<p>Monthly credits by tier<br>VIP $5 · 10,000<br>Legend $15 · 35,000<br>God $40 · 100,000</p>
-<p>Manage renewals on Ko-fi. Payments missing an ID require manual review.</p></details>
-<a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer">Open Ko-fi ↗</a></div>
-<button data-act="me">Refresh balance</button><p id="receipts" aria-live="polite"></p></section>
-<form id="wallet"><h2 id="vault">Vault</h2><input name="amount" type="number" placeholder="Amount" min=".01" step=".01" required><input name="pin" placeholder="Vault PIN if enabled" type="password"><button value="deposit">Move to vault</button><button value="withdraw">Move to balance</button></form>
-<form id="staking"><h2>Staking</h2><input name="amount" type="number" min="10" step=".01" placeholder="Minimum 10" required><select name="risk" aria-label="Risk"><option>none</option><option>low</option><option>medium</option><option>high</option></select><select name="days" aria-label="Term"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select><button value="stake">Lock stake</button><div id="stakes"></div></form>
-<form id="limits"><h2>Play limits</h2><label>Maximum bet (0 disables)<input type="number" name="personalMaxBet" min="0" step=".01" required></label><label>Daily net loss (0 disables)<input type="number" name="personalDailyLoss" min="0" step=".01" required></label><label>Start one-hour break<input type="checkbox" name="pause"></label><button value="limits">Save limits</button></form>
-<form id="factor"><h2>Two-factor authentication</h2><button value="setup">Generate authenticator key</button><p id="secret"></p><input name="code" placeholder="Six-digit code"><button value="enable">Enable</button></form>
-<form id="admin" hidden><h2>Staff</h2><input name="targetId" placeholder="Player login ID" required><select name="task"><option value="review">Review account</option><option value="reset">Issue password reset</option><option value="set">Set balance</option><option value="archive">Archive account</option><option value="restore">Restore account</option><option value="rename">Display name</option><option value="staff">Toggle staff</option><option value="level">Set level</option><option>mute</option><option>unmute</option><option>ban</option><option>unban</option><option>clear2fa</option><option>rank</option><option>adjust</option><option value="issueTransfer">Issue transfer code</option></select><select name="rank"><option>vip</option><option>legend</option><option>god</option></select><input name="alias" maxlength="20" placeholder="New display name"><input name="delta" type="number" step=".01" placeholder="Adjustment (+ or −)"><button value="admin">Apply</button><p id="reviewOut"></p><p id="ticketOut"></p></form>
-</div></main><button id="stopAuto" hidden>Stop</button><aside id="conversation" hidden><button id="closeChat">Close ×</button><h2>Community chat</h2><button id="scope" hidden>Party chat</button><div id="messages"></div><form id="compose"><input id="message" maxlength="300" placeholder="Message or /help" required><button>Send</button></form></aside><dialog id="popup"><button id="dismiss">Close ×</button><div id="info"></div></dialog><script>
+          <p id="empty" hidden>No games match this filter.</p>
+        </div>
+
+        <!-- GAME TABLE -->
+        <section id="table">
+          <form id="play">
+            <h2>Place a bet</h2>
+            <select id="game" name="game" aria-label="Game"><option>Coinflip</option><option>Dice</option><option>Roulette</option><option>Limbo</option></select>
+            <select id="choice" name="choice" aria-label="Pick"></select>
+            <label id="modeRow" hidden>Play mode<select name="mode"><option value="manual">Manual picks</option><option value="automatic">Automatic cashout</option></select></label>
+            <label id="targetLabel">Target<input name="target" type="number" step="0.01" value="2"></label>
+            <label>Bet amount<input name="amount" type="number" min="0.01" step="0.01" value="1" required></label>
+            <button type="button" id="buildCase" hidden class="w-full py-2 rounded-md bg-obsidian-700 border border-obsidian-600 text-xs font-bold text-white hover:bg-obsidian-600">Build a custom case</button>
+            <div id="itemChoices"></div>
+            <p id="hint"></p>
+            <div id="chips"><button type="button">½</button><button type="button">2×</button><button type="button">Max</button></div>
+            <button value="bet">Bet</button>
+            <details id="autoPanel">
+              <summary>Auto bet</summary>
+              <label>Number of bets<input id="repeatCount" type="number" min="1" max="500" value="10"></label>
+              <label>On win · increase % (0 resets)<input id="afterWin" type="number" min="0" max="100" value="0"></label>
+              <label>On loss · increase % (0 resets)<input id="afterLoss" type="number" min="0" max="100" value="0"></label>
+              <label>Stop on profit<input id="stopProfit" type="number" step=".01" min="0" value="0"></label>
+              <label>Stop on loss<input id="stopLoss" type="number" step=".01" min="0" value="0"></label>
+              <p>Zero leaves a stop limit off. Uses automatic cashout.</p>
+              <button id="runAuto" type="button">Start auto bet</button>
+            </details>
+          </form>
+
+          <div id="stage">
+            <div id="pills"></div>
+            <h2 id="title"></h2>
+            <svg viewBox="-80 -60 160 120" aria-hidden="true"><use id="art"/></svg>
+            <div id="visual"></div>
+            <div id="hand"></div>
+            <p id="round" aria-live="polite"></p>
+            <div class="flex items-center gap-4 mt-2">
+              <label><input id="hotkeys" type="checkbox"> Space to bet</label>
+              <button type="button" id="back">All games</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LEDGER -->
+        <section id="ledger">
+          <div id="ledgerTabs" class="mb-2"></div>
+          <div id="roomLedger"></div>
+        </section>
+
+        <!-- MY BETS ACTIVITY -->
+        <section id="activity">
+          <h2>My bets</h2>
+          <p id="summary" class="text-xs text-ink-muted mb-3"></p>
+          <details>
+            <summary class="text-xs font-bold text-ink-muted hover:text-white cursor-pointer">Last 20 rounds</summary>
+            <div class="mt-2">
+              <table>
+                <thead><tr><th>Game</th><th>Time</th><th>Bet</th><th>Multiplier</th><th>Payout</th></tr></thead>
+                <tbody id="history"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <!-- REWARDS -->
+        <section id="rewards">
+          <h2>Rewards</h2>
+          <div id="availableDrops" class="mb-3"></div>
+          <div id="invite" class="mb-3"></div>
+          <div id="tasks" class="mb-3"></div>
+          <p id="ready" class="mb-3"></p>
+          <div class="flex flex-wrap gap-1 mb-3">
+            <button type="button" data-act="daily">Daily</button>
+            <button type="button" data-act="hourly">Hourly</button>
+            <button type="button" data-act="rakeback">Rakeback</button>
+          </div>
+          <form class="flex flex-wrap items-center gap-2">
+            <input name="promo" placeholder="Drop code" required style="max-width:220px;margin:0">
+            <button value="promo">Redeem</button>
+          </form>
+        </section>
+
+        <!-- KO-FI STORE -->
+        <section id="store" hidden>
+          <h2>Ko-fi credits</h2>
+          <p class="text-xs text-ink-muted mb-2">Credits are for games only. They have no cash value and cannot be withdrawn.</p>
+          <p id="paused" class="text-xs text-amber-400 font-semibold mb-2">Purchases are closed.</p>
+          <div id="checkout" hidden class="space-y-2 mb-3">
+            <p class="text-xs text-ink-muted">Enter only this account ID in the Ko-fi message. Leave out the @ sign and any other text.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="buyer" aria-label="Ko-fi message" readonly style="max-width:240px;margin:0">
+              <button type="button" id="copyBuyer">Copy ID</button>
+            </div>
+            <details>
+              <summary>USD pricing and monthly memberships</summary>
+              <p class="text-xs text-ink-muted mt-2">One-time donations earn 1,000 credits per dollar. The highest matching bonus applies to the full amount up to $300.</p>
+              <p class="text-xs text-white font-semibold mt-1">$5 +5% · $15 +10% · $50 +15% · $100 +20% · $300 +25%</p>
+              <p class="text-xs text-ink-muted mt-2">Monthly credits by tier<br>VIP $5 · 10,000<br>Legend $15 · 35,000<br>God $40 · 100,000</p>
+              <p class="text-xs text-ink-muted mt-1">Manage renewals on Ko-fi. Payments missing an ID require manual review.</p>
+            </details>
+            <a href="https://ko-fi.com/sparklecatdev" target="_blank" rel="noopener noreferrer">Open Ko-fi ↗</a>
+          </div>
+          <button type="button" data-act="me">Refresh balance</button>
+          <p id="receipts" aria-live="polite" class="mt-3"></p>
+        </section>
+
+        <!-- WALLET / VAULT -->
+        <form id="wallet">
+          <h2 id="vault">Vault</h2>
+          <input name="amount" type="number" placeholder="Amount" min=".01" step=".01" required>
+          <input name="pin" placeholder="Vault PIN if enabled" type="password">
+          <div class="flex flex-wrap gap-2">
+            <button value="deposit">Move to vault</button>
+            <button value="withdraw">Move to balance</button>
+          </div>
+        </form>
+
+        <!-- STAKING -->
+        <form id="staking">
+          <h2>Staking</h2>
+          <input name="amount" type="number" min="10" step=".01" placeholder="Minimum 10" required>
+          <select name="risk" aria-label="Risk"><option>none</option><option>low</option><option>medium</option><option>high</option></select>
+          <select name="days" aria-label="Term"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select>
+          <button value="stake">Lock stake</button>
+          <div id="stakes" class="mt-3"></div>
+        </form>
+
+        <!-- PLAY LIMITS -->
+        <form id="limits">
+          <h2>Play limits</h2>
+          <label>Maximum bet (0 disables)<input type="number" name="personalMaxBet" min="0" step=".01" required></label>
+          <label>Daily net loss (0 disables)<input type="number" name="personalDailyLoss" min="0" step=".01" required></label>
+          <label class="flex items-center gap-2 my-3 cursor-pointer"><input type="checkbox" name="pause"> Start one-hour break</label>
+          <button value="limits">Save limits</button>
+        </form>
+
+        <!-- TWO-FACTOR AUTH -->
+        <form id="factor">
+          <h2>Two-factor authentication</h2>
+          <button value="setup">Generate authenticator key</button>
+          <p id="secret" class="my-2"></p>
+          <input name="code" placeholder="Six-digit code">
+          <button value="enable">Enable</button>
+        </form>
+
+        <!-- STAFF / ADMIN -->
+        <form id="admin" hidden>
+          <h2>Staff</h2>
+          <input name="targetId" placeholder="Player login ID" required>
+          <select name="task">
+            <option value="review">Review account</option>
+            <option value="reset">Issue password reset</option>
+            <option value="set">Set balance</option>
+            <option value="archive">Archive account</option>
+            <option value="restore">Restore account</option>
+            <option value="rename">Display name</option>
+            <option value="staff">Toggle staff</option>
+            <option value="level">Set level</option>
+            <option>mute</option>
+            <option>unmute</option>
+            <option>ban</option>
+            <option>unban</option>
+            <option>clear2fa</option>
+            <option>rank</option>
+            <option>adjust</option>
+            <option value="issueTransfer">Issue transfer code</option>
+          </select>
+          <select name="rank"><option>vip</option><option>legend</option><option>god</option></select>
+          <input name="alias" maxlength="20" placeholder="New display name">
+          <input name="delta" type="number" step=".01" placeholder="Adjustment (+ or −)">
+          <button value="admin">Apply</button>
+          <p id="reviewOut" class="mt-2"></p>
+          <p id="ticketOut" class="mt-1"></p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <nav id="mobile-bottom-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 h-14 bg-obsidian-950 border-t border-obsidian-600 grid grid-cols-5 text-[10px] font-bold text-ink-muted">
+    <button type="button" data-page="lobby" class="flex flex-col items-center justify-center gap-0.5 hover:text-white"><i data-lucide="layout-grid" class="w-4 h-4"></i><span>Lobby</span></button>
+    <button type="button" id="mbb-cases-btn" class="flex flex-col items-center justify-center gap-0.5 hover:text-white"><i data-lucide="package" class="w-4 h-4"></i><span>Cases</span></button>
+    <button type="button" data-page="friends" class="flex flex-col items-center justify-center gap-0.5 hover:text-white"><i data-lucide="users" class="w-4 h-4"></i><span>Friends</span></button>
+    <button type="button" id="mbb-wallet-btn" class="flex flex-col items-center justify-center gap-0.5 hover:text-white"><i data-lucide="wallet" class="w-4 h-4"></i><span>Wallet</span></button>
+    <button type="button" id="mbb-search-btn" class="flex flex-col items-center justify-center gap-0.5 hover:text-white"><i data-lucide="search" class="w-4 h-4"></i><span>Find</span></button>
+  </nav>
+
+  <!-- STOP AUTO BET -->
+  <button id="stopAuto" type="button" hidden>Stop</button>
+
+  <!-- COMMUNITY CHAT RAIL -->
+  <aside id="conversation" hidden>
+    <div class="chat-head">
+      <h2>Community chat</h2>
+      <div class="flex items-center gap-1">
+        <button id="scope" type="button" hidden>Party chat</button>
+        <button id="closeChat" type="button">Close ×</button>
+      </div>
+    </div>
+    <div id="messages"></div>
+    <form id="compose">
+      <input id="message" maxlength="300" placeholder="Message or /help" required>
+      <button>Send</button>
+    </form>
+  </aside>
+
+  <!-- INFO DIALOG -->
+  <dialog id="popup">
+    <button id="dismiss" type="button">Close ×</button>
+    <div id="info"></div>
+  </dialog>
+
+<script>
 const el=id=>document.getElementById(id);
 let version=0,busy=false,review=null,mustEnroll=false;
 const backend='https://jolly-fog-4671.jsjfamilyemail.workers.dev';
@@ -3338,4 +4479,52 @@ document.addEventListener('keydown',e=>{
 lucide.createIcons();
 if(location.protocol==='https:')send('session');else{el('auth').hidden=true;el('status').textContent='Open Spade on the published HTTPS address.'}
 
-</script></body></html>
+</script>
+
+<script>
+(() => {
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const sidebar = document.getElementById('sidebar');
+  const syncBackdrop = () => {
+    if (!backdrop || !sidebar) return;
+    const open = sidebar.classList.contains('expanded') && window.innerWidth < 1024;
+    backdrop.classList.toggle('hidden', !open);
+    document.body.classList.toggle('sidebar-open', open);
+  };
+  if (sidebar) {
+    new MutationObserver(syncBackdrop).observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', () => {
+      sidebar?.classList.remove('expanded');
+      syncBackdrop();
+    });
+  }
+  window.addEventListener('resize', syncBackdrop);
+
+  const mbbCases = document.getElementById('mbb-cases-btn');
+  if (mbbCases) {
+    mbbCases.addEventListener('click', () => {
+      if (typeof page === 'function') page('lobby');
+      category = 'cases';
+      if (typeof paint === 'function') paint();
+    });
+  }
+  const mbbWallet = document.getElementById('mbb-wallet-btn');
+  if (mbbWallet) {
+    mbbWallet.addEventListener('click', () => {
+      if (typeof page === 'function') page('wallet');
+    });
+  }
+  const mbbSearch = document.getElementById('mbb-search-btn');
+  if (mbbSearch) {
+    mbbSearch.addEventListener('click', () => {
+      if (typeof page === 'function') page('lobby');
+      setTimeout(() => document.getElementById('search')?.focus(), 50);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
