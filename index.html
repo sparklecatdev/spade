@@ -2515,6 +2515,347 @@ td:first-child, th:first-child { text-align: left; }
 @media (prefers-reduced-motion: reduce) {
   *, #stage .card { transition: none !important; animation: none !important; }
 }
+
+/* === Rich Card & Grid UI across Account, Rewards, Shop, Inventory, Rankings, Friends, Live Hub === */
+#shop, #bag {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 10px;
+}
+#bag:empty::before {
+  content: 'No items in your inventory yet.';
+  grid-column: 1 / -1;
+  color: #6b7280;
+  font-size: 12px;
+  padding: 12px 14px;
+  background: #0c0e11;
+  border: 1px dashed #252b36;
+  border-radius: 10px;
+  text-align: center;
+}
+.sp-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-top-width: 3px;
+  transition: transform 0.14s, border-color 0.14s;
+}
+.sp-item:hover { transform: translateY(-2px); border-color: #394254; }
+.sp-item[data-rarity="common"]    { border-top-color: #64748b; }
+.sp-item[data-rarity="uncommon"]  { border-top-color: #10b981; }
+.sp-item[data-rarity="rare"]      { border-top-color: #38bdf8; }
+.sp-item[data-rarity="epic"]      { border-top-color: #a855f7; }
+.sp-item[data-rarity="legendary"] { border-top-color: #f59e0b; background: linear-gradient(180deg, rgba(245,158,11,0.08), #0c0e11 55%); }
+.sp-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sp-rarity {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #1f242d;
+  color: #9ba3b4;
+}
+.sp-rarity-common    { color: #94a3b8; background: rgba(148,163,184,0.12); }
+.sp-rarity-uncommon  { color: #34d399; background: rgba(16,185,129,0.14); }
+.sp-rarity-rare      { color: #38bdf8; background: rgba(56,189,248,0.14); }
+.sp-rarity-epic      { color: #c084fc; background: rgba(168,85,247,0.14); }
+.sp-rarity-legendary { color: #fbbf24; background: rgba(245,158,11,0.16); }
+.sp-item-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.sp-item-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: #50dbaa;
+  font-variant-numeric: tabular-nums;
+}
+.sp-item-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+}
+#room #shop .sp-item button {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+  background: #e52d49 !important;
+  border-color: #e52d49 !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  text-align: center;
+}
+#room #shop .sp-item button:hover { background: #f03854 !important; }
+#room #bag .sp-item button {
+  flex: 1 1 calc(50% - 4px);
+  margin: 0 !important;
+  padding: 6px 6px !important;
+  font-size: 11px !important;
+  text-align: center;
+}
+
+/* Rewards / Quests Cards */
+#availableDrops:empty { display: none; }
+#availableDrops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#room #availableDrops button {
+  margin: 0 !important;
+  padding: 9px 14px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(16,185,129,0.08)) !important;
+  border: 1px solid rgba(16,185,129,0.45) !important;
+  color: #50dbaa !important;
+  font-weight: 800 !important;
+}
+#invite {
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 10px;
+  padding: 12px;
+}
+#invite p {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin: 0 0 6px;
+}
+#invite input { margin: 0 !important; max-width: 100% !important; font-family: monospace; font-size: 12px !important; }
+#tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-streak {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(229,45,73,0.14), rgba(229,45,73,0.04));
+  border: 1px solid rgba(229,45,73,0.3);
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+.sp-task {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #0c0e11;
+  border: 1px solid #252b36;
+}
+.sp-task.is-ready { border-color: rgba(229,45,73,0.55); background: rgba(229,45,73,0.06); }
+.sp-task.is-claimed { border-color: rgba(16,185,129,0.28); }
+.sp-task-main { min-width: 0; }
+.sp-task-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.3;
+}
+.sp-task-prog {
+  font-size: 11px;
+  color: #9ba3b4;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.sp-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #1e232c;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.sp-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #e52d49;
+}
+.sp-task.is-claimed .sp-bar > i { background: #10b981; }
+.sp-task-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.sp-task-reward {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #50dbaa;
+  font-variant-numeric: tabular-nums;
+}
+.sp-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sp-pill-claimed { background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.sp-pill-muted   { background: #1a1f28; color: #6b7280; border: 1px solid #282e39; }
+#room #tasks .sp-task button {
+  margin: 0 !important;
+  padding: 5px 12px !important;
+  background: #e52d49 !important;
+  border-color: #e52d49 !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+/* Account / Profile Editor Card */
+#editor {
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sp-ed-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sp-ed-head .portrait { width: 48px !important; height: 48px !important; border-width: 2px !important; }
+.sp-ed-controls {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sp-ed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #14171c;
+  border: 1px solid #242933;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.sp-ed-row input[type="color"] {
+  width: 44px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #303746;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.sp-ed-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sp-ed-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #20252e;
+}
+#room #editor button { margin: 0 !important; width: 100%; justify-content: center; text-align: center; }
+#room #editor input[type="text"], #room #editor input:not([type="file"]):not([type="color"]) {
+  max-width: 100% !important;
+  margin: 0 !important;
+  background: #14171c !important;
+}
+#room #editor input[type="file"] {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+  background: #14171c !important;
+}
+
+/* Rankings, Friends, Live Feed polished cards */
+#leaders, #contacts, #feed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#leaders .line, #contacts .line, #feed .line {
+  background: #0c0e11;
+  border: 1px solid #222732;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+}
+#leaders .line:nth-child(1) { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.07); }
+#leaders .line:nth-child(2) { border-color: rgba(148,163,184,0.45); }
+#leaders .line:nth-child(3) { border-color: rgba(180,83,9,0.45); }
+.sp-rank-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #1a1f28;
+  color: #cbd5e1;
+  margin-right: 4px;
+}
+#leaders .line:nth-child(1) .sp-rank-num { background: rgba(245,158,11,0.2); color: #fbbf24; }
+#leaders .line:nth-child(2) .sp-rank-num { background: rgba(203,213,225,0.18); color: #e2e8f0; }
+#leaders .line:nth-child(3) .sp-rank-num { background: rgba(217,119,6,0.2); color: #f59e0b; }
+.sp-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+  margin-right: 4px;
+}
+.sp-offline-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4b5563;
+  display: inline-block;
+  margin-right: 4px;
+}
+.sp-win-amt { color: #50dbaa; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sp-loss-amt { color: #9ba3b4; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  #shop, #bag { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+
 </style>
 </head>
 <body class="bg-obsidian-900 text-white min-h-screen flex flex-col">
@@ -3817,9 +4158,9 @@ function paintRoom(){
  el('lp-count').textContent=online.length+' online';
  el('presence-list').replaceChildren(...online.map(who));
  el('live-ticker').textContent=bets.filter(x=>x.payout>x.bet).map(x=>x.id+' · '+x.game+' '+dollars(x.payout)).join('     /     ')||'Waiting for wins';
- el('contacts').replaceChildren(...people.filter(p=>p.id!==uid).sort((a,b)=>Number(account.following.includes(b.id))-Number(account.following.includes(a.id))).map(p=>line(who(p),p.online?'Online':'Offline',account.following.includes(p.id)?p.mutual?'Friends':'Following':p.mutual?'Follows you':'')));
- el('leaders').replaceChildren(...[...people].sort((a,b)=>b[sortKey]-a[sortKey]).map((p,i)=>line('#'+(i+1),who(p),sortKey==='wins'?p.wins:dollars(p[sortKey]))));
- el('feed').replaceChildren(...bets.filter(x=>filter==='All bets'||(filter==='High rollers'?x.bet>=100:x.id===uid)).map(x=>line(x.game,who(by(x.id)),new Date(x.ts).toLocaleTimeString(),dollars(x.bet),Number(x.mult).toFixed(2)+'×',dollars(x.payout))));
+ el('contacts').replaceChildren(...people.filter(p=>p.id!==uid).sort((a,b)=>Number(account.following.includes(b.id))-Number(account.following.includes(a.id))).map(p=>{const dot=node('span');dot.className=p.online?'sp-online-dot':'sp-offline-dot';const st=node('span',p.online?'Online':'Offline');st.style.cssText='font-size:11px;color:'+(p.online?'#50dbaa':'#6b7280');const rel=account.following.includes(p.id)?p.mutual?'Friends':'Following':p.mutual?'Follows you':'';const badge=rel?node('span',rel):'';if(badge)badge.className='sp-pill sp-pill-claimed';return line(dot,who(p),st,badge)}));
+ el('leaders').replaceChildren(...[...people].sort((a,b)=>b[sortKey]-a[sortKey]).map((p,i)=>{const rn=node('span','#'+(i+1));rn.className='sp-rank-num';const val=node('span',String(sortKey==='wins'?p.wins:dollars(p[sortKey])));val.className='sp-win-amt';return line(rn,who(p),val)}));
+ el('feed').replaceChildren(...bets.filter(x=>filter==='All bets'||(filter==='High rollers'?x.bet>=100:x.id===uid)).map(x=>{const pay=node('span',dollars(x.payout));pay.className=x.payout>x.bet?'sp-win-amt':'sp-loss-amt';return line(x.game,who(by(x.id)),new Date(x.ts).toLocaleTimeString(),dollars(x.bet),Number(x.mult).toFixed(2)+'×',pay)}));
  const m=el('messages'),bottom=m.scrollHeight-m.scrollTop-m.clientHeight<45;
  m.replaceChildren(...chat.filter(x=>by(x.id)).map(x=>{
   const p=by(x.id),msg=node('p');msg.append(who(p),node('small',' LVL '+p.level+' '+p.style.badges.join(' · ')+' '+p.badge+' · '+new Date(x.ts).toLocaleTimeString()),node('br'),String(x.text));return msg
@@ -3882,9 +4223,15 @@ if(!el('sidebar-multiplayer').children.length)el('sidebar-multiplayer').previous
 for(const [k,label] of Object.entries({weekly:'Weekly race',wagered:'Wagered',biggest:'Biggest win',profit:'Profit',wins:'Wins'}))el('sortBy').append(button(label,()=>{sortKey=k;paintRoom()}));
 for(const name of ['All bets','High rollers','My bets'])el('filters').append(button(name,()=>{filter=name;paintRoom()}));
 function editProfile(p){
- const bio=node('input'),file=node('input'),color=node('input');bio.maxLength=160;bio.placeholder='About you';bio.value=p.bio;
+ const bio=node('input'),file=node('input'),color=node('input');bio.maxLength=160;bio.placeholder='About you (bio)';bio.value=p.bio;
  file.type='file';file.accept='image/png,image/jpeg,image/webp';color.type='color';color.value=p.frame;
- el('editor').replaceChildren(line(avatar(p),'Profile photo',file),line('Frame',color),bio,button('Save profile',async()=>{
+ const head=node('div');head.className='sp-ed-head';
+ const ctrls=node('div');ctrls.className='sp-ed-controls';
+ const lbl=node('span','Profile photo');lbl.style.cssText='font-size:12px;font-weight:700;color:#cbd5e1';
+ ctrls.append(lbl,file);head.append(avatar(p),ctrls);
+ const frameRow=node('div');frameRow.className='sp-ed-row';frameRow.append(node('span','Avatar frame color'),color);
+ const actions=node('div');actions.className='sp-ed-actions';
+ actions.append(button('Save profile',async()=>{
  try{
  let photo;
  if(file.files[0]){
@@ -3893,7 +4240,10 @@ function editProfile(p){
  }
  await send('profile',{bio:bio.value,color:color.value,photo})
  }catch{popup('Photo','Choose a smaller PNG or JPEG.')}
- }),button('Remove photo',()=>send('profile',{bio:bio.value,photo:''})),line(...['sound-toggle-btn','fair-open-btn','compact-toggle-btn','notif-btn'].map(id=>button(el(id).title,()=>el(id).click()))))
+ }),button('Remove photo',()=>send('profile',{bio:bio.value,photo:''})));
+ const toggles=node('div');toggles.className='sp-ed-toggles';
+ toggles.append(...['sound-toggle-btn','fair-open-btn','compact-toggle-btn','notif-btn'].map(id=>button(el(id).title,()=>el(id).click())));
+ el('editor').replaceChildren(head,frameRow,bio,actions,toggles);
 }
 function populate(s,entering,action){
  account=s;if(!s.party)partyMode=false;if(entering||action==='cosmetic')showCosmetics();if(action==='custom'){selectGame();el('choice').selectedIndex=el('choice').options.length-1;el('choice').onchange()}clockDiff=s.live.serverTime-Date.now();paintHub();const p=s.profile;
@@ -3907,9 +4257,46 @@ function populate(s,entering,action){
  const invite=node('input');invite.readOnly=true;invite.value=location.origin+location.pathname+'?ref='+uid;invite.onclick=()=>invite.select();
  el('invite').replaceChildren(node('p','Invite a friend · $25 each after they wager $100'),invite);
  updateCount();
- el('tasks').replaceChildren(node('p','Daily streak · '+s.streak+' / 7'),...s.bonuses.map(x=>line(x.label+(x.goal?' · '+Math.min(x.progress,x.goal)+' / '+x.goal:''),dollars(x.reward),x.ready?button('Claim',()=>send('bonus',{key:x.id})):x.claimed?'Claimed':'Unavailable')));
- el('bag').replaceChildren(...s.bag.map((x,slot)=>line(x.name,dollars(x.val),button(x.locked?'Unlock':'Lock',()=>send('item',{op:'lock',slot})),button('Display',()=>send('item',{op:'wear',slot})),x.locked?'':button('Offer',()=>offerItem(slot)),x.locked?'':button('Sell',()=>send('item',{op:'sell',slot})))));
- el('shop').replaceChildren(...s.shop.map((x,slot)=>line(x.name,x.r,button('Buy · '+dollars(x.val),()=>send('item',{op:'buy',slot})))));
+ const streakBar=node('div');streakBar.className='sp-streak';streakBar.append(node('span','Daily streak'),node('span',s.streak+' / 7'));
+ el('tasks').replaceChildren(streakBar,...s.bonuses.map(x=>{
+  const card=node('div');card.className='sp-task'+(x.ready?' is-ready':x.claimed?' is-claimed':'');
+  const main=node('div');main.className='sp-task-main';
+  const title=node('div',x.label);title.className='sp-task-title';main.append(title);
+  if(x.goal){
+   const prog=node('div',Math.min(x.progress,x.goal)+' / '+x.goal);prog.className='sp-task-prog';
+   const bar=node('div');bar.className='sp-bar';const fill=node('i');fill.style.width=Math.min(100,100*Math.min(x.progress,x.goal)/(x.goal||1))+'%';bar.append(fill);
+   main.append(prog,bar);
+  }
+  const side=node('div');side.className='sp-task-side';
+  const rw=node('div',dollars(x.reward));rw.className='sp-task-reward';side.append(rw);
+  if(x.ready){side.append(button('Claim',()=>send('bonus',{key:x.id})));}
+  else{const pill=node('span',x.claimed?'Claimed':'Unavailable');pill.className='sp-pill '+(x.claimed?'sp-pill-claimed':'sp-pill-muted');side.append(pill);}
+  card.append(main,side);return card;
+ }));
+ el('bag').replaceChildren(...s.bag.map((x,slot)=>{
+  const r=String(x.r||'common').toLowerCase();
+  const card=node('div');card.className='sp-item';card.dataset.rarity=r;
+  const top=node('div');top.className='sp-item-top';
+  const rb=node('span',r);rb.className='sp-rarity sp-rarity-'+r;
+  const val=node('span',dollars(x.val));val.className='sp-item-val';
+  top.append(rb,val);
+  const nm=node('div',x.name);nm.className='sp-item-name';
+  const btns=node('div');btns.className='sp-item-btns';
+  btns.append(button(x.locked?'Unlock':'Lock',()=>send('item',{op:'lock',slot})),button('Display',()=>send('item',{op:'wear',slot})));
+  if(!x.locked)btns.append(button('Offer',()=>offerItem(slot)),button('Sell',()=>send('item',{op:'sell',slot})));
+  card.append(top,nm,btns);return card;
+ }));
+ el('shop').replaceChildren(...s.shop.map((x,slot)=>{
+  const r=String(x.r||'common').toLowerCase();
+  const card=node('div');card.className='sp-item';card.dataset.rarity=r;
+  const top=node('div');top.className='sp-item-top';
+  const rb=node('span',r);rb.className='sp-rarity sp-rarity-'+r;
+  top.append(rb);
+  const nm=node('div',x.name);nm.className='sp-item-name';
+  const btns=node('div');btns.className='sp-item-btns';
+  btns.append(button('Buy · '+dollars(x.val),()=>send('item',{op:'buy',slot})));
+  card.append(top,nm,btns);return card;
+ }));
  el('recentGames').replaceChildren(...[...new Set(s.history.map(x=>x.game))].map(name=>GAMES.find(x=>x.name===name)).filter(Boolean).map(g=>{const b=node('button',g.name);b.onclick=()=>{el('game').value=g.name;selectGame();page('table')};return b}));
  const net=s.profit-start.profit,count=s.count-start.count,wins=s.wins-start.wins;
  if(count>=chart.length){chart.push(net);if(state.soundOn&&s.lastRound)(s.lastRound.payout>s.lastRound.bet?sfx.win:sfx.loss)()}
