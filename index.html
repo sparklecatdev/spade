@@ -2290,31 +2290,34 @@ main section:not(.hidden) {
               <div class="space-y-2 text-xs">
                 <div>
                   <label class="block text-[10px] text-ink-subtle font-semibold mb-1">Target Player (UID or Username)</label>
-                  <select id="adm-target-sel" class="w-full bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-2 font-bold text-white"></select>
+                  <div class="flex gap-1.5">
+                    <input id="adm-target-sel" type="text" maxlength="20" placeholder="Enter UID / username" class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-2 font-bold text-white" />
+                    <button id="adm-load-btn" type="button" class="btn-secondary px-3 py-2 rounded font-bold text-sky-400 shrink-0">Load</button>
+                  </div>
+                  <div id="adm-review-box" class="hidden mt-1.5 bg-obsidian-950 border border-obsidian-700 rounded px-2.5 py-2 text-[10px] font-mono text-ink-muted break-words"></div>
                 </div>
                 <div class="flex gap-2">
                   <input id="adm-amt-input" type="number" step="0.01" placeholder="Amount $" class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-3 py-2 font-bold text-white tabular" />
-                  <button id="adm-give-btn" class="btn-cashout px-3 py-2 rounded font-extrabold">+ Give</button>
-                  <button id="adm-take-btn" class="btn-primary px-3 py-2 rounded font-extrabold">- Take</button>
-                  <button id="adm-set-btn" class="btn-secondary px-3 py-2 rounded font-bold">Set</button>
+                  <button id="adm-give-btn" type="button" class="btn-cashout px-3 py-2 rounded font-extrabold">+ Give</button>
+                  <button id="adm-take-btn" type="button" class="btn-primary px-3 py-2 rounded font-extrabold">- Take</button>
+                  <button id="adm-set-btn" type="button" class="btn-secondary px-3 py-2 rounded font-bold">Set</button>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <div class="flex gap-1">
-                    <input id="adm-lvl-input" type="number" min="1" placeholder="Level" class="w-full bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
-                    <button id="adm-lvl-btn" class="btn-secondary px-2.5 py-1.5 rounded font-bold shrink-0">Set</button>
+                    <input id="adm-lvl-input" type="number" min="1" max="10000" placeholder="Level" class="w-full bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
+                    <button id="adm-lvl-btn" type="button" class="btn-secondary px-2.5 py-1.5 rounded font-bold shrink-0">Set</button>
                   </div>
                   <div class="flex gap-1">
-                    <input id="adm-pin-input" type="password" maxlength="8" placeholder="New PIN" class="w-full bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-mono text-white" />
-                    <button id="adm-pin-btn" class="btn-secondary px-2.5 py-1.5 rounded font-bold shrink-0">PIN</button>
+                    <button id="adm-reset-btn" type="button" class="w-full btn-secondary px-2.5 py-1.5 rounded font-bold text-amber-400">Reset Code</button>
+                    <button id="adm-clear2fa-btn" type="button" class="btn-secondary px-2.5 py-1.5 rounded font-bold text-crimson shrink-0">Clear 2FA</button>
                   </div>
                 </div>
                 <div class="flex gap-1">
                   <input id="adm-rename-input" type="text" maxlength="20" placeholder="Rename member..." class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white" />
-                  <button id="adm-rename-btn" class="btn-secondary px-3 py-1.5 rounded font-bold shrink-0">Rename</button>
+                  <button id="adm-rename-btn" type="button" class="btn-secondary px-3 py-1.5 rounded font-bold shrink-0">Rename</button>
                 </div>
                 <div class="flex gap-1.5">
                   <select id="adm-rank-sel" class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white">
-                    <option value="">Rank: None</option>
                     <option value="vip">Rank: VIP</option>
                     <option value="legend">Rank: Legend</option>
                     <option value="god">Rank: God</option>
@@ -2322,9 +2325,15 @@ main section:not(.hidden) {
                   <button id="adm-rank-btn" type="button" class="btn-secondary px-3 py-1.5 rounded font-bold text-amber-400 shrink-0">Set Rank</button>
                 </div>
                 <div class="grid grid-cols-3 gap-1.5">
-                  <button id="adm-staff-btn" class="btn-secondary py-2 rounded font-bold text-sky-400">Toggle Staff</button>
-                  <button id="adm-ban-btn" class="btn-secondary py-2 rounded font-bold text-amber-400">Ban / Unban</button>
-                  <button id="adm-del-btn" class="btn-secondary py-2 rounded font-bold text-crimson">Delete</button>
+                  <button id="adm-staff-btn" type="button" class="btn-secondary py-2 rounded font-bold text-sky-400">Toggle Staff</button>
+                  <button id="adm-ban-btn" type="button" class="btn-secondary py-2 rounded font-bold text-amber-400">Ban</button>
+                  <button id="adm-unban-btn" type="button" class="btn-secondary py-2 rounded font-bold text-win">Unban</button>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button id="adm-mute-btn" type="button" class="btn-secondary py-1.5 rounded font-bold text-ink-muted">Mute 60m</button>
+                  <button id="adm-unmute-btn" type="button" class="btn-secondary py-1.5 rounded font-bold text-ink-muted">Unmute</button>
+                  <button id="adm-del-btn" type="button" class="btn-secondary py-1.5 rounded font-bold text-crimson">Archive</button>
+                  <button id="adm-restore-btn" type="button" class="btn-secondary py-1.5 rounded font-bold text-win">Restore</button>
                 </div>
               </div>
             </div>
@@ -5900,6 +5909,12 @@ main section:not(.hidden) {
       { name: 'Royal Crown',      val: 2400.00, r: 'legendary', icon: 'crown' },
       { name: 'Silver Bullion',   val: 45.00,   r: 'uncommon',  icon: 'box' },
       { name: 'Retro Runners',    val: 18.00,   r: 'common',    icon: 'footprints' },
+      { name: 'Tourbillon Reserve', val: 12500.00,  r: 'legendary', icon: 'watch' },
+      { name: 'Sovereign Bullion',  val: 25000.00,  r: 'legendary', icon: 'box' },
+      { name: 'Emerald Signet',     val: 50000.00,  r: 'legendary', icon: 'gem' },
+      { name: 'Grandmaster Trophy', val: 100000.00, r: 'legendary', icon: 'trophy' },
+      { name: 'Imperial Diadem',    val: 250000.00, r: 'legendary', icon: 'crown' },
+      { name: 'Vault Monument',     val: 500000.00, r: 'legendary', icon: 'shield' },
     ];
     const PROMO_CODES = {
       SPADE: 250,
@@ -7393,6 +7408,10 @@ main section:not(.hidden) {
       if (typeof s.level === 'number') state.level = s.level;
       if (typeof s.xp === 'number') state.xp = s.xp;
       if (typeof s.rakeback === 'number') state.rakeback = s.rakeback;
+      if (typeof s.rakeback8h === 'number') state.rakeback8h = s.rakeback8h;
+      if (typeof s.rakeback8hAt === 'number') state.lastRakeback8hAt = Math.max(0, s.rakeback8hAt - 28800000);
+      if (typeof s.rakebackWeekly === 'number') state.rakebackWeekly = s.rakebackWeekly;
+      if (typeof s.rakebackWeeklyAt === 'number') state.lastRakebackWeeklyAt = Math.max(0, s.rakebackWeeklyAt - 604800000);
       if (typeof s.dailyAt === 'number') state.lastDailyAt = Math.max(0, s.dailyAt - 86400000);
       if (typeof s.hourlyAt === 'number') state.lastHourlyAt = Math.max(0, s.hourlyAt - 3600000);
       if (typeof s.personalMaxBet === 'number') state.personalMaxBet = s.personalMaxBet;
@@ -8579,185 +8598,119 @@ main section:not(.hidden) {
       });
       syncPartyUI();
 
+      let lastReviewedUser = null;
+      function showAdmBox(msg, ok = true) {
+        const box = document.getElementById('adm-review-box');
+        if (!box) return;
+        box.classList.remove('hidden');
+        box.className = `mt-1.5 bg-obsidian-950 border rounded px-2.5 py-2 text-[10px] font-mono break-words ${ok ? 'border-win/40 text-win' : 'border-crimson/50 text-crimson'}`;
+        box.textContent = msg;
+      }
+      function getAdmTarget() {
+        return (document.getElementById('adm-target-sel')?.value || '').trim().toLowerCase();
+      }
+      async function runAdmTask(payload, okMsg) {
+        if (!staffAccess()) return null;
+        const targetId = getAdmTarget();
+        if (!targetId) { toast('Enter a target player UID or username.', 'err'); return null; }
+        if (targetId === OWNER_USERNAME) { toast('Owner account is protected.', 'err'); return null; }
+        try {
+          const req = { ...payload, targetId };
+          if (req.task !== 'review') req.requestId = crypto.randomUUID();
+          const s = await window.spadeApi('admin', req);
+          if (typeof window.spadeApplyServer === 'function') window.spadeApplyServer(s);
+          if (s.review) {
+            lastReviewedUser = s.review;
+            const r = s.review;
+            showAdmBox(`${r.uid} · $${fmtMoney(r.balance)} · Vault $${fmtMoney(r.vault)} · Lv ${r.level} (${r.xp} XP) · Rank: ${r.rank} · Role: ${r.role} · Stakes $${fmtMoney(r.stakes)} · Items: ${r.items} · Receipts: ${r.receipts} · Tips: ${r.tips} · Eligible: ${r.eligible ? 'Yes' : 'No'}`, true);
+          } else if (s.ticket) {
+            showAdmBox(`Recovery / Reset Code (15m): ${s.ticket}`, true);
+          } else if (okMsg) {
+            showAdmBox(okMsg, true);
+          }
+          if (okMsg) toast(okMsg, 'win');
+          window.renderAdminPanel();
+          return s;
+        } catch (err) {
+          const em = err?.message || 'Admin action failed.';
+          showAdmBox(em, false);
+          toast(em, 'err');
+          return null;
+        }
+      }
       async function deleteAdminUser(key, label) {
-        if (!staffAccess() || !fbConnected || !key) return;
+        if (!staffAccess() || !key) return;
         const kLow = String(key).toLowerCase();
-        if (kLow === OWNER_USERNAME) { toast('Cannot delete Owner account.', 'err'); return; }
-        if (kLow === String(state.uid || '').toLowerCase()) { toast('Cannot delete your own account.', 'err'); return; }
+        if (kLow === OWNER_USERNAME) { toast('Cannot archive Owner account.', 'err'); return; }
+        if (kLow === String(state.uid || '').toLowerCase()) { toast('Cannot archive your own account.', 'err'); return; }
         const ok = await window.spadeConfirm({
-          title: 'Delete Account',
-          message: `Permanently delete ${label || key} (key: ${key}) from Users and Room Players? This cannot be undone.`,
-          confirmText: 'Delete Account',
+          title: 'Archive Account',
+          message: `Archive and ban ${label || key}? You can restore them later with Restore.`,
+          confirmText: 'Archive Account',
           danger: true
         });
         if (!ok) return;
-        try {
-          const delUser = await fbFetch(`${fbBase()}/users/${encodeURIComponent(key)}.json`, { method: 'DELETE' });
-          if (!delUser.ok) throw new Error('HTTP ' + delUser.status);
-          // Also remove matching ghost entry from /players so it disappears everywhere immediately
-          await fbFetch(`${fbBase()}/players/${encodeURIComponent(key)}.json`, { method: 'DELETE' }).catch(() => {});
-          if (kLow !== key) {
-            await fbFetch(`${fbBase()}/players/${encodeURIComponent(kLow)}.json`, { method: 'DELETE' }).catch(() => {});
-          }
-          window.logStaffAction('Deleted ' + key);
-          toast(`Deleted ${label || key}`, 'win');
-          window.renderAdminPanel();
-        } catch (err) {
-          toast('Account deletion failed: ' + (err?.message || 'network error'), 'err');
-        }
+        document.getElementById('adm-target-sel').value = kLow;
+        await runAdmTask({ task: 'archive' }, `Archived ${label || kLow}`);
       }
 
       window.renderAdminPanel = async function() {
         if (!staffAccess()) return;
-        const sel = document.getElementById('adm-target-sel');
         const body = document.getElementById('adm-users-body');
-        let users = [{ _key: state.uid, uid: state.uid, username: state.username, balance: state.balance, wagered: state.wagered, banned: false }];
-        if (fbConnected) {
-          try {
-            const res = await fbFetch(`${fbBase()}/users.json`);
-            const data = await res.json();
-            if (data && typeof data === 'object') {
-              users = Object.entries(data)
-                .filter(([, u]) => u && typeof u === 'object')
-                .map(([k, u]) => ({ ...u, _key: k }));
-            }
-          } catch (_) {}
-        }
-        sel.innerHTML = users.map(u => {
-          const key = u._key || u.uid || '';
-          const idLbl = u.uid ? u.uid : `${key} · no uid`;
-          return `<option value="${escapeHTML(key)}">${escapeHTML(u.username || key)} (${escapeHTML(idLbl)}) — $${fmtMoney(u.balance || 0)}</option>`;
-        }).join('');
-        body.innerHTML = users.map(u => {
-          const key = u._key || u.uid || '';
-          const isProtected = String(key).toLowerCase() === OWNER_USERNAME || String(key).toLowerCase() === String(state.uid || '').toLowerCase();
-          return `
+        if (body) {
+          const rows = [];
+          if (lastReviewedUser) {
+            rows.push({ uid: lastReviewedUser.uid, username: lastReviewedUser.uid, balance: lastReviewedUser.balance, wagered: 0, status: `${lastReviewedUser.role.toUpperCase()} · ${lastReviewedUser.rank}` });
+          }
+          rows.push({ uid: state.uid, username: state.username, balance: state.balance, wagered: state.wagered, status: 'YOU' });
+          body.innerHTML = rows.map(u => `
           <tr>
-            <td class="px-4 py-2 font-mono text-amber-400 font-bold">${escapeHTML(u.uid || key)}${!u.uid ? ' <span class="text-[9px] text-crimson">(no uid)</span>' : ''}</td>
-            <td class="px-4 py-2 font-bold text-white">${escapeHTML(u.username || key)}</td>
+            <td class="px-4 py-2 font-mono text-amber-400 font-bold">${escapeHTML(u.uid || '')}</td>
+            <td class="px-4 py-2 font-bold text-white">${escapeHTML(u.username || u.uid || '')}</td>
             <td class="px-4 py-2 text-right font-bold text-win tabular">$${fmtMoney(u.balance || 0)}</td>
             <td class="px-4 py-2 text-right tabular text-ink-muted">$${fmtMoney(u.wagered || 0)}</td>
-            <td class="px-4 py-2 text-right font-bold ${u.banned ? 'text-crimson' : 'text-win'}">
-              <div class="inline-flex items-center gap-2 justify-end">
-                <span>${u.banned ? 'BANNED' : 'ACTIVE'}</span>
-                ${!isProtected ? `<button type="button" data-adm-del="${escapeHTML(key)}" data-adm-lbl="${escapeHTML(u.username || key)}" class="px-1.5 py-0.5 rounded bg-crimson/15 hover:bg-crimson/30 text-crimson text-[10px] font-bold">Del</button>` : ''}
-              </div>
-            </td>
-          </tr>`;
-        }).join('');
-        body.querySelectorAll('[data-adm-del]').forEach(b => b.addEventListener('click', () => {
-          deleteAdminUser(b.dataset.admDel, b.dataset.admLbl);
-        }));
+            <td class="px-4 py-2 text-right font-bold text-win">${escapeHTML(u.status || 'ACTIVE')}</td>
+          </tr>`).join('');
+        }
         const mc = document.getElementById('adm-maint-chk');
         const mb = document.getElementById('adm-maxbet-input');
         if (mc) mc.checked = !!roomSettings.maintenance;
         if (mb) mb.value = roomSettings.maxBet || 0;
-        const aList = document.getElementById('adm-audit-list');
-        if (aList && fbConnected) {
-          try {
-            const res = await fbFetch(`${fbBase()}/audit.json?orderBy="$key"&limitToLast=20`);
-            const data = await res.json();
-            const rows = data ? Object.values(data).reverse() : [];
-            document.getElementById('adm-audit-count').textContent = rows.length;
-            aList.innerHTML = rows.length
-              ? rows.map(r => `<div class="bg-obsidian-950 border border-obsidian-700 rounded px-2.5 py-1.5"><span class="text-amber-400 font-bold">${escapeHTML(r.by)}:</span> <span class="text-white/90">${escapeHTML(r.action)}</span></div>`).join('')
-              : '<div class="text-ink-subtle">No staff actions yet.</div>';
-          } catch (_) {}
-        }
       };
+      document.getElementById('adm-load-btn')?.addEventListener('click', () => runAdmTask({ task: 'review' }, 'Loaded player account.'));
       document.getElementById('adm-refresh-btn')?.addEventListener('click', () => window.renderAdminPanel());
       async function adminAdjust(sign) {
-        if (!staffAccess()) return;
-        const targetUid = document.getElementById('adm-target-sel').value;
-        const amt = Math.round((parseFloat(document.getElementById('adm-amt-input').value) || 0) * 100) / 100;
-        if (!targetUid || !fbConnected || amt <= 0) return;
-        if(targetUid===OWNER_USERNAME&&state.uid!==OWNER_USERNAME)return;
-        try {
-          if (targetUid===state.uid && !await flushProfile()) return;
-          const old = await changeRoomEntry('users/'+encodeURIComponent(targetUid), u => ({
-            ...u, balance: Math.max(0,Math.round((Number(u.balance || 0)+sign*amt)*100)/100)
-          }));
-          window.logStaffAction('Balance adjustment '+(sign*amt)+' for '+targetUid);
-          if (targetUid===state.uid) {
-            state.balance = Math.max(0,Math.round((Number(old.balance || 0)+sign*amt)*100)/100);
-            previousProfile.balance = JSON.stringify(state.balance);
-            updateBalanceUI();
-          }
-        } catch { toast('Balance could not be changed. Refresh and try again.', 'err'); return; }
-
-        document.getElementById('adm-amt-input').value = '';
-        toast(`${sign > 0 ? 'Gave' : 'Removed'} $${fmtMoney(amt)} ${sign > 0 ? 'to' : 'from'} ${targetUid}`, 'win');
-        window.renderAdminPanel();
+        const amt = Math.round((parseFloat(document.getElementById('adm-amt-input')?.value) || 0) * 100) / 100;
+        if (amt <= 0) { toast('Enter a positive amount.', 'err'); return; }
+        const res = await runAdmTask({ task: 'adjust', delta: sign * amt }, `${sign > 0 ? 'Gave' : 'Removed'} $${fmtMoney(amt)}`);
+        if (res) { document.getElementById('adm-amt-input').value = ''; }
       }
       document.getElementById('adm-give-btn')?.addEventListener('click', () => adminAdjust(1));
       document.getElementById('adm-take-btn')?.addEventListener('click', () => adminAdjust(-1));
-      async function adminPatchUser(patch, msg) {
-        if (!staffAccess() || !fbConnected) return;
-        const targetUid = document.getElementById('adm-target-sel').value;
-        if (!targetUid) return;
-        if(targetUid===OWNER_USERNAME&&state.uid!==OWNER_USERNAME)return toast('Owner account protected.','err');
-        try {
-          await changeRoomEntry('users/'+encodeURIComponent(targetUid),user=>({...user,...patch}));
-          window.logStaffAction('Updated '+Object.keys(patch).join(', ')+' for '+targetUid);
-
-          if (targetUid === state.uid) { Object.assign(state, patch); updateBalanceUI(); }
-          toast(msg, 'win');
-          window.renderAdminPanel();
-        } catch (_) { toast('Update failed', 'err'); }
-      }
-      document.getElementById('adm-set-btn')?.addEventListener('click', () => {
-        if(!staffAccess())return;
-        const val = Math.max(0, Math.round((parseFloat(document.getElementById('adm-amt-input').value) || 0) * 100) / 100);
-        adminPatchUser({ balance: val }, `Set balance to $${fmtMoney(val)}`);
+      document.getElementById('adm-set-btn')?.addEventListener('click', async () => {
+        const val = Math.max(0, Math.round((parseFloat(document.getElementById('adm-amt-input')?.value) || 0) * 100) / 100);
+        const res = await runAdmTask({ task: 'set', delta: val }, `Set balance to $${fmtMoney(val)}`);
+        if (res) { document.getElementById('adm-amt-input').value = ''; }
       });
-      document.getElementById('adm-lvl-btn')?.addEventListener('click', () => {
-        if(!staffAccess())return;
-        const lvl = Math.max(1, parseInt(document.getElementById('adm-lvl-input').value, 10) || 1);
-        adminPatchUser({ level: lvl }, `Set level to ${lvl}`);
+      document.getElementById('adm-lvl-btn')?.addEventListener('click', async () => {
+        const lvl = Math.min(10000, Math.max(1, parseInt(document.getElementById('adm-lvl-input')?.value, 10) || 1));
+        await runAdmTask({ task: 'level', delta: lvl }, `Set level to ${lvl}`);
       });
-      document.getElementById('adm-pin-btn')?.addEventListener('click', () => {
-        if(!staffAccess())return;
-        const np = (document.getElementById('adm-pin-input').value || '').trim();
-        if (np.length < 4 || np.length>8) { toast('PIN must be 4–8 characters', 'err'); return; }
-        document.getElementById('adm-pin-input').value = '';
-        adminPatchUser({ pinHash: simpleHash(np) }, 'Member PIN reset!');
+      document.getElementById('adm-reset-btn')?.addEventListener('click', () => runAdmTask({ task: 'reset' }, 'Generated recovery code.'));
+      document.getElementById('adm-clear2fa-btn')?.addEventListener('click', () => runAdmTask({ task: 'clear2fa' }, 'Cleared 2FA for member.'));
+      document.getElementById('adm-rename-btn')?.addEventListener('click', async () => {
+        const nn = (document.getElementById('adm-rename-input')?.value || '').trim().slice(0, 20);
+        if (!/^[A-Za-z0-9_]{2,20}$/.test(nn) || nn.toLowerCase() === OWNER_USERNAME) return toast('Choose a valid, unreserved name.', 'err');
+        const res = await runAdmTask({ task: 'rename', alias: nn }, `Renamed to ${nn}`);
+        if (res) document.getElementById('adm-rename-input').value = '';
       });
-      document.getElementById('adm-rename-btn')?.addEventListener('click', () => {
-        if(!staffAccess())return;
-        const nn = (document.getElementById('adm-rename-input').value || '').trim().slice(0, 20);
-        if(!/^[A-Za-z0-9_]{2,20}$/.test(nn)||nn.toLowerCase()===OWNER_USERNAME)return toast('Choose a valid, unreserved name.','err');
-        document.getElementById('adm-rename-input').value = '';
-        adminPatchUser({ username: nn }, `Renamed to ${nn}`);
-      });
-      document.getElementById('adm-staff-btn')?.addEventListener('click', async () => {
-        if (!staffAccess() || !fbConnected) return;
-        const targetUid = document.getElementById('adm-target-sel').value;
-        if (!targetUid || targetUid===state.uid || targetUid===OWNER_USERNAME) return;
-        try {
-          await changeRoomEntry('users/'+encodeURIComponent(targetUid),user=>({...user,role:user.role==='staff'?'member':'staff'}));
-          window.logStaffAction('Toggled staff for '+targetUid);
-          toast('Staff access updated.','win');window.renderAdminPanel();
-
-        } catch { toast('Could not read that account.', 'err'); }
-      });
-      document.getElementById('adm-del-btn')?.addEventListener('click', () => {
-        const sel = document.getElementById('adm-target-sel');
-        const key = sel?.value || '';
-        const lbl = sel?.selectedOptions?.[0]?.textContent?.split(' (')[0] || key;
-        deleteAdminUser(key, lbl);
-      });
-      document.getElementById('adm-ban-btn')?.addEventListener('click', async () => {
-        if (!staffAccess() || !fbConnected) return;
-        const targetUid = document.getElementById('adm-target-sel').value;
-        if (targetUid === state.uid) { toast('Cannot ban yourself.', 'err'); return; }
-        if (!targetUid || targetUid === OWNER_USERNAME) return;
-        try {
-          const old = await changeRoomEntry('users/'+encodeURIComponent(targetUid),u=>({...u,banned:!u.banned}));
-          toast((old.username || targetUid) + (old.banned ? ' unbanned.' : ' banned.'), 'info');
-          window.renderAdminPanel();
-        } catch { toast('Could not update ban.', 'err'); }
-
-      });
+      document.getElementById('adm-staff-btn')?.addEventListener('click', () => runAdmTask({ task: 'staff' }, 'Toggled staff access.'));
+      document.getElementById('adm-del-btn')?.addEventListener('click', () => deleteAdminUser(getAdmTarget(), getAdmTarget()));
+      document.getElementById('adm-restore-btn')?.addEventListener('click', () => runAdmTask({ task: 'restore' }, 'Restored account.'));
+      document.getElementById('adm-ban-btn')?.addEventListener('click', () => runAdmTask({ task: 'ban' }, 'Banned account.'));
+      document.getElementById('adm-unban-btn')?.addEventListener('click', () => runAdmTask({ task: 'unban' }, 'Unbanned account.'));
+      document.getElementById('adm-mute-btn')?.addEventListener('click', () => runAdmTask({ task: 'mute', delta: 60 }, 'Muted for 60 minutes.'));
+      document.getElementById('adm-unmute-btn')?.addEventListener('click', () => runAdmTask({ task: 'unmute' }, 'Unmuted account.'));
       document.getElementById('adm-announce-btn')?.addEventListener('click', () => {
         if (!staffAccess()) return;
         const msg = document.getElementById('adm-announce-input').value.trim();
@@ -8977,20 +8930,16 @@ main section:not(.hidden) {
         const pills = document.getElementById('daily-pills');
         const lbl = document.getElementById('daily-streak-lbl');
         const dBtn = document.getElementById('daily-claim-btn');
-        const hBtn = document.getElementById('hourly-claim-btn');
-        if (!pills || !dBtn || !hBtn) return;
+        if (!pills || !dBtn) return;
         const streak = (state.dailyStreak || 0) % 7;
         const now = Date.now();
         const dLeft = Math.max(0, Math.ceil(((state.lastDailyAt || 0) + 86400000 - now) / 1000));
-        const hLeft = Math.max(0, Math.ceil(((state.lastHourlyAt || 0) + 3600000 - now) / 1000));
         if (lbl) lbl.textContent = `Day ${streak + 1} / 7`;
         pills.innerHTML = DAILY_REWARDS.map((amt, i) => `
           <div class="rounded py-1 border ${i < streak ? 'bg-win/20 border-win text-win' : (i === streak ? 'bg-amber-400/20 border-amber-400 text-amber-400' : 'bg-obsidian-950 border-obsidian-600 text-ink-subtle')}">$${amt}</div>
         `).join('');
         dBtn.disabled = dLeft > 0;
         dBtn.textContent = dLeft > 0 ? `${Math.floor(dLeft/3600)}h ${Math.floor((dLeft%3600)/60)}m` : `Claim $${DAILY_REWARDS[streak]}`;
-        hBtn.disabled = hLeft > 0;
-        hBtn.textContent = hLeft > 0 ? `Hourly ${Math.floor(hLeft/60)}m` : 'Hourly $5.00';
       }
       document.getElementById('daily-claim-btn')?.addEventListener('click', async () => {
         try {
@@ -9000,14 +8949,7 @@ main section:not(.hidden) {
           toast('Claimed Daily Bonus!', 'win');
         } catch (err) { toast(err?.message || 'Daily bonus unavailable.', 'err'); }
       });
-      document.getElementById('hourly-claim-btn')?.addEventListener('click', async () => {
-        try {
-          const s = await window.spadeApi('hourly', {});
-          window.spadeApplyServer(s);
-          sfx.win();
-          toast('Claimed Hourly Bonus!', 'win');
-        } catch (err) { toast(err?.message || 'Hourly bonus unavailable.', 'err'); }
-      });
+
       syncDailyUI();
       window.addEventListener('refresh-bonuses',syncDailyUI);
       setInterval(syncDailyUI, 15000);
@@ -9406,7 +9348,7 @@ main section:not(.hidden) {
         </div>
         <button id="rewards-close-btn" type="button" class="text-ink-subtle hover:text-white text-xl font-bold px-2">&times;</button>
       </div>
-<div id="reward-nav" aria-label="Reward categories"><button type="button" data-reward="0">Bonuses</button><button type="button" data-reward="1">Challenges</button><button type="button" data-reward="2">Trophies</button><button type="button" data-reward="3">Invite</button></div>
+<div id="reward-nav" aria-label="Reward categories"><button type="button" data-reward="0">Bonuses</button><button type="button" data-reward="1">Challenges</button><button type="button" data-reward="2">Trophies</button><button type="button" data-reward="3">Invite</button><button type="button" data-reward="4" class="text-amber-400 font-extrabold">Ranks ★</button></div>
       <div class="p-5 overflow-y-auto space-y-4 text-xs">
 <section data-pane="0"><div id="drop-empty" class="text-ink-muted">No Flash Drop available</div>          <div id="auto-event-banner" class="hidden bg-obsidian-850 border border-win/40 rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div id="ae-text" class="text-white font-semibold"></div>
@@ -9417,29 +9359,53 @@ main section:not(.hidden) {
               <span id="daily-streak-lbl" class="text-[10px] font-bold text-amber-400 tabular">Day 1 / 7</span>
             </div>
             <div id="daily-pills" class="grid grid-cols-7 gap-1 text-center text-[9px] font-extrabold tabular"></div>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="daily-claim-btn" class="btn-cashout py-2 rounded text-[11px] font-extrabold">Claim Daily</button>
-              <button id="hourly-claim-btn" class="btn-secondary py-2 rounded text-[11px] font-bold">Hourly $5.00</button>
-            </div>
+            <button id="daily-claim-btn" class="w-full btn-cashout py-2 rounded text-[11px] font-extrabold">Claim Daily</button>
           </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-ink-subtle">Instant Rakeback</span>
-              <span id="rw-tier-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-amber-400">Bronze · 0.5%</span>
+        <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-white">Rakeback Vault</span>
+              <div class="text-[10px] text-ink-subtle">Same total rate split 3 ways · Weekly earns the biggest share (50%)</div>
             </div>
-            <div id="rw-rakeback-amt" class="text-2xl font-black text-white tabular">$0.00</div>
-            <button id="rw-claim-rb-btn" type="button" class="w-full btn-cashout py-2 rounded font-extrabold text-xs">Claim Rakeback</button>
+            <span id="rw-tier-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-obsidian-800 text-amber-400">Bronze · 0.5%</span>
           </div>
-          <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="bg-obsidian-900 border border-obsidian-600 rounded-lg p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-ink-muted">Instant</span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-ink-subtle">20% · $1 min</span>
+              </div>
+              <div id="rw-rakeback-amt" class="text-xl font-black text-white tabular">$0.00</div>
+              <button id="rw-claim-rb-btn" type="button" class="w-full btn-cashout py-1.5 rounded font-extrabold text-[11px]">Min $1.00</button>
+            </div>
+            <div class="bg-obsidian-900 border border-sky-500/40 rounded-lg p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">8-Hour</span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">30%</span>
+              </div>
+              <div id="rw-rakeback-8h-amt" class="text-xl font-black text-white tabular">$0.00</div>
+              <button id="rw-claim-rb8-btn" type="button" class="w-full btn-secondary py-1.5 rounded font-extrabold text-[11px]">Claim 8h</button>
+            </div>
+            <div class="bg-gradient-to-br from-amber-500/15 to-obsidian-900 border border-amber-400/60 rounded-lg p-3 space-y-2 shadow-[0_0_16px_rgba(245,158,11,0.12)]">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Weekly ★</span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300">50% TOP</span>
+              </div>
+              <div id="rw-rakeback-wk-amt" class="text-xl font-black text-amber-200 tabular">$0.00</div>
+              <button id="rw-claim-rbw-btn" type="button" class="w-full btn-primary py-1.5 rounded font-extrabold text-[11px]">Claim Weekly</button>
+            </div>
+          </div>
+        </div>
+        <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-ink-subtle">Weekly Boost</span>
               <span id="rw-boost-status" class="text-[10px] font-bold text-win">Ready</span>
             </div>
             <div id="rw-boost-amt" class="text-2xl font-black text-white tabular">$0.00</div>
-            <button id="rw-claim-boost-btn" type="button" class="w-full btn-primary py-2 rounded font-extrabold text-xs">Claim Weekly Boost</button>
           </div>
+          <button id="rw-claim-boost-btn" type="button" class="btn-primary px-4 py-2 rounded font-extrabold text-xs">Claim Weekly Boost</button>
         </div>
       <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -9495,6 +9461,85 @@ main section:not(.hidden) {
           </div>
           <div id="rw-ref-note" class="text-[11px] text-ink-subtle"></div>
         </div>
+</section>
+<section data-pane="4" hidden>
+  <div id="rw-rank-hero" class="rounded-xl border border-amber-400/50 bg-gradient-to-br from-amber-500/20 via-obsidian-900 to-obsidian-950 p-4 space-y-2 shadow-[0_0_24px_rgba(245,158,11,0.14)]">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Paid Rank Perks</div>
+        <div id="rw-rank-status-title" class="text-lg font-black text-white mt-0.5">Member · Standard Rates</div>
+      </div>
+      <span id="rw-rank-status-badge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-obsidian-800 border border-obsidian-600 text-ink-muted uppercase">No Active Rank</span>
+    </div>
+    <div id="rw-rank-status-sub" class="text-[11px] text-ink-muted">Unlock bigger Daily Streak multipliers, extra rakeback on every bet, and instant cash bonuses.</div>
+    <div id="rw-rank-active-grid" class="grid grid-cols-3 gap-2 pt-1 text-center">
+      <div class="bg-obsidian-950/80 border border-obsidian-700 rounded-lg p-2">
+        <div class="text-[9px] uppercase font-bold text-ink-subtle">Daily Mult</div>
+        <div id="rw-rank-daily-mult" class="text-sm font-black text-white tabular">1.0×</div>
+      </div>
+      <div class="bg-obsidian-950/80 border border-obsidian-700 rounded-lg p-2">
+        <div class="text-[9px] uppercase font-bold text-ink-subtle">Extra Rakeback</div>
+        <div id="rw-rank-extra-rb" class="text-sm font-black text-win tabular">+0.00%</div>
+      </div>
+      <div class="bg-obsidian-950/80 border border-obsidian-700 rounded-lg p-2">
+        <div class="text-[9px] uppercase font-bold text-ink-subtle">Time Left</div>
+        <div id="rw-rank-time-left" class="text-sm font-black text-amber-300 tabular">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+    <div id="rw-tier-vip" class="rounded-xl border border-win/45 bg-gradient-to-b from-win/10 to-obsidian-950 p-3.5 space-y-2.5 flex flex-col justify-between">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black tracking-wide text-win">VIP</span>
+          <span data-rank-tag="vip" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-win/15 text-win">$5 / mo</span>
+        </div>
+        <div class="text-xl font-black text-white tabular">+$10,000</div>
+        <div class="text-[10px] text-ink-subtle">Instant welcome bonus</div>
+        <ul class="space-y-1 text-[11px] text-white/90 pt-1">
+          <li>• <strong>1.5×</strong> Daily Streak rewards</li>
+          <li>• <strong>+0.25%</strong> bonus rakeback</li>
+          <li>• Green VIP chat badge</li>
+        </ul>
+      </div>
+    </div>
+    <div id="rw-tier-legend" class="rounded-xl border border-amber-400/60 bg-gradient-to-b from-amber-500/15 to-obsidian-950 p-3.5 space-y-2.5 shadow-[0_0_20px_rgba(245,158,11,0.12)] flex flex-col justify-between">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black tracking-wide text-amber-300">LEGEND</span>
+          <span data-rank-tag="legend" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300">$15 / mo</span>
+        </div>
+        <div class="text-xl font-black text-white tabular">+$35,000</div>
+        <div class="text-[10px] text-ink-subtle">Instant welcome bonus</div>
+        <ul class="space-y-1 text-[11px] text-white/90 pt-1">
+          <li>• <strong>2.0×</strong> Daily Streak rewards</li>
+          <li>• <strong>+0.50%</strong> bonus rakeback</li>
+          <li>• Gold Legend chat badge</li>
+        </ul>
+      </div>
+    </div>
+    <div id="rw-tier-god" class="rounded-xl border border-crimson/60 bg-gradient-to-b from-crimson/20 to-obsidian-950 p-3.5 space-y-2.5 shadow-[0_0_22px_rgba(230,51,75,0.18)] flex flex-col justify-between">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black tracking-wide text-crimson">GOD ★</span>
+          <span data-rank-tag="god" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-crimson/25 text-crimson">$40 / mo</span>
+        </div>
+        <div class="text-xl font-black text-white tabular">+$100,000</div>
+        <div class="text-[10px] text-ink-subtle">Instant welcome bonus</div>
+        <ul class="space-y-1 text-[11px] text-white/90 pt-1">
+          <li>• <strong>3.0×</strong> Daily Streak rewards</li>
+          <li>• <strong>+1.00%</strong> bonus rakeback</li>
+          <li>• Crimson God chat badge</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+    <div class="text-ink-muted">Rank perks stack directly on top of your VIP level rakeback (up to <strong class="text-white">3.50%</strong> total at Obsidian + God).</div>
+    <button id="rw-rank-open-store" type="button" class="btn-primary px-3.5 py-1.5 rounded font-extrabold shrink-0">View Rank Options</button>
+  </div>
 </section>
       </div>
     </div>
@@ -9601,6 +9646,15 @@ main section:not(.hidden) {
 
       const getVipInfo = getVipTier;
       function calcPendingRakeback() { return Math.floor((state.rakeback || 0)*100+1e-8)/100; }
+      function calcPendingRakeback8h() { return Math.floor((state.rakeback8h || 0)*100+1e-8)/100; }
+      function calcPendingRakebackWeekly() { return Math.floor((state.rakebackWeekly || 0)*100+1e-8)/100; }
+      function fmtCooldown(ms) {
+        if (ms <= 0) return '';
+        const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+        if (h >= 24) return `${Math.floor(h/24)}d ${h%24}h`;
+        if (h > 0) return `${h}h ${m}m`;
+        return `${Math.max(1, m)}m`;
+      }
 
       function calcWeeklyBoost() {
         const loss = Math.max(0, -Number(state.profit || 0));
@@ -9618,13 +9672,15 @@ main section:not(.hidden) {
       function rewardStatus(){
         if(!signedIn)return;
         const now=Date.now(),q=ensureQuests();
+        const rb8Ready = now - (state.lastRakeback8hAt || 0) >= 28800000 && calcPendingRakeback8h() >= 0.01;
+        const rbwReady = now - (state.lastRakebackWeeklyAt || 0) >= 604800000 && calcPendingRakebackWeekly() >= 0.01;
         const count=[[
-          now-(state.lastDailyAt||0)>=86400000, now-(state.lastHourlyAt||0)>=3600000,
-          state.lastBoostWeek!==weekKey(),calcPendingRakeback()>=.01,rescueReady(),dropReady()
+          now-(state.lastDailyAt||0)>=86400000,
+          state.lastBoostWeek!==weekKey(),calcPendingRakeback()>=1,rb8Ready,rbwReady,rescueReady(),dropReady()
         ].filter(Boolean).length,
         MISSIONS.filter(m=>!state.claimedMissions?.[m.id]&&m.get()>=m.goal).length+
         QUEST_DEFS.filter(d=>{const s=d.period==='Daily'?q.daily:q.weekly;return !s.claimed?.[d.id]&&s[d.key]>=d.goal}).length,
-        ACHIEVEMENTS.filter(a=>!state.achievements?.[a.id]&&a.get()>=a.goal).length+(window.countTrophies?.()||0),0];
+        ACHIEVEMENTS.filter(a=>!state.achievements?.[a.id]&&a.get()>=a.goal).length+(window.countTrophies?.()||0),0,0];
         const total=count.reduce((a,b)=>a+b,0);
         desk('ready-count').textContent=total;desk('ready-count').hidden=!total;
         desk('mobile-menu-btn').classList.toggle('reward-dot',!!total);
@@ -9645,15 +9701,70 @@ main section:not(.hidden) {
       function renderRewardsModal() {
         renderMilestones();window.dispatchEvent(new Event('refresh-bonuses'));rewardStatus();
         const vip = getVipInfo();
+        const nowTs = Date.now();
         const rb = calcPendingRakeback();
+        const rb8 = calcPendingRakeback8h();
+        const rbw = calcPendingRakebackWeekly();
+        const rb8Left = Math.max(0, (state.lastRakeback8hAt || 0) + 28800000 - nowTs);
+        const rbwLeft = Math.max(0, (state.lastRakebackWeeklyAt || 0) + 604800000 - nowTs);
         const boost = calcWeeklyBoost();
         const boostClaimed = state.lastBoostWeek === weekKey();
+        const activeRankKey = state.uid === OWNER_USERNAME ? 'owner' : (state.rankExpiresAt > nowTs ? String(state.rank || '').toLowerCase() : '');
+        const rankPerks = { owner: [3, 1.0, 'OWNER'], god: [3, 1.0, 'GOD'], legend: [2, 0.5, 'LEGEND'], vip: [1.5, 0.25, 'VIP'] }[activeRankKey] || [1, 0, 'MEMBER'];
+        const totalRbPct = (vip.rate * 100) + rankPerks[1];
 
-        document.getElementById('rw-tier-badge').textContent = `${vip.name} · ${(vip.rate*100).toFixed(2)}%`;
+        document.getElementById('rw-tier-badge').textContent = `${vip.name} · ${totalRbPct.toFixed(2)}% total`;
         document.getElementById('rw-rakeback-amt').textContent = `$${fmtMoney(rb)}`;
         const rbBtn = document.getElementById('rw-claim-rb-btn');
-        rbBtn.disabled = rb < 0.01;rbBtn.textContent=rbBtn.disabled?'No rakeback yet':'Claim rakeback';
-        rbBtn.classList.toggle('opacity-50', rb < 0.01);
+        rbBtn.disabled = rb < 1;
+        rbBtn.textContent = rb < 1 ? 'Min $1.00' : 'Claim Instant';
+        rbBtn.classList.toggle('opacity-50', rb < 1);
+
+        const rb8AmtEl = document.getElementById('rw-rakeback-8h-amt');
+        if (rb8AmtEl) rb8AmtEl.textContent = `$${fmtMoney(rb8)}`;
+        const rb8Btn = document.getElementById('rw-claim-rb8-btn');
+        if (rb8Btn) {
+          const can8 = rb8Left <= 0 && rb8 >= 0.01;
+          rb8Btn.disabled = !can8;
+          rb8Btn.textContent = rb8Left > 0 ? `Ready in ${fmtCooldown(rb8Left)}` : (rb8 < 0.01 ? 'No 8h rakeback' : 'Claim 8h');
+          rb8Btn.classList.toggle('opacity-50', !can8);
+        }
+
+        const rbwAmtEl = document.getElementById('rw-rakeback-wk-amt');
+        if (rbwAmtEl) rbwAmtEl.textContent = `$${fmtMoney(rbw)}`;
+        const rbwBtn = document.getElementById('rw-claim-rbw-btn');
+        if (rbwBtn) {
+          const canW = rbwLeft <= 0 && rbw >= 0.01;
+          rbwBtn.disabled = !canW;
+          rbwBtn.textContent = rbwLeft > 0 ? `Ready in ${fmtCooldown(rbwLeft)}` : (rbw < 0.01 ? 'No weekly yet' : 'Claim Weekly');
+          rbwBtn.classList.toggle('opacity-50', !canW);
+        }
+
+        // Ranks Tab live status
+        const rTitle = document.getElementById('rw-rank-status-title');
+        const rBadge = document.getElementById('rw-rank-status-badge');
+        const rSub = document.getElementById('rw-rank-status-sub');
+        const rDM = document.getElementById('rw-rank-daily-mult');
+        const rER = document.getElementById('rw-rank-extra-rb');
+        const rTL = document.getElementById('rw-rank-time-left');
+        if (rTitle && rBadge && rDM && rER && rTL) {
+          const hasRank = activeRankKey === 'owner' || ['vip', 'legend', 'god'].includes(activeRankKey);
+          rTitle.textContent = hasRank ? `${rankPerks[2]} Rank Active` : 'Member · Standard Rates';
+          rBadge.textContent = hasRank ? 'ACTIVE' : 'NO ACTIVE RANK';
+          rBadge.className = hasRank
+            ? 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-win/20 border border-win/50 text-win uppercase'
+            : 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-obsidian-800 border border-obsidian-600 text-ink-muted uppercase';
+          rDM.textContent = `${rankPerks[0].toFixed(1)}×`;
+          rER.textContent = `+${rankPerks[1].toFixed(2)}%`;
+          rTL.textContent = activeRankKey === 'owner' ? '∞' : (state.rankExpiresAt > nowTs ? fmtCooldown(state.rankExpiresAt - nowTs) : '—');
+          if (rSub) rSub.textContent = hasRank
+            ? `Your ${rankPerks[2]} perks are active right now — earning ${totalRbPct.toFixed(2)}% total rakeback on every bet!`
+            : 'Unlock bigger Daily Streak multipliers, extra rakeback on every bet, and instant cash bonuses.';
+          ['vip', 'legend', 'god'].forEach(k => {
+            const tag = document.querySelector(`[data-rank-tag="${k}"]`);
+            if (tag) tag.textContent = activeRankKey === k ? 'CURRENT TIER' : (k === 'vip' ? '$5 / mo' : (k === 'legend' ? '$15 / mo' : '$40 / mo'));
+          });
+        }
 
         document.getElementById('rw-boost-amt').textContent = `$${fmtMoney(boost)}`;
         document.getElementById('rw-boost-status').textContent = boostClaimed ? 'This week' : 'Ready';
@@ -9711,10 +9822,27 @@ main section:not(.hidden) {
         const m = document.getElementById('rewards-modal');
         m.classList.add('hidden'); m.classList.remove('flex');
       });
+      async function claimRakebackBucket(bucket) {
+        try {
+          const s = await workerCall('rakeback', { bucket });
+          applyWorkerState(s);
+          sfx.win();
+          renderRewardsModal();
+          toast(`${bucket === 'weekly' ? 'Weekly' : bucket === '8h' ? '8-Hour' : 'Instant'} rakeback claimed!`, 'win');
+        } catch (e) { toast(e.message || 'Rakeback unavailable.', 'err'); }
+      }
       document.getElementById('rw-claim-rb-btn')?.addEventListener('click', () => {
-        const rb = calcPendingRakeback();
-        if (rb < 0.01) return;
-        claimWorkerReward('rakeback',renderRewardsModal);
+        if (calcPendingRakeback() < 1) return toast('Minimum $1.00 to claim instant rakeback.', 'err');
+        claimRakebackBucket('instant');
+      });
+      document.getElementById('rw-claim-rb8-btn')?.addEventListener('click', () => claimRakebackBucket('8h'));
+      document.getElementById('rw-claim-rbw-btn')?.addEventListener('click', () => claimRakebackBucket('weekly'));
+      document.getElementById('rw-rank-open-store')?.addEventListener('click', () => {
+        document.getElementById('rewards-modal')?.classList.add('hidden');
+        document.getElementById('rewards-modal')?.classList.remove('flex');
+        const storeBtn = document.getElementById('donate-btn') || document.getElementById('side-donate-btn') || document.querySelector('[data-open-donate]');
+        if (storeBtn) storeBtn.click();
+        else toast('Open Support / Ranks from the menu to upgrade.', 'info');
       });
       document.getElementById('rw-claim-boost-btn')?.addEventListener('click', () => {
         if (state.lastBoostWeek === weekKey()) return;
@@ -11022,7 +11150,7 @@ main section:not(.hidden) {
         { id: 'gold', name: 'Gold', minLvl: 12, cls: 'tier-gold', color: '#d4a64a', rakeback: '1.0%', boost: '1.3×', badge: 'lucky_seven' },
         { id: 'platinum', name: 'Platinum', minLvl: 20, cls: 'tier-platinum', color: '#7dd3fc', rakeback: '1.5%', boost: '1.6×', badge: 'diamond_cut' },
         { id: 'diamond', name: 'Diamond', minLvl: 30, cls: 'tier-diamond', color: '#c084fc', rakeback: '2.0%', boost: '2.0×', badge: 'crown_vip' },
-        { id: 'obsidian', name: 'Obsidian', minLvl: 50, cls: 'tier-obsidian', color: '#49dda1', rakeback: '2.0%', boost: '2.5×', badge: 'vault_king' },
+        { id: 'obsidian', name: 'Obsidian', minLvl: 50, cls: 'tier-obsidian', color: '#49dda1', rakeback: '2.5%', boost: '2.5×', badge: 'vault_king' },
       ];
 
       function getVipTier(lvl) {
@@ -12737,28 +12865,20 @@ main section:not(.hidden) {
 
     // Staff Panel: Set Rank button
     document.getElementById('adm-rank-btn')?.addEventListener('click', async () => {
-      if (!staffAccess() || !fbConnected) return;
-      const sel = document.getElementById('adm-target-sel');
-      const key = sel?.value || '';
-      if (!key) return;
-      if (String(key).toLowerCase() === OWNER_USERNAME) return toast('Owner already inherits all rank permissions.', 'info');
+      if (!staffAccess()) return;
+      const key = (document.getElementById('adm-target-sel')?.value || '').trim().toLowerCase();
+      if (!key) return toast('Enter a target player UID or username.', 'err');
+      if (key === OWNER_USERNAME) return toast('Owner already inherits all rank permissions.', 'info');
       const rank = (document.getElementById('adm-rank-sel')?.value || '').toLowerCase();
-      const rankExpiresAt = rank ? (Date.now() + 31 * 86400000) : 0;
+      if (!['vip', 'legend', 'god'].includes(rank)) return toast('Choose VIP, Legend, or God.', 'err');
       try {
-        const res = await fbFetch(`${fbBase()}/users/${encodeURIComponent(key)}.json`, {
-          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ rank, rankExpiresAt })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        if (String(key).toLowerCase() === String(state.uid || '').toLowerCase()) {
-          state.rank = rank; state.rankExpiresAt = rankExpiresAt;
-        }
-        window.logStaffAction(`Set rank=${rank || 'none'} for ${key}`);
-        toast(`Set ${key} rank to ${rank ? rank.toUpperCase() : 'Member'}!`, 'win');
+        const s = await window.spadeApi('admin', { task: 'rank', targetId: key, rank, requestId: crypto.randomUUID() });
+        if (typeof window.spadeApplyServer === 'function') window.spadeApplyServer(s);
+        toast(`Set ${key} rank to ${rank.toUpperCase()}!`, 'win');
         renderChat();
         window.renderAdminPanel?.();
-      } catch (_) {
-        toast('Could not update rank.', 'err');
+      } catch (err) {
+        toast(err?.message || 'Rank update failed.', 'err');
       }
     });
   })();
@@ -12887,7 +13007,7 @@ main section:not(.hidden) {
   });
 
   document.getElementById('wt-rakeback').addEventListener('click', async () => {
-    try { const s = await window.spadeApi('rakeback', {}); window.spadeApplyServer(s); showMsg('Rakeback claimed!'); }
+    try { const s = await window.spadeApi('rakeback', { bucket: 'instant' }); window.spadeApplyServer(s); showMsg('Instant rakeback claimed!'); }
     catch (err) { showMsg(err?.message || 'Nothing to claim.', false); }
   });
   document.getElementById('wt-promo-btn').addEventListener('click', async () => {
