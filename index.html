@@ -2856,6 +2856,386 @@ td:first-child, th:first-child { text-align: left; }
   #shop, #bag { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 
+
+/* === Full-Site Native Spade Styling (Zero Unstyled Sections Anywhere) === */
+
+/* Clean cards for ALL remaining line()-based lists */
+#partyMenu .line,
+#offers .line,
+#stakes .line,
+#person .line,
+#directory .line,
+#lb-list .line,
+#lp-list .line,
+#liveActions .line,
+#cosmetics .line,
+#itemChoices .line {
+  background: #0c0e11;
+  border: 1px solid #232833;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  gap: 8px;
+}
+#partyMenu .line:last-child,
+#offers .line:last-child,
+#stakes .line:last-child,
+#directory .line:last-child,
+#lb-list .line:last-child,
+#lp-list .line:last-child,
+#liveActions .line:last-child,
+#cosmetics .line:last-child { margin-bottom: 0; }
+
+/* Profile cosmetics accordions (#cosmetics) */
+#cosmetics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#cosmetics details,
+#account details,
+#store details,
+#activity details,
+#controls details,
+#liveActions details {
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+#cosmetics details summary,
+#account details summary,
+#store details summary,
+#activity details summary,
+#controls details summary,
+#liveActions details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f1f5f9;
+  padding: 2px 0;
+}
+#cosmetics details summary::after,
+#account details summary::after,
+#store details summary::after,
+#activity details summary::after,
+#controls details summary::after,
+#liveActions details summary::after {
+  content: '▾';
+  color: #6b7280;
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+#cosmetics details[open] summary::after,
+#account details[open] summary::after,
+#store details[open] summary::after,
+#activity details[open] summary::after,
+#controls details[open] summary::after,
+#liveActions details[open] summary::after {
+  transform: rotate(180deg);
+  color: #e52d49;
+}
+#cosmetics details[open] summary,
+#account details[open] summary,
+#store details[open] summary,
+#activity details[open] summary {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1e232c;
+}
+#cosmetics .line {
+  background: #14171c;
+  border-color: #262c38;
+  margin-top: 6px;
+}
+
+/* Rewards: crisp ready status card + 3-col Daily / Hourly / Rakeback grid */
+#ready {
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+#rewards > div.flex.flex-wrap.gap-1 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#room #rewards > div.flex.flex-wrap.gap-1 button {
+  margin: 0 !important;
+  padding: 10px 8px !important;
+  text-align: center;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 9px;
+}
+#room #rewards > form {
+  display: flex;
+  gap: 8px;
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 10px;
+  padding: 10px;
+}
+#room #rewards > form input {
+  flex: 1;
+  min-width: 0;
+  max-width: none !important;
+  margin: 0 !important;
+  background: #14171c !important;
+}
+#room #rewards > form button { margin: 0 !important; white-space: nowrap; }
+
+/* Account header polish */
+#account #user {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.35;
+}
+#account #details {
+  font-size: 12px;
+  color: #9ba3b4;
+  font-weight: 600;
+}
+#account > div.flex > div.flex.gap-2 {
+  display: flex;
+  gap: 6px;
+}
+#room #account > div.flex > div.flex.gap-2 button {
+  margin: 0 !important;
+  padding: 7px 14px !important;
+}
+#room #account details form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#room #account details form input {
+  max-width: 100% !important;
+  margin: 0 !important;
+  background: #14171c !important;
+}
+#room #account details form button {
+  width: 100%;
+  margin: 2px 0 0 !important;
+  padding: 10px !important;
+}
+
+/* Wallet / Staking / Store / Limits / 2FA / Admin cards */
+#wallet, #staking, #limits, #factor, #admin, #store {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#wallet input, #staking input, #staking select, #limits input:not([type="checkbox"]),
+#factor input, #admin input, #admin select, #store input {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  background: #0c0e11 !important;
+  border: 1px solid #2b313d !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+}
+#wallet label, #staking label, #limits label, #factor label, #admin label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9ba3b4;
+}
+#limits label:has(input[type="checkbox"]) {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  color: #e2e8f0;
+  font-size: 12.5px;
+}
+#room #wallet .flex.flex-wrap.gap-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#room #wallet button,
+#room #staking > button,
+#room #limits > button,
+#room #factor > button,
+#room #admin > button,
+#room #store > button {
+  margin: 0 !important;
+  padding: 11px 14px !important;
+  width: 100%;
+  font-weight: 800;
+  border-radius: 8px;
+}
+#room #wallet button[value="withdraw"] {
+  background: #1f242d !important;
+  border-color: #2f3644 !important;
+  color: #f1f5f9 !important;
+}
+#secret:not(:empty) {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.35);
+  font-size: 12px;
+}
+#receipts:not(:empty) {
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+#reviewOut:not(:empty), #ticketOut:not(:empty) {
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+#ticketOut:not(:empty) {
+  border-color: rgba(16,185,129,0.4);
+  background: rgba(16,185,129,0.08);
+}
+
+/* Member Profile page (#person) */
+#person > p:first-child {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fbbf24;
+  margin-bottom: 8px;
+}
+#person .portrait { width: 40px !important; height: 40px !important; border-width: 2px !important; }
+
+/* Friends / Rankings / Hub Filter chips */
+#sortBy, #filters, #ledgerTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#room #sortBy button,
+#room #filters button,
+#room #ledgerTabs button {
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  background: #1a1f28 !important;
+  border: 1px solid #282f3c !important;
+  color: #cbd5e1 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+#room #sortBy button:hover,
+#room #filters button:hover,
+#room #ledgerTabs button:hover {
+  background: #252c38 !important;
+  color: #ffffff !important;
+}
+
+/* Management / Owner Directory */
+#controls, #directory {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#directory > h2 {
+  font-size: 14px !important;
+  color: #50dbaa !important;
+  margin: 4px 0 0 !important;
+}
+#directory > button { align-self: flex-start; margin: 0 0 4px !important; }
+
+/* Room Ledger & Activity Tables */
+#roomLedger table, #activity table {
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#roomLedger thead th, #activity thead th {
+  background: #14171c;
+  padding: 9px 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+#roomLedger tbody tr:nth-child(even), #activity tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.015);
+}
+#roomLedger tbody tr:hover, #activity tbody tr:hover {
+  background: rgba(255,255,255,0.035);
+}
+#activity #summary {
+  background: #0c0e11;
+  border: 1px solid #252b36;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* Live Hub polish */
+#liveActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#lb-list:empty::before {
+  content: 'No open battles yet — create one above.';
+  display: block;
+  padding: 14px;
+  border-radius: 10px;
+  background: #0c0e11;
+  border: 1px dashed #252b36;
+  color: #6b7280;
+  font-size: 12px;
+  text-align: center;
+}
+#lp-list:empty::before {
+  content: 'No open markets right now.';
+  display: block;
+  padding: 14px;
+  border-radius: 10px;
+  background: #0c0e11;
+  border: 1px dashed #252b36;
+  color: #6b7280;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Stakes empty state */
+#stakes:empty { display: none; }
+
+/* Mobile polish tweaks */
+@media (max-width: 650px) {
+  #room > section:not(#lobby):not(#table),
+  #room > form {
+    border-radius: 12px;
+    padding: 14px;
+  }
+  #room #rewards > div.flex.flex-wrap.gap-1 button {
+    font-size: 11px !important;
+    padding: 9px 6px !important;
+  }
+  #room .line { padding: 9px 10px; }
+}
+
 </style>
 </head>
 <body class="bg-obsidian-900 text-white min-h-screen flex flex-col">
