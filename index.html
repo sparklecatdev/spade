@@ -1959,9 +1959,9 @@ main section:not(.hidden) {
         <button id="side-prestige-btn" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-sky-300 hover:text-white hover:bg-obsidian-750 transition">
           <span class="flex items-center gap-2.5">
             <i data-lucide="sparkles" class="w-4 h-4 text-sky-400"></i>
-            <span>Prestige Vault</span>
+            <span>Prestige</span>
           </span>
-          <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/40 text-sky-300 uppercase">Sinks</span>
+          <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-obsidian-800 border border-obsidian-600 text-sky-300 uppercase">Club</span>
         </button>
         <button data-nav="race" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
           <span class="flex items-center gap-2.5">
@@ -13740,32 +13740,32 @@ main section:not(.hidden) {
     <div class="px-5 py-3.5 border-b border-obsidian-600 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <i data-lucide="sparkles" class="w-4 h-4 text-sky-400"></i>
-        <h3 class="text-base font-black text-white">Prestige Vault</h3>
+        <h3 class="text-base font-black text-white">Prestige Club</h3>
       </div>
       <button id="pv-close-btn" type="button" class="text-ink-subtle hover:text-white text-xl font-bold px-2">&times;</button>
     </div>
     <div class="p-5 overflow-y-auto space-y-4 text-xs">
       <div class="rounded-xl border border-sky-400/40 bg-gradient-to-br from-sky-500/15 via-obsidian-900 to-obsidian-950 p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Permanent Wealth Sinks</div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Exclusive Upgrades</div>
           <div id="pv-summary" class="text-lg font-black text-white mt-0.5">0 Prestige Points · Lv 1</div>
-          <div class="text-[11px] text-ink-muted mt-0.5">High-value upgrades &amp; permanent flexing with zero RTP inflation (strictly ≤ 99%).</div>
+          <div class="text-[11px] text-ink-muted mt-0.5">Level up faster, equip permanent chat titles, and climb the Hall of Fame.</div>
         </div>
         <div id="pv-active-title" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-obsidian-800 border border-obsidian-600 text-ink-muted uppercase">No Title</div>
       </div>
 
       <div class="space-y-2">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">1. Instant XP Boosters (Level Up Faster)</h4>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">XP Boosters</h4>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="pv-xp-grid"></div>
       </div>
 
       <div class="space-y-2">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">2. Permanent Chat &amp; Profile Titles</h4>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Chat &amp; Profile Titles</h4>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="pv-title-grid"></div>
       </div>
 
       <div class="space-y-2">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">3. Burn Cash → Permanent Prestige Score</h4>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Hall of Fame Tribute</h4>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="pv-burn-grid"></div>
       </div>
     </div>
@@ -13855,15 +13855,15 @@ main section:not(.hidden) {
         <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 space-y-2 text-center">
           <div class="text-sm font-black text-amber-300">+${x.pts.toLocaleString()} pts</div>
           <div class="text-[10px] text-ink-subtle">Permanent score</div>
-          <button type="button" data-pv-burn="${x.amt}" class="w-full btn-primary py-1.5 rounded font-extrabold text-[11px] tabular">Burn $${x.amt.toLocaleString()}</button>
+          <button type="button" data-pv-burn="${x.amt}" class="w-full btn-primary py-1.5 rounded font-extrabold text-[11px] tabular">$${x.amt.toLocaleString()}</button>
         </div>`).join('');
       bG.querySelectorAll('[data-pv-burn]').forEach(b => b.addEventListener('click', async () => {
         const amt = Number(b.dataset.pvBurn);
-        if (!confirm(`Permanently burn $${amt.toLocaleString()} for Prestige Points? This cannot be undone.`)) return;
+        if (!confirm(`Contribute $${amt.toLocaleString()} toward permanent Prestige Points? This cannot be undone.`)) return;
         let s;
         try { s = await window.spadeApi('prestigeBurn', { amount: amt }); }
         catch (err) { return toast?.(err?.message || 'Burn failed.', 'err'); }
-        afterSink(s, `Burned $${amt.toLocaleString()} for Prestige Points!`);
+        afterSink(s, `Added Prestige Points to your profile!`);
       }));
     }
     if (window.lucide?.createIcons) window.lucide.createIcons();
