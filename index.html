@@ -389,7 +389,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     [id$="-modal"] > div { max-height: min(90dvh,calc(100dvh - 2rem)); overscroll-behavior: contain; }
     [id$="-modal"] > div > .overflow-y-auto { overscroll-behavior: contain; }
     [id$="-modal"] :is([data-close-modal],[id$="-close-btn"]) { min-width: 32px; min-height: 32px; flex-shrink: 0; }
-    [id$="-modal"] .overflow-x-auto, #livehub-modal > div > :first-child { flex-shrink: 0; }
+    [id$="-modal"] .overflow-x-auto { flex-shrink: 0; }
     #quickjump-modal { padding-top: min(10vh,5rem); }
     #quickjump-modal > div { max-height: 80dvh; }
     #hold-reset-box > div, #view-game > div:first-child, #view-game > div:first-child > div, #view-friends > div:nth-child(2) { flex-wrap: wrap; gap: 8px; }
@@ -455,11 +455,9 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
       #view-friends > div:nth-child(2) > :first-child > :last-child { display: none; }
       #view-friends > div:nth-child(2) { padding: 10px; }
-      #wallet-modal > div > :nth-child(2), #rewards-modal .overflow-y-auto, #livehub-modal .overflow-y-auto { padding: 12px; }
+      #wallet-modal > div > :nth-child(2), #rewards-modal .overflow-y-auto { padding: 12px; }
       #hold-reset-box { padding: 14px; }
       #hold-reset-box > div > div:last-child { text-align: left; margin-left: 0; }
-      #livehub-modal .lh-tab { padding-inline: 6px; font-size: 11px; }
-      #livehub-modal .overflow-x-auto { flex-wrap: wrap; padding: 6px 10px; }
       #rewards-modal .flex:has(>input), #rewards-modal .flex:has(>button) { flex-wrap: wrap; }
       #rewards-modal > div > div:first-child { flex-wrap: nowrap; }
       #rewards-modal input { min-width: 110px; }
@@ -513,7 +511,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
     @media(max-width:479px) {
       #cb-pool-grid { grid-template-columns: 1fr; }
-      #livehub-modal .lh-tab { flex: 1 1 40%; }
       #account-open-btn, #chat-toggle-btn, #mobile-menu-btn { min-height: 38px; min-width: 36px; }
       #view-race > div:first-child > .shrink-0 { gap: 12px; justify-content: space-between; }
       #view-race .overflow-x-auto { overscroll-behavior-inline: contain; }
@@ -527,7 +524,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       #chat-rail > div:first-child { padding-block: 4px; }
       #chat-rail > #chat-rain-bar { padding-block: 4px; }
       #wallet-modal > div > :first-child { padding-block: 6px; gap: 4px; }
-      #livehub-modal > div > :first-child p, #rewards-modal > div > :first-child p { display: none; }
+      #rewards-modal > div > :first-child p { display: none; }
     }
     /* Spade lobby and account */
     :root {--panel:#15161d; --line:#272932; --soft:#adb1c1}
@@ -688,12 +685,36 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     #slot-grid .slot-cell.win-cell {box-shadow:inset 0 0 0 2px #4ade80}
     #ol-grid .slot-cell>span {font-size:clamp(16px,7cqi,44px)}
     #game-stage #ol-grid .text-win {font-size:clamp(10px,3.8cqi,20px)}
+    #ol-grid {container-type:inline-size}
+    #ol-grid .slot-cell {min-width:0;min-height:0;overflow:hidden}
+    #ol-grid .ol-symbol {display:block;width:94%;height:94%;max-width:94px;max-height:94px;flex:none}
+    #ol-grid .ol-orb {width:81%;aspect-ratio:1;max-width:74px;font-size:clamp(9px,3.2cqi,19px)}
     #slot-last-win,#ol-win,#mh-win {max-width:48%;overflow-wrap:anywhere}
     #slot-paytable .tabular {overflow-wrap:anywhere}
     #slot-status,#ol-status {line-height:1.5}
     .shared-roulette-controls button {overflow-wrap:anywhere;min-height:35px}
     [data-rc], [data-bc], [data-dt] {line-height:1.5;padding-inline:3px}
     #game-stage :is(#crash-pills,#crash-live-bots,#sl-pills):empty,#game-stage div:has(> #rl-dots:empty) {display:none}
+    #cb-arena>div{min-width:0}
+    #cb-arena .pop-in{flex-wrap:wrap;gap:3px}
+    #cb-arena .pop-in .truncate{white-space:normal;overflow-wrap:anywhere}
+    #cb-status{text-align:right}
+    #jp-list .jp-winner{border-color:#22c55e;color:#60e5a4}
+    #jp-list>div{gap:6px}
+    #jp-list>div>span:last-child{flex:none}
+    #jp-pot{overflow-wrap:anywhere;text-align:center}
+    #bet-rail.automatic #mh-buy-btn{display:none}
+    #game-tools #worker-tools-fab{position:static;flex:none;padding:4px;background:transparent;border:0;box-shadow:none;font-size:11px}
+    @media(max-width:640px){
+      #game-tools:has(#worker-tools-fab){gap:4px;padding-inline:8px}
+      #game-tools:has(#worker-tools-fab) .game-tools-actions{gap:3px}
+      #game-tools:has(#worker-tools-fab) #stage-footer-edge{font-size:10px}
+      #game-stage #jp-table{gap:12px}
+      #game-stage #jp-wheel{width:clamp(156px,25dvh,215px);height:clamp(156px,25dvh,215px)}
+      #game-stage #jp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      #game-stage #jp-list>div{margin:0;min-width:0;padding:7px;font-size:11px}
+      #game-stage #jp-list>div>span:first-child{gap:5px;min-width:0}
+    }
     #kn-pay .keno-result {min-width:0;flex:0 0 calc((100% - 20px)/6)}
     #kn-pay .keno-result>div {font-size:clamp(9px,2.9cqi,11px)}
     #kn-pay .keno-result>div+div {font-size:10px;color:#b1b3c2}
@@ -706,7 +727,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       #history-controls-bets:not(.hidden) {display:grid;grid-template-columns:minmax(0,1fr) 24% 34% auto;width:100%;gap:4px}
       #history-controls-bets :is(input,select) {min-height:34px;width:100%;padding:4px;font-size:11px}
       #history-controls-bets #clear-history-btn {padding-inline:2px}
-      #sr-roul-bet {font-size:16px}
     }
     #dynamic-controls:has(#kn-auto) {gap:8px}
     #slot-paytable {border-radius:8px;background:#1a1b25;padding:12px}
@@ -720,7 +740,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
     .keno-result { min-width: 59px; }
     .shared-roulette-controls {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px}
-    #sr-roul-bet {width:100%;grid-column:1/-1;font-size:14px}
     #pk-odds {padding-top:6px;line-height:1.7}
     #gi-terms {margin-top:8px;line-height:1.6}
 
@@ -781,7 +800,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.game-search:focus
 #dynamic-controls .btn-primary,#ab-toggle-btn,#dynamic-controls .btn-cashout{min-height:44px;font-size:14px;font-weight:750}
 #dynamic-controls :is(#mh-buy-btn,#ol-buy-btn){background:#303640!important;color:white!important;min-height:36px;font-size:12px}
 #bet-rail.automatic #dynamic-controls{flex:0 0 auto}
-#bet-rail.automatic #dynamic-controls :is(.btn-primary,.btn-cashout,#ol-buy-btn,#crash-btn,#mines-rand,#mh-stop),#mh-extra>div,#bet-rail:not(.automatic) #mh-extra,#mh-stop{display:none}
+#bet-rail.automatic #dynamic-controls :is(.btn-primary,.btn-cashout,#ol-buy-btn,#mines-rand,#mh-stop),#mh-extra>div,#bet-rail:not(.automatic) #mh-extra,#mh-stop{display:none}
 #bet-rail.automatic #mh-extra{display:block}
 #dynamic-controls:has(> #slot-spin-btn)>div:has([data-auto]){display:none}
 #dynamic-controls #slot-paytable-btn{background:#2a3038;color:#fff}
@@ -970,7 +989,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.game-search:focus
 @media(prefers-reduced-motion:reduce){#dc-mark{transition:none}}
 
 #fv-output.mismatch{color:#ff8191}
-#bet-rail.automatic.finish-active #dynamic-controls :is(#crash-btn,#mines-btn){display:block}
+#bet-rail.automatic.finish-active #dynamic-controls :is(#mines-btn){display:block}
 #bet-rail.automatic.finish-active #autobet-panel{display:none}
 .tile-overlay small{text-transform:none}
 .tile-overlay small::first-line{text-transform:capitalize}
@@ -1312,6 +1331,14 @@ section[id^="view-"]:not(.hidden){animation-duration:.16s;animation-fill-mode:ba
 .waiting-play #dc-pill,.waiting-play .pc{animation:play-pulse .24s alternate infinite}
 .in-play :is(#dynamic-controls,#shared-bet-wrap,#game-stage){pointer-events:none}
 .in-play #dynamic-controls .btn-primary{opacity:.76}
+#pk-btn,#pk-clear{touch-action:manipulation}
+.in-play #dynamic-controls :is(#pk-btn,#pk-clear){pointer-events:auto;opacity:1}
+#pk-btn:active{transform:translateY(1px);filter:brightness(.9)}
+#pk-queue{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;color:#bdc5d2}
+#pk-clear{padding:4px 8px;border-radius:6px;color:white;background:#343942;min-height:32px}
+#pk-clear:disabled{opacity:.45;cursor:default}
+#bet-rail.automatic #pk-queue{display:none}
+.waiting-play #pk-canvas{animation:none}
 .waiting-play:after{content:'';position:absolute;inset:0 0 auto;height:2px;background:#e23744;transform-origin:left;animation:play-progress .95s ease-in-out infinite alternate}
 @keyframes play-progress{from{transform:scaleX(.08)}to{transform:scaleX(.94)}}
 @keyframes play-reel{from{transform:translateY(-8%);opacity:.54}to{transform:translateY(8%);opacity:.9}}
@@ -1321,7 +1348,69 @@ section[id^="view-"]:not(.hidden){animation-duration:.16s;animation-fill-mode:ba
 @media(prefers-reduced-motion:reduce){.waiting-play:after,.waiting-play *{animation:none!important}}
 [id$="-modal"].z-50{z-index:80}
 #quickjump-modal,#rewards-modal{z-index:90}
-#livehub-modal{z-index:92}
+#room-storage{display:none!important}
+.table-rail,.live-stage{display:grid;width:100%;min-width:0;gap:14px;font-variant-numeric:tabular-nums}
+.table-rail p,.table-note,.live-stage{color:#abb3c0;font-size:12px;line-height:1.5}
+.table-rail label,.live-stage small,.live-disc small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#abb3c0}
+.table-rail input{display:block;background:#101217;color:white;font-size:16px;padding:9px;width:100%;margin-top:5px;border:1px solid #363941;border-radius:6px}
+.table-rail>.btn-primary{min-height:46px;font-size:14px;font-weight:800;border-radius:6px}
+.table-rail button:disabled{opacity:.55;cursor:default}
+.table-note{font-weight:600;overflow-wrap:anywhere}
+.battle-switch,.bet-colors{display:grid;grid-template-columns:1fr 1fr;border-radius:7px;background:#101217;padding:4px;gap:4px}
+.bet-colors{grid-template-columns:repeat(3,1fr)}
+.battle-switch button,.bet-colors button{font-size:12px;font-weight:700;min-height:36px;border-radius:5px;color:#adb5c1}
+.battle-switch [aria-pressed=true]{background:#343944;color:white}
+.bet-colors button{color:white;padding:7px 1px;background:#222631;border:2px solid transparent}
+.bet-colors button[aria-pressed=true]{border-color:white}
+.bet-colors button:first-child{background:#ae253c}.bet-colors button:last-child{background:#126548}
+.bet-colors small,.duel small{display:block;margin-top:2px}
+.live-stage{max-width:750px}
+.live-line,.duel{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.live-line strong,.live-line b,.duel b{color:#f8fafc;font-weight:750}
+.live-line strong{font-size:14px}
+.round-track{height:3px;overflow:hidden;background:#343943;border-radius:3px}
+.flight-plot{height:clamp(220px,35vh,420px);position:relative;display:grid;place-items:center;border:1px solid #2a2d35;border-radius:8px;background-color:#101217;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:12.5% 20%}
+.flight-plot svg{position:absolute;inset:0;width:100%;height:100%}
+#sr-crash-mult{font-size:clamp(38px,8vw,72px);position:relative}
+.live-disc{position:relative;margin:auto;width:min(100%,370px);aspect-ratio:1;display:grid;place-items:center}
+#roulette-disc{width:100%;position:absolute;inset:0}
+.live-disc:before{content:'';position:absolute;top:0;border-top:16px solid white;border-inline:8px solid transparent;z-index:1}
+.live-disc>div{display:grid;gap:8px;justify-items:center;position:relative}
+#sr-roul-num{border-radius:50%;min-width:60px;line-height:60px;text-align:center;font-size:26px;color:white}
+#sr-wheel-history{justify-content:center}
+.duel>div{flex:1;min-width:0;background:#1c2027;border:1px solid #323640;padding:24px 6px;text-align:center;border-radius:8px;overflow-wrap:anywhere}
+.duel b{font-size:15px}
+#lb-list>div,#lp-list>div{overflow-wrap:anywhere}
+#lb-list>div>span,#lp-list>div>span{min-width:110px}
+#lb-list button{background:#323945;color:white}
+#view-props{max-width:900px;margin-inline:auto}
+#room-return[hidden]{display:none!important;margin:0!important}
+#room-return[hidden]+#view-lobby,#room-return[hidden]~#view-game{margin-top:0}
+#sr-wheel-history:empty{display:none}
+.duel>div[data-won=true]{border-color:#3fb483;background:#172c25}
+.duel .pull{display:grid;justify-items:center;gap:7px;color:#85a8e5;font-size:12px;font-weight:700;margin:15px auto 6px}
+.duel .pull svg{width:42px;height:42px}
+.duel [data-won=true] .pull{color:#56d697}
+#battles-table .duel small{display:block;margin-top:6px}
+#lb-list>div{font-size:12px}
+#battles-table .duel>div{padding-block:18px}
+#battles-table .duel{gap:8px}
+#battles-table [hidden]{display:none}
+@media(max-width:640px){
+  #game-stage #roulette-table .live-disc{width:min(100%,clamp(175px,29dvh,250px))}
+  #view-game #game-stage:is([data-game=roulette],[data-game=crash]){padding-block:9px!important;min-height:0!important}
+  #game-stage .live-stage{gap:9px}
+  #game-stage .flight-plot{height:clamp(164px,28dvh,240px)}
+  #game-stage #sr-roul-num{min-width:46px;line-height:46px;font-size:20px}
+  #game-stage .live-disc>div{gap:3px}
+  #game-stage .live-line{font-size:11px}
+  #game-stage .live-line strong{font-size:12px}
+  #view-game #stage-log:has(>small:only-child){display:none}
+}
+#room-return:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#room-return button{padding:8px 12px;border-radius:6px;color:#64dbad;background:#172e29;font-size:12px;font-weight:700}
+#room-return[hidden]{display:none}
+#battles-table{align-self:center}
 
 #room-line{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-variant-numeric:tabular-nums}
 #room-line[hidden]{display:none}
@@ -1331,28 +1420,13 @@ section[id^="view-"]:not(.hidden){animation-duration:.16s;animation-fill-mode:ba
 #room-line small{color:#a9afbd;font-size:12px;grid-column:1/-1}
 #room-line b{color:#53d89c}
 #room-line b[data-bust=true]{color:#ff6879}
-#lh-panel-rounds .p-4{min-width:0}
-#lh-panel-rounds input{min-height:40px;font-size:16px}
 #sr-crash-btn{min-width:0;overflow-wrap:anywhere}
-#livehub-modal .round-track{height:3px;overflow:hidden;background:#353943;border-radius:3px}
 .round-track i{display:block;transform-origin:left;background:#52c697;height:100%}
 #sr-wheel-history{display:flex;gap:5px;overflow:hidden;min-height:20px}
 #sr-wheel-history span{font-weight:700;color:white;text-align:center;line-height:21px;min-width:25px;border-radius:4px}
 @media(max-width:480px){#room-line{gap:6px}#room-line button{padding:9px 7px}#room-line span,#room-line b{font-size:12px}#room-line small{font-size:11px}}
 
-#livehub-modal .lh-tab{flex:1 1 0;min-width:0}
-#livehub-modal .overflow-x-auto{flex-wrap:nowrap}
-#lh-panel-rounds .shared-strip:empty,#sr-wheel-history:empty{display:none}
-#livehub-modal .shared-roulette-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-#sr-roul-bet{grid-column:1/-1;width:100%}
-#livehub-modal .shared-roulette-controls button{padding:6px 2px;min-height:40px;font-size:11px}
-#lh-panel-rounds .shared-strip{max-width:100%;overflow:hidden}
 @media(max-width:540px){
- #livehub-modal h3+p{display:none}
- #livehub-modal>div>div:first-child{padding:10px 14px}
- #livehub-modal .overflow-y-auto{padding:10px}
- #lh-panel-rounds .p-4{padding:12px}
- #livehub-modal .lh-tab{min-height:36px}
 }
 #game-info-modal,#recap-modal,#worker-tools-modal{z-index:95}
 #store-modal{z-index:108}
@@ -1967,13 +2041,7 @@ main section:not(.hidden) {
           <i data-lucide="layout-grid" class="w-4 h-4 text-crimson"></i>
           <span>Lobby</span>
         </button>
-        <button id="side-livehub-btn" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
-          <span class="flex items-center gap-2.5">
-            <i data-lucide="radio" class="w-4 h-4"></i>
-            <span>Live Hub</span>
-          </span>
 
-        </button>
         <button id="side-rewards-btn" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
           <span class="flex items-center gap-2.5">
             <i data-lucide="gift" class="w-4 h-4"></i>
@@ -2072,6 +2140,7 @@ main section:not(.hidden) {
 
 
         <!-- VIEW: LOBBY -->
+        <div id="room-return" hidden></div>
         <section id="view-lobby" class="space-y-5">
           <div id="live-presence-bar" class="bg-obsidian-850 border border-obsidian-600 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 min-w-0">
@@ -2367,7 +2436,7 @@ main section:not(.hidden) {
               <div id="party-members-list" class="text-[11px] text-ink-subtle bg-obsidian-950 border border-obsidian-600 rounded p-2.5 min-h-[54px] space-y-1">Create or join a party to chat and track stats together.</div>
               <div id="party-quick-play" class="hidden flex gap-1.5">
                 <button type="button" data-nav="crash" class="flex-1 py-1.5 rounded bg-win/15 hover:bg-win/25 text-win font-bold text-[11px] transition">Play Multiplayer Crash</button>
-                <button type="button" id="party-livehub-btn" class="flex-1 py-1.5 rounded bg-obsidian-800 hover:bg-obsidian-700 text-white font-bold text-[11px] transition">Open Live Hub</button>
+                <button type="button" id="party-battles-btn" class="flex-1 py-1.5 rounded bg-obsidian-800 hover:bg-obsidian-700 text-white font-bold text-[11px] transition">Open Case Battles</button>
               </div>
               <div class="pt-2 border-t border-obsidian-700 grid grid-cols-3 gap-2">
                 <div>
@@ -2730,7 +2799,7 @@ main section:not(.hidden) {
                     <input id="adm-prop-b" type="text" maxlength="18" placeholder="Side B" class="bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1 text-white" />
                     <input id="adm-prop-ob" type="number" step="0.1" min="1.1" value="1.9" class="bg-obsidian-950 border border-obsidian-600 rounded px-2 py-1 text-white tabular" />
                   </div>
-                  <button id="adm-prop-create-btn" type="button" class="w-full bg-obsidian-700 hover:bg-obsidian-600 text-white py-1.5 rounded font-bold text-[11px]">Post Prop to Live Hub</button>
+                  <button id="adm-prop-create-btn" type="button" class="w-full bg-obsidian-700 hover:bg-obsidian-600 text-white py-1.5 rounded font-bold text-[11px]">Post Prop to Prop Markets</button>
                 </div>
               </div>
             </div>
@@ -2795,6 +2864,18 @@ main section:not(.hidden) {
         </section>
 
         <!-- VIEW: GAME CONTAINER -->
+        <section id="view-props" class="hidden space-y-3">
+          <button class="btn-secondary px-3 py-2 text-xs" data-nav="lobby">‹ Lobby</button>
+          <h2 class="text-xl font-bold">Prop Markets</h2>
+          <p class="text-xs text-ink-muted">Each pick costs $25. Return here to claim settled tickets.</p>
+        <div id="lh-panel-props" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-ink-subtle">Staff markets · Returns vary by outcome</span>
+            <button id="lp-refresh-btn" type="button" class="text-[11px] font-bold text-ink-muted hover:text-white">Refresh</button>
+          </div>
+          <div id="lp-list" class="space-y-2.5"></div>
+        </div>
+        </section>
         <section id="view-game" class="hidden space-y-3">
           <div class="flex items-center justify-between">
             <button data-nav="lobby" class="flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-white transition">
@@ -3662,6 +3743,12 @@ main section:not(.hidden) {
       const g = GAMES.find(x => x.id === currentView);
       if (!g) return;
       const gs = state.gameStats[g.name] || { pnl: 0 };
+      if(g.mp&&!botTable){
+        const title=currentView==='battles'?'Live battle':'Shared '+g.name;
+        const entries=state.history.filter(h=>h.game===title);
+        el.textContent=entries.length?'Last '+fmtPnL(entries[0].payout-entries[0].bet):'Live';
+        el.className='text-xs font-bold tabular text-ink-muted';return;
+      }
       el.textContent = `PnL: ${fmtPnL(gs.pnl)}`;
       el.className = `text-[11px] font-bold tabular px-2.5 py-1 rounded bg-obsidian-850 border border-obsidian-600 ${gs.pnl > 0 ? 'text-win' : gs.pnl < 0 ? 'text-crimson' : 'text-ink-muted'}`;
     }
@@ -3673,7 +3760,7 @@ main section:not(.hidden) {
         document.getElementById('bet-balance-hint').textContent='••••••';
         return;
       }
-      const available=Math.max(0,state.balance-(roundUI&&appliedVersion<=roundUI.base?roundUI.stake:0));
+      const available=Math.max(0,state.balance-queuedCents/100-(roundUI&&appliedVersion<=roundUI.base?roundUI.stake:0));
       document.getElementById('header-balance').textContent = currSym() + fmtHeaderMoney(available);
       const balanceText = document.getElementById('header-balance');
       balanceText.title = balanceText.textContent;
@@ -3732,9 +3819,8 @@ main section:not(.hidden) {
           const cur = Number(state.balance || 0);
           const el = document.getElementById('header-balance');
           if (!quietMotion.matches && !document.documentElement.classList.contains("hide-funds") && el && prevBalFlash !== null && cur !== prevBalFlash) {
-            el.classList.remove('bal-flash-win', 'bal-flash-loss');
-            void el.offsetWidth;
-            el.classList.add(cur > prevBalFlash ? 'bal-flash-win' : 'bal-flash-loss');
+            balanceFlash?.cancel();
+            balanceFlash=el.animate?.([{color:cur>prevBalFlash?'#49dda1':'#e6334b'},{color:'#fff'}],{duration:550,easing:'ease-out'});
           }
           prevBalFlash = cur;
       refreshRewardCount();
@@ -3742,10 +3828,11 @@ main section:not(.hidden) {
 
     let roomSettings = { maintenance: false, maxBet: 0 };
     function lockSettings(locked) {
-      const selectors = '#pk-risk,#pk-rows,#lb-t,#kn-risk,#wh-risk,#wh-segs,#sl-target,.rc-btn,.cs-btn,#cb-case,#crash-auto';
+      const selectors = '#pk-risk,#pk-rows,#lb-t,#kn-risk,#wh-risk,#wh-segs,#sl-target,.rc-btn,.cs-btn,#cb-case';
       document.querySelectorAll(selectors).forEach(el=>el.disabled=locked);
     }
     let pendingRounds = 0, stopQueuedSpins = () => {};
+    let queuedCents=0; // Unsubmitted manual drops, excluded only from displayed availability.
     function startRound(amount) {
       if (!deductBet(amount)) { stopAutobet(); return false; }
       pendingRounds++; lockSettings(true);
@@ -4091,6 +4178,7 @@ main section:not(.hidden) {
         </button>`;
       const setNav = (id, list) => { const el = document.getElementById(id); if (el) el.innerHTML = list.map(sideItem).join(''); };
       setNav('sidebar-multiplayer', mp);
+      document.getElementById('sidebar-multiplayer').insertAdjacentHTML('beforeend',sideItem({id:'props',name:'Prop Markets',icon:'list-checks',mp:true}));
       setNav('sidebar-originals', originals);
       setNav('sidebar-featured', featured);
       setNav('sidebar-tables', tables);
@@ -4148,7 +4236,7 @@ main section:not(.hidden) {
       }));
     }
 
-    const preferenceIds=['pk-risk','pk-rows','kn-risk','wh-risk','wh-segs','lb-t','sl-target','crash-auto'];
+    const preferenceIds=['pk-risk','pk-rows','kn-risk','wh-risk','wh-segs','lb-t','sl-target'];
     const preferenceKey=id=>'spade.prefs.'+state.uid+'.'+id;
     function restoreControls(ctrl){
       if(!signedIn)return;
@@ -4167,8 +4255,10 @@ main section:not(.hidden) {
         el.addEventListener('change',()=>{try{if(el.value&&el.validity.valid)localStorage.setItem(preferenceKey(id),el.value)}catch{}})
       }
     }
-    function navigate(viewId) {
-      if((roundUI||writeBusy)&&signedIn){toast('Finishing your request…','info');return}
+    const tablePages=['crash','roulette','battles','props'];
+    let botTable=false;
+    function navigate(viewId, bots=false, fromRoute=false) {
+      if((roundUI||writeBusy)&&signedIn){if(currentView==='plinko')stopQueuedSpins();toast('Finishing your request…','info');return}
       if(signedIn&&window.spadeLastSession?.version>appliedVersion)applyWorkerState(window.spadeLastSession);
       const openGame={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo','Mines':'mines','Tower':'tower','Pump':'pump','Chicken Cross':'chicken'}[window.spadeLastSession?.hand?.game];
       if(openGame&&viewId!==openGame&&GAMES.some(g=>g.id===viewId)){toast('Finish your current hand first.','info');if(currentView!==openGame)navigate(openGame);return}
@@ -4179,7 +4269,7 @@ main section:not(.hidden) {
         return;
       }
       if (viewId === 'admin' && !staffAccess()) return;
-      if (!['lobby','friends','race','inventory','admin','profile'].includes(viewId) && !GAMES.some(g=>g.id===viewId)) return;
+      if (!['lobby','friends','race','inventory','admin','profile','props'].includes(viewId) && !GAMES.some(g=>g.id===viewId)) return;
       stopQueuedSpins = () => {};
       document.getElementById('chat-close-btn').click();
       if (activeCleanup) { activeCleanup(); activeCleanup = null; }
@@ -4187,6 +4277,17 @@ main section:not(.hidden) {
       updateSharedProfitHints = () => {};
       if(!GAMES.some(g=>g.id===viewId)) focusGame(false);
       currentView = viewId;
+      botTable=viewId==='battles'&&bots===true;
+      const route=tablePages.includes(viewId)?'#/live/'+viewId+(botTable?'/bots':''):'';
+      if(!fromRoute&&route&&location.hash!==route)history.pushState(null,'',route);
+      else if(signedIn&&!route&&location.hash.startsWith('#/live/'))history.replaceState(null,'',location.pathname+location.search);
+      document.getElementById('view-props').classList.toggle('hidden',viewId!=='props');
+      const tools=document.getElementById('worker-tools-fab');
+      if(tools){
+        if(GAMES.some(g=>g.id===viewId))document.getElementById('stage-footer-edge').after(tools);
+        else document.body.append(tools);
+      }
+      if(signedIn&&['lobby','race','friends'].includes(viewId))queueMicrotask(fbSync);
       if(viewId!=='profile'&&location.hash.startsWith('#/profile/'))history.replaceState(null,'',location.pathname+location.search);
       if(GAMES.some(g=>g.id===viewId)){
         state.recentGames=[viewId,...(state.recentGames||[]).filter(id=>id!==viewId)].slice(0,6);
@@ -4223,6 +4324,7 @@ main section:not(.hidden) {
       if (admEl) admEl.classList.add('hidden');
       if (profEl) profEl.classList.add('hidden');
       gameEl.classList.add('hidden');
+      if(viewId==='props'){window.showMarkets();return}
 
       if (viewId === 'lobby') { lobbyEl.classList.remove('hidden'); return; }
       if (viewId === 'race') { raceEl.classList.remove('hidden'); renderRaceView(); window.dispatchEvent(new Event('race-open')); return; }
@@ -4236,11 +4338,11 @@ main section:not(.hidden) {
 
       gameEl.classList.remove('hidden');
       const g = GAMES.find(x => x.id === viewId);
-      document.getElementById('active-game-badge').textContent = g.name;
+      document.getElementById('active-game-badge').textContent = g.mp&&!botTable?viewId==='battles'?'Case Battles':'Live '+g.name:g.name;
 
       document.getElementById('stage-footer-edge').textContent = `99.00% RTP target`;
       document.getElementById('shared-bet-wrap').classList.toggle('hidden', viewId === 'cases' || viewId === 'battles' || viewId === 'tradeup');
-      const AUTO_GAMES = new Set(['crash','mines','slots','olympus','magmahold','dice','limbo','plinko','coinflip','wheel','diamonds','slide']);
+      const AUTO_GAMES = new Set(['mines','slots','olympus','magmahold','dice','limbo','plinko','coinflip','wheel','diamonds','slide']);
       document.getElementById('autobet-mode-bar').classList.toggle('hidden', !AUTO_GAMES.has(viewId));
       document.getElementById('autobet-panel').classList.add('hidden');
       document.getElementById('mode-manual-btn').className = 'py-1.5 rounded bg-obsidian-700 text-white';
@@ -4253,11 +4355,11 @@ main section:not(.hidden) {
       stage.dataset.game=viewId; desk("bet-rail").classList.remove("automatic","finish-active");
 
       const builders = {
-        olympus: initOlympus, battles: initCaseBattles,
+        olympus: initOlympus, battles: window.mountLiveTable,
         upgrader: initUpgrader, tradeup: initTradeUp, jackpot: initJackpot,
         slots: initSlots, magmahold: initMagmaHold, cases: initCases, tower: initTower,
-        crash: initCrash, mines: initMines, plinko: initPlinko,
-        roulette: initRoulette, blackjack: initBlackjack, dice: initDice,
+        crash: window.mountLiveTable, mines: initMines, plinko: initPlinko,
+        roulette: window.mountLiveTable, blackjack: initBlackjack, dice: initDice,
         limbo: initLimbo, keno: initKeno, wheel: initWheel,
         coinflip: initCoinflip, videopoker: initVideoPoker, baccarat: initBaccarat,
         diamonds: initDiamonds, slide: initSlide, hilo: initHiLo,
@@ -4455,14 +4557,14 @@ main section:not(.hidden) {
           document.getElementById('slot-status').textContent = err?.message || 'Spin failed';
           stopAutobet(); return toast(err?.message || 'Spin failed.', 'err');
         }
-        const targetGrid=Array.from({length:5},(_,c)=>Array.from({length:3},(_,row)=>s.result.board.cells[row*5+c]));
+        const targetGrid=Array.from({length:5},(_,c)=>Array.from({length:3},(_,row)=>s.result.board.replayBoards?.[0]?.grid[c][row]??s.result.board.cells[row*5+c]));
         const spinningReels = new Set([0,1,2,3,4]);
         renderGrid(new Set(), spinningReels);
 
         // Staggered reel stops
         const stops=reelTiming(5,c=>targetGrid[c].filter(s=>s==='S').length,3);
         [0,1,2,3,4].forEach(c => {
-          setTimeout(() => {
+          setTimeout(async () => {
             grid[c] = targetGrid[c];
             spinningReels.delete(c);
             sfx.reelStop(c);
@@ -4473,7 +4575,19 @@ main section:not(.hidden) {
             }
 
             if (c === 4) {
-              const {hitLabels}=evaluate(false);
+              const bonus=s.result.board.replayBoards||[];
+              if(bonus.length){
+                sfx.bonus();
+                for(const frame of bonus){
+                  grid=frame.grid;const view=evaluate(true);renderGrid(view.winSet,new Set());
+                  desk('slot-fs').textContent=frame.left;
+                  desk('slot-status').textContent='Free spins remaining · '+frame.left;
+                  if(!quietMotion.matches)Array.from(desk('slot-grid').children).forEach(el=>land(el));
+                  await new Promise(resolve=>setTimeout(resolve,fastTime(Math.min(490,5000/bonus.length))));
+                }
+                grid=Array.from({length:5},(_,c)=>Array.from({length:3},(_,row)=>s.result.board.cells[row*5+c]));
+              }
+              const {hitLabels}=evaluate(!!bonus.length);
               const {mult:totalMult,payout,draw,board}=s.result;
               const winSet=new Set(board.hits.map(i=>(i%5)+','+Math.floor(i/5)));
               const triggeredFS=draw.includes('spins');
@@ -4541,6 +4655,14 @@ main section:not(.hidden) {
 
     // =========================================================================
     // GAME 1B: MAGMA HOLD (5×3 Hold & Win Respin Slot)
+    async function confirmBonus(id,base,price,description){
+      const button=desk(id);
+      if(!button||!base||!signedIn||abActive||roundUI||writeBusy||!desk('spade-confirm-modal'))return false;
+      const cost=Math.round(base*price*100)/100;
+      if(cost>state.balance){toast('Insufficient balance.','err');return false}
+      const ok=await window.spadeConfirm({title:description,message:'Charge $'+fmtMoney(cost)+' ('+price+' × $'+fmtMoney(base)+') for this bonus?',confirmText:'Buy for $'+fmtMoney(cost)});
+      return ok&&desk(id)===button&&base===getBet()&&!abActive&&!roundUI&&!writeBusy&&signedIn;
+    }
     // =========================================================================
     function initMagmaHold(ctrl, stage) {
       let spinning = false, inBonus = false, respins = 0, locked = Array(15).fill(null);
@@ -4584,6 +4706,7 @@ main section:not(.hidden) {
           </label>
         </div>
         <button id="mh-spin-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm">Spin</button>
+        ${window.spadeLastSession?.classicTables===1?'<button id="mh-buy-btn" class="btn-secondary w-full py-2.5 rounded-md text-xs font-bold">Buy Hold & Win (40×)</button>':''}
         <button id="mh-stop" class="btn-secondary py-2 text-xs font-bold rounded">Stop auto spins</button>
       `;
       stage.innerHTML = `
@@ -4612,25 +4735,43 @@ main section:not(.hidden) {
               <span class="text-[10px] opacity-90">$${fmtMoney(c.val)}</span>
             </div>`;
           }
-          return `<div class="h-16 sm:h-20 rounded-md flex flex-col items-center justify-center gap-0.5 border border-obsidian-700 text-[10px] font-extrabold" style="background:${c.bg}; color:${c.c}">${mhSprite ? `<svg viewBox="-40 -40 80 80" class="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true"><use href="#sp-sym-${mhSprite}"/></svg>` : ''}<span>${c.l}</span></div>`;
+          return `<div class="h-16 sm:h-20 rounded-md flex flex-col items-center justify-center gap-0.5 border border-obsidian-700 text-[10px] font-extrabold" style="background:${c.bg}; color:${c.c}">${mhSprite ? `<svg viewBox="0 0 80 80" class="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true"><use width="80" height="80" href="#sp-sym-${mhSprite}"/></svg>` : ''}<span>${c.l}</span></div>`;
         }).join('');
       }
-      async function spin(){
+      async function spin(buy=false){
         if(spinning)return;
         const bet=getBet();if(!(bet>0)){stopAutobet();return toast('Enter a valid bet amount.','err')}
         spinning=true;desk('mh-spin-btn').disabled=true;
         let s;
         try{
-          s=await window.spadeApi('bet',{game:'Magma Hold',amount:bet});
+          s=await window.spadeApi('bet',{game:buy?'Magma Hold Bonus':'Magma Hold',amount:buy?Math.round(bet*4000)/100:bet});
           const {board,payout,mult,draw}=s.result;
-          grid=board.cells.map(label=>{
+          const symbol=label=>{
             if(label==='–')return null;
             const sym=SYMS.find(x=>x.l===label);
             if(sym)return sym;
             const m=({MAJOR:150,MINOR:50,MINI:20})[label]||parseFloat(label);
             return {orb:true,label,val:bet*m,jp:!label.endsWith('×')}
-          });
+          };
+          grid=(board.initial||board.cells).map(symbol);
           render();await dropGrid('mh-grid',5,c=>[c,c+5,c+10].filter(i=>grid[i]?.orb).length,3);
+          if(board.steps){
+            const pill=desk('mh-respin-pill');
+            let left=3;
+            pill.classList.remove('hidden');
+            desk('mh-respins').textContent=left;
+            for(const added of board.steps){
+              await new Promise(resolve=>setTimeout(resolve,fastTime(Math.min(570,4300/board.steps.length))));
+              left=added.length?3:left-1;
+              desk('mh-respins').textContent=left;
+              grid=grid.map((x,i)=>x?.orb?x:added.includes(i)?symbol(board.cells[i]):null);
+              render();
+              for(const i of added)land(desk('mh-grid').children[i]);
+              if(added.length)sfx.gem(2);else sfx.tick();
+            }
+            pill.classList.add('hidden');
+            grid=board.cells.map(symbol);render();
+          }
           board.hits.forEach(i=>desk('mh-grid').children[i]?.classList.add('win-cell'));
           if(draw.includes('orbs')){
             sfx.bonus();
@@ -4654,6 +4795,10 @@ main section:not(.hidden) {
         clearTimeout(autoTimer);
         autoCount = abActive ? 1 : Math.max(0, (parseInt(document.getElementById('mh-auto-n').value, 10) || 1));
         spin(false);
+      });
+      desk('mh-buy-btn')?.addEventListener('click',async()=>{
+        stopQueuedSpins();
+        if(await confirmBonus('mh-buy-btn',getBet(),40,'Hold & Win'))spin(true)
       });
       grid = Array.from({ length: 15 }, () => SYMS[Math.floor(Math.random() * SYMS.length)]);
       render();
@@ -5081,101 +5226,10 @@ main section:not(.hidden) {
     }
 
     // =========================================================================
-    // GAME 4: CRASH
+    // Legacy Crash receipt verification
     // =========================================================================
     const crashValue = r => Math.min(100, Math.max(1, Math.floor(99 / (1 - r)) / 100));
-    function initCrash(ctrl, stage) {
-      let animId=null,last=[0,1,false,false],w=0,h=0;
-      const history=(state.history||[]).filter(x=>x.game==='Crash').map(x=>Number(x.resultText)).filter(Number.isFinite).slice(0,8);
-      ctrl.innerHTML = `
-        <div class="bg-obsidian-950 border border-win/30 rounded-md px-2.5 py-2 flex items-center justify-between text-[11px]">
-          <span class="flex items-center gap-1.5 font-bold text-win"><span class="w-1.5 h-1.5 rounded-full bg-win"></span>INSTANT CRASH</span>
-          <span id="mp-crash-rid" class="font-mono text-ink-subtle">Solo</span>
-        </div>
-        <div>
-          <label for="crash-auto" class="block text-xs font-semibold text-ink-muted mb-1">Auto Cashout (×)</label>
-          <input id="crash-auto" type="number" step="0.01" min="1.01" max="100" value="2.00" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 text-sm font-bold tabular text-white focus:outline-none" />
-        </div>
-        <button id="crash-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Bet</button>
-        <button id="crash-shared" type="button" class="btn-secondary w-full py-2.5 rounded-md text-xs font-bold">Open Live Crash</button>
-      `;
 
-      stage.innerHTML = `
-        <div class="w-full h-full flex flex-col gap-3">
-          <div id="crash-pills" class="flex flex-wrap gap-1.5 justify-end"></div>
-          <div class="relative flex-1 min-h-[300px] bg-obsidian-950 rounded-lg border border-obsidian-600 overflow-hidden">
-            <canvas id="crash-canvas" class="w-full h-full block"></canvas>
-            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <div id="crash-mult" class="text-5xl sm:text-6xl font-black tabular text-white">1.00×</div>
-              <div id="crash-sub" class="text-xs font-semibold text-ink-subtle mt-1">Set an auto cashout and bet</div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const canvas = document.getElementById('crash-canvas'), ctx = canvas.getContext('2d');
-      const renderPills = (rId) => {
-        const el = document.getElementById('crash-pills');
-        if (!el) return;
-        const arr=history;
-        el.innerHTML = arr.map(p =>
-          `<span class="px-2 py-0.5 rounded text-[11px] font-bold tabular ${p >= 2 ? 'bg-win/15 text-win' : 'bg-obsidian-750 text-ink-muted'}">${p.toFixed(2)}×</span>`
-        ).join('');
-      };
-
-      const resize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const r = canvas.getBoundingClientRect();
-        fitSurface(canvas, ctx, r.width, r.height, dpr);
-        w=r.width;h=r.height;draw(...last);
-      };
-      resize();
-      const watch = new ResizeObserver(resize); watch.observe(canvas);
-
-      function draw(sec, mult, crashed, cashed) {
-        last=[sec,mult,crashed,cashed];
-        if (!w || !h) return;
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(46,48,61,0.5)'; ctx.lineWidth = 1;
-        for (let i = 1; i <= 4; i++) { const y = h - (h / 5) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-        if (sec <= 0) return;
-        const px = 22, py = 22, maxT = Math.max(5, sec * 1.15), maxM = Math.max(2.2, mult * 1.15);
-        const tx = t => px + (t / maxT) * (w - px * 2);
-        const ty = m => h - py - ((m - 1) / (maxM - 1)) * (h - py * 2);
-        ctx.beginPath(); ctx.moveTo(tx(0), ty(1));
-        for (let i = 1; i <= 60; i++) { const t = (sec * i) / 60; ctx.lineTo(tx(t), ty(Math.exp(0.145 * t))); }
-        ctx.strokeStyle = crashed ? '#e23744' : (cashed ? '#22c55e' : '#3ed99c');
-        ctx.lineWidth = 3.5; ctx.stroke();
-        ctx.lineTo(tx(sec), h - py); ctx.lineTo(tx(0), h - py); ctx.closePath();
-        ctx.fillStyle = crashed ? 'rgba(226,55,68,0.14)' : 'rgba(34,197,94,0.10)';
-        ctx.fill();
-      }
-
-      renderPills();
-      desk('crash-shared').onclick=()=>window.openSharedTable('crash');
-      const btn=desk('crash-btn'),label=desk('crash-mult'),status=desk('crash-sub');
-      btn.onclick=async()=>{
-        const target=Number(desk('crash-auto').value),amount=getBet();
-        if(!desk('crash-auto').reportValidity()||target<1.01||!(amount>0))return toast('Check your bet and auto cashout.','err');
-        btn.disabled=true;label.textContent='1.00×';status.textContent='Starting…';draw(0,1,false,false);
-        try{
-          const s=await window.spadeApi('bet',{game:'Crash',amount,target});
-          const {draw:bust,mult,payout}=s.result;
-          const start=performance.now(),duration=fastTime(1000);
-          function tick(now){
-            const p=Math.min(1,Math.max(0,(now-start)/duration)),m=Math.pow(bust,p);
-            draw(Math.log(m)/.145,m,p===1&&!mult,!!mult&&m>=target);
-            label.textContent=m.toFixed(2)+'×';
-            if(p<1){status.textContent='Auto cashout '+target.toFixed(2)+'×';animId=requestAnimationFrame(tick);return}
-            history.unshift(bust);history.length=Math.min(history.length,8);renderPills();
-            status.textContent=mult?'Cashed at '+fmtMult(mult)+' · $'+fmtMoney(payout):'Crashed';
-            mult?sfx.win():sfx.bomb();btn.disabled=false;window.spadeApplyServer(s)
-          }
-          animId=requestAnimationFrame(tick)
-        }catch(e){btn.disabled=false;status.textContent=e.message;stopAutobet()}
-      };
-      activeCleanup = () => { watch.disconnect(); if (animId) cancelAnimationFrame(animId); };
-    }
 
     // =========================================================================
     // GAME 5: MINES
@@ -5275,28 +5329,38 @@ main section:not(.hidden) {
         <div><label class="block text-xs font-semibold text-ink-muted mb-1">Rows</label><select id="pk-rows" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 text-sm font-bold text-white"><option value="8">8</option><option value="12" selected>12</option><option value="16">16</option></select></div>
         <details class="text-xs text-ink-muted"><summary class="cursor-pointer">Payouts from edge to center</summary><div id="pk-odds"></div></details>
         <button id="pk-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Drop Ball</button>
+        <div id="pk-queue"><span id="pk-status" role="status">0 queued</span><button type="button" id="pk-clear" disabled>Clear queue</button></div>
       `;
       stage.innerHTML = `<canvas id="pk-canvas" class="w-full max-w-[580px] h-[380px] sm:h-[420px] block"></canvas>`;
       const canvas = document.getElementById('pk-canvas'), ctx = canvas.getContext('2d');
+      let width=0,height=0,pegPath,pegRows;
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+        width=r.width;height=r.height;pegPath=null;
         fitSurface(canvas,ctx,r.width,r.height,dpr);wake();
 
       };
       resize();const watch=new ResizeObserver(resize);watch.observe(canvas);
       const bCol = (i, n) => { const d = Math.abs(i - (n - 1) / 2) / ((n - 1) / 2); return d > 0.78 ? '#e23744' : d > 0.5 ? '#f97316' : d > 0.25 ? '#f59e0b' : '#eab308'; };
       function draw() {
-        const w = canvas.getBoundingClientRect().width, h = canvas.getBoundingClientRect().height;
+        const w=width,h=height;
         ctx.clearRect(0, 0, w, h);
         const top = 26, rg = (h - 72) / rows, cg = Math.min(rg * 1.12, (w - 24) / (rows + 2));
         const mults = M[rows][risk];
-        for (let r = 0; r < rows; r++) {
-          const n = r + 3, y = top + r * rg;
-          for (let c = 0; c < n; c++) {
-            const x = w / 2 - ((n - 1) * cg) / 2 + c * cg, k = `${r}-${c}`;
-            if (pegGlow[k] > 0) { ctx.beginPath(); ctx.arc(x, y, 4 + pegGlow[k] * 7, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255,${pegGlow[k]*0.3})`; ctx.fill(); pegGlow[k] = Math.max(0, pegGlow[k] - 0.06); }
-            ctx.beginPath(); ctx.arc(x, y, Math.max(2.5, Math.min(4.5, cg * 0.14)), 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+        if(!pegPath||pegRows!==rows){
+          pegPath=new Path2D();pegRows=rows;
+          const radius=Math.max(2.5,Math.min(4.5,cg*.14));
+          for(let r=0;r<rows;r++)for(let c=0;c<r+3;c++){
+            const x=w/2+(c-(r+2)/2)*cg,y=top+r*rg;
+            pegPath.moveTo(x+radius,y);pegPath.arc(x,y,radius,0,Math.PI*2);
           }
+        }
+        ctx.fillStyle='#fff';ctx.fill(pegPath);
+        for(const key in pegGlow){
+          const [r,c]=key.split('-').map(Number),a=pegGlow[key];
+          ctx.beginPath();ctx.arc(w/2+(c-(r+2)/2)*cg,top+r*rg,4+a*7,0,Math.PI*2);
+          ctx.fillStyle='rgba(255,255,255,'+a*.3+')';ctx.fill();
+          if(a<=.06)delete pegGlow[key];else pegGlow[key]=a-.06;
         }
         const by = top + rows * rg + 10, bw = Math.max(8, cg - 2), tw = mults.length * cg;
         mults.forEach((m, i) => {
@@ -5306,11 +5370,19 @@ main section:not(.hidden) {
           ctx.fillText((bw < 30 ? +m.toPrecision(3) : m) + (bw < 30 || m >= 100 ? '' : '×'), x + bw / 2, by + 13 + off, bw - 1);
         });
         const next = [];
+        // The neutral launch area shows unconfirmed taps without predicting a path.
+        if(sending){
+          const t=quietMotion.matches?1:Math.min(1,(performance.now()-sending.started)/110);
+          for(let j=0;j<=queue.length;j++){
+            ctx.beginPath();ctx.arc(w/2+(j?Math.ceil(j/2)*(j%2?1:-1)*14:0),j?9:5+t*9,5,0,Math.PI*2);
+            ctx.strokeStyle=j?'#939aa8':'#fff';ctx.lineWidth=1.5;ctx.stroke();
+          }
+        }
         for (const b of balls) {
           const now=performance.now(); b.p += quietMotion.matches ? 1 : Math.min(.38,(now-(b.lastFrame||now-16))/fastTime(158)); b.lastFrame=now;
           if (b.p >= 1) {
-            pegGlow[`${b.r}-${b.tc + 1}`] = 1; sfx.peg(); b.r++;
-            if (b.r >= rows) { const m = mults[b.bucket]; pop[b.bucket] = 1; if (m >= 1) sfx.win(); else sfx.loss(); if (b.serverState) window.spadeApplyServer(b.serverState); continue; }
+            pegGlow[`${b.r}-${b.fc + 1}`] = 1; if(now-lastPeg>40){sfx.peg();lastPeg=now} b.r++;
+            if (b.r >= rows) { const m = mults[b.bucket]; pop[b.bucket] = 1; if (m >= 1) sfx.win(); else sfx.loss();  continue; }
             b.fc = b.tc; b.tc = b.fc + b.path[b.r]; b.p = 0;
           }
           const x = w / 2 - ((b.r + 1) * cg) / 2 + (b.fc + (b.tc - b.fc) * b.p) * cg + (1 - b.p) * cg / 2;
@@ -5318,106 +5390,101 @@ main section:not(.hidden) {
           ctx.beginPath(); ctx.arc(x, y, Math.max(5, Math.min(8, cg * 0.25)), 0, Math.PI * 2); ctx.fillStyle = '#e23744'; ctx.fill();
           next.push(b);
         }
-        balls=next;if(next.length)tailFrames=17; animId=null; if(next.length||tailFrames-- > 0)wake();
+        const landed=balls.length!==next.length;
+        balls=next;
+        if(landed){tailFrames=17;updateDrops()}
+        if(sending&&!quietMotion.matches&&performance.now()-sending.started<125)tailFrames=2;
+        if(next.length)tailFrames=17; animId=null; if(next.length||tailFrames-- > 0)wake();
       }
       document.getElementById('pk-risk').addEventListener('change', e => { risk = e.target.value; });
-      document.getElementById('pk-rows').addEventListener('change', e => { rows = parseInt(e.target.value, 10); balls = []; });
+      document.getElementById('pk-rows').addEventListener('change', e => { rows = parseInt(e.target.value, 10); balls = [];pegGlow={};pop={}; });
       function showBuckets() {
         document.getElementById('pk-odds').textContent = M[rows][risk].slice(0,rows/2+1).map(m=>m+'×').join(' · ');
       }
       ctrl.querySelectorAll('select').forEach(el=>el.addEventListener('change',showBuckets));
       ctrl.querySelectorAll('select').forEach(el=>el.addEventListener('change',wake));
       showBuckets();
-      document.getElementById('pk-btn').addEventListener('click', async () => {
-        const bet = getBet(); if (!(bet > 0)) { stopAutobet(); return toast('Enter a valid bet amount.', 'err'); }
-        try {
-          const s = await window.spadeApi('bet', { game: 'Plinko', amount: bet, choice: risk, target: rows });
-          const path = Array.isArray(s.result?.board?.path) && s.result.board.path.length === rows
-            ? s.result.board.path
-            : Array.from({ length: rows }, () => 0);
-          const bucket = path.reduce((a, x) => a + x, 0);
-          balls.push({ bet, path, bucket, r: 0, p: 0, fc: 0, tc: path[0], serverState: s }); sfx.click();
-          wake();
-        } catch (err) { stopAutobet(); toast(err?.message || 'Bet failed.', 'err'); }
+      const queue=[],limit=5,ttl=2500;
+      const clear=desk('pk-clear'),status=desk('pk-status');
+      let sending=null,disposed=false,expiry,lastPeg=-100;
+      function updateDrops(){
+        if(disposed)return;
+        const locked=!!sending||!!balls.length;
+        desk('pk-risk').disabled=desk('pk-rows').disabled=locked;
+        clear.disabled=!queue.length;
+        status.textContent=queue.length?queue.length+' queued · $'+fmtMoney(queuedCents/100):
+          sending?'Sending…':balls.length?balls.length+' in play':'0 queued';
+      }
+      function cancelDrops(){
+        clearTimeout(expiry);
+        queue.length=0;queuedCents=0;
+        updateDrops();drawBalance();wake();
+      }
+      function armExpiry(){
+        clearTimeout(expiry);
+        if(queue.length)expiry=setTimeout(()=>{
+          cancelDrops();toast('Connection slow. Unsent drops cleared.','info')
+        },Math.max(0,queue[0].expires-performance.now()));
+      }
+      clear.onclick=cancelDrops;
+      stopQueuedSpins=cancelDrops;
+      function ready(){
+        return !disposed&&currentView==='plinko'&&signedIn&&!signingOut&&!document.hidden&&
+          navigator.onLine&&recovery==null&&!window.spadeLastSession?.hand;
+      }
+      async function drain(){
+        // Only one account write at a time. Each response supplies the next version.
+        while(queue.length){
+          const job=queue[0];
+          if(!ready()||job.expires<=performance.now()||job.uid!==state.uid||
+             writeBusy||roundUI||job.cents>Math.round(state.balance*100)){
+            cancelDrops();stopAutobet();toast('Unsent drops cleared. Check balance and connection.','info');return;
+          }
+          queue.shift();queuedCents-=job.cents;armExpiry();
+          sending=job;job.started=performance.now();updateDrops();wake();
+          try{
+            const s=await window.spadeApi('bet',{game:'Plinko',amount:job.cents/100,choice:job.risk,target:job.rows});
+            const path=s.result?.board?.path;
+            const valid=Array.isArray(path)&&path.length===job.rows&&path.every(bit=>bit===0||bit===1);
+            if(!valid){cancelDrops();stopAutobet()}
+            // Settle once on confirmation. Canvas frames never own a balance or a round lock.
+            window.spadeApplyServer(s);
+            if(!valid){toast('Path unavailable. Check bet history.','info');return}
+            if(disposed)return;
+            const bucket=path.reduce((sum,bit)=>sum+bit,0);
+            balls.push({path,bucket,r:0,p:0,fc:0,tc:path[0]});
+          }catch(err){
+            cancelDrops();stopAutobet();toast(err?.message||'Bet failed.','err');return;
+          }finally{
+            sending=null;
+            if(!disposed){updateDrops();wake()}
+          }
+        }
+      }
+      desk('pk-btn').addEventListener('click',()=>{
+        if(!ready()||(!sending&&(roundUI||writeBusy))){stopAutobet();return toast('Check connection and current round.','info')}
+        if(sending&&abActive)return;
+        const cents=Math.round(getBet()*100);
+        if(!Number.isSafeInteger(cents)||cents<1){stopAutobet();return toast('Enter a valid bet amount.','err')}
+        if(queue.length>=limit){status.textContent='Queue full · $'+fmtMoney(queuedCents/100);return}
+        if(cents+queuedCents+(sending?.cents||0)>Math.round(state.balance*100)){
+          stopAutobet();return toast('Not enough available balance.','info')
+        }
+        queue.push({cents,rows,risk,uid:state.uid,expires:performance.now()+ttl});
+        queuedCents+=cents;
+        if(!sending)drain();
+        else{armExpiry();updateDrops();drawBalance();wake()}
       });
       wake();
-      activeCleanup = () => { if (animId) cancelAnimationFrame(animId); watch.disconnect(); };
+      activeCleanup=()=>{
+        cancelDrops();disposed=true;
+        if(animId)cancelAnimationFrame(animId);
+        watch.disconnect();balls=[];
+      };
     }
 
-    // =========================================================================
-    // GAME 7: ROULETTE
-    // =========================================================================
-    function initRoulette(ctrl, stage) {
-      let choice = 'red', spinning = false;
-      const dots = [];
-      const hex = { red: '#e23744', black: '#20212a', green: '#22c55e' };
-      ctrl.innerHTML = `
-        <div><label class="block text-xs font-semibold text-ink-muted mb-1.5">Color</label>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button data-rc="red" class="rc-btn py-2.5 rounded-md text-xs font-bold border-2 border-crimson bg-crimson text-white">Red 2.121×</button>
-            <button data-rc="green" class="rc-btn py-2.5 rounded-md text-xs font-bold border-2 border-obsidian-600 bg-obsidian-950 text-win">0 · 14.85×</button>
-            <button data-rc="black" class="rc-btn py-2.5 rounded-md text-xs font-bold border-2 border-obsidian-600 bg-obsidian-950 text-white">Black 2.121×</button>
-          </div>
-        </div>
-        <button id="rl-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Spin</button>
-        <button type="button" class="btn-secondary rounded-md py-2.5 text-xs font-bold" data-room="roulette">Live Roulette</button>
-      `;
-      stage.innerHTML = `
-        <div class="w-full max-w-xl space-y-5">
-          <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-ink-subtle">Recent Rolls</span><div id="rl-dots" class="flex gap-1.5"></div></div>
-          <div class="relative bg-obsidian-950 border border-obsidian-600 rounded-lg h-28 overflow-hidden">
-            <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-0.5 bg-white z-20"></div>
-            <div id="rl-tape" class="flex items-center h-full gap-1.5 px-2 will-change-transform"></div>
-          </div>
-          <div id="rl-msg" class="text-center text-xs font-bold text-ink-muted min-h-[20px]">Choose a color and spin</div>
-        </div>
-      `;
-      const rDots = () => document.getElementById('rl-dots').innerHTML = dots.slice(0, 12).map(c => `<span class="w-5 h-5 rounded-full border border-white/10" style="background:${hex[c]}"></span>`).join('');
-      const seed = () => {
-        const t = document.getElementById('rl-tape'); t.style.transition = 'none'; t.style.transform = 'translateX(0px)';
-        t.innerHTML = Array.from({ length: 65 }, (_, i) => {
-          const n = i % 15, c = n === 0 ? 'green' : (n % 2 ? 'red' : 'black');
-          return `<div class="w-16 h-16 shrink-0 rounded-md flex items-center justify-center text-lg font-black text-white border border-white/10" style="background:${hex[c]}">${n}</div>`;
-        }).join('');
-      };
-      document.querySelectorAll('.rc-btn').forEach(b => b.addEventListener('click', () => {
-        choice = b.dataset.rc; sfx.click();
-        document.querySelectorAll('.rc-btn').forEach(x => {
-          const a = x.dataset.rc === choice;
-          x.setAttribute('aria-pressed',a);
-          x.style.borderColor = a ? (choice === 'green' ? '#22c55e' : '#e23744') : '#2e303d';
-          x.style.background = a ? (choice === 'red' ? '#e23744' : choice === 'green' ? '#16a34a' : '#2e303d') : '#0b0c0f';
-        });
-      }));
-      document.getElementById('rl-btn').addEventListener('click', () => {
-        if (spinning) return;
-        const bet = getBet(); if (!(bet > 0)) { stopAutobet(); return toast('Enter a valid bet amount.', 'err'); }
-        spinning = true; document.getElementById('rl-btn').disabled = true;
-        window.spadeApi('bet', { game: 'Roulette', amount: bet, choice }).then(s => {
-          const rObj = s.result || {};
-          const parts = String(rObj.draw || '0 green').split(/\s+/);
-          const num = parseInt(parts[0], 10) || 0;
-          const col = parts[1] || (num === 0 ? 'green' : (num % 2 ? 'red' : 'black'));
-          const mult = Number(rObj.mult || 0), payout = Number(rObj.payout || 0), win = mult > 0;
-          captureDraw(`Number: ${num} (${col.toUpperCase()})`);
-          seed(); const t = document.getElementById('rl-tape');
-          rollTo(t, 45 + num, fastTime(2700));
-          setTimeout(() => {
-            spinning = false; document.getElementById('rl-btn').disabled = false;
-            dots.unshift(col); rDots();
-            const m = document.getElementById('rl-msg');
-            m.textContent = win ? `Landed ${num} (${col.toUpperCase()}) — Won $${fmtMoney(payout)}` : `Landed ${num} (${col.toUpperCase()})`;
-            m.className = `text-center text-xs font-extrabold ${win ? 'text-win' : 'text-crimson'}`;
-            win ? sfx.win() : sfx.loss();
-            window.spadeApplyServer(s);
-          }, fastTime(2800));
-        }).catch(err => {
-          spinning = false; document.getElementById('rl-btn').disabled = false;
-          stopAutobet(); toast(err?.message || 'Bet failed.', 'err');
-        });
-      });
-      rDots(); seed();
-    }
+
+
 
     // =========================================================================
     // GAME 8: BLACKJACK
@@ -5806,6 +5873,7 @@ main section:not(.hidden) {
         <div id="hl-ch" class="hidden space-y-2">
           <button id="hl-hi" class="w-full py-2.5 px-3 rounded-md bg-amber-500 text-obsidian-950 font-bold text-xs flex justify-between"><span id="hl-hil">Higher</span><span id="hl-him" class="tabular"></span></button>
           <button id="hl-lo" class="w-full py-2.5 px-3 rounded-md bg-violet-600 text-white font-bold text-xs flex justify-between"><span id="hl-lol">Lower</span><span id="hl-lom" class="tabular"></span></button>
+          ${window.spadeLastSession?.classicTables===1?'<button id="hl-sk" class="btn-secondary w-full py-2 rounded text-xs font-bold">Skip Card</button>':''}
           <div class="bg-obsidian-950 border border-obsidian-600 rounded px-3 py-1.5 flex justify-between text-xs font-bold"><span class="text-ink-subtle">Total</span><span id="hl-tot" class="text-win tabular">1.00×</span></div>
         </div>
         <button id="hl-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Bet</button>
@@ -5830,11 +5898,11 @@ main section:not(.hidden) {
         if (!active || hlBusy) return;
         hlBusy = true;
         try {
-          const s = await window.spadeApi('move', { move: hi ? 'Higher' : 'Lower' });
+          const s = await window.spadeApi('move', { move: hi===null?'Skip':hi ? 'Higher' : 'Lower' });
           sfx.card();
           if (s.hand && s.hand.game === 'HiLo') {
             cur = hlMap(s.hand.cards[0]); mult = Number(s.hand.mult || 1); hist.push(cur);
-            document.getElementById('hl-st').textContent = `Hit! ${mult.toFixed(2)}×`;
+            document.getElementById('hl-st').textContent = hi===null?'Card skipped':`Hit! ${mult.toFixed(2)}×`;
             document.getElementById('hl-st').className = 'text-xs font-extrabold text-win';
           } else {
             active = false;
@@ -5872,6 +5940,7 @@ main section:not(.hidden) {
       });
       document.getElementById('hl-hi').addEventListener('click', () => guess(true));
       document.getElementById('hl-lo').addEventListener('click', () => guess(false));
+      desk('hl-sk')?.addEventListener('click',()=>guess(null));
       const savedHand=window.spadeLastSession?.hand;
       if(savedHand?.game==='HiLo'){betAmount=savedHand.bet;mult=savedHand.mult;active=true;cur=hlMap(savedHand.cards[0]);hist=[cur]}
       render();
@@ -5911,13 +5980,12 @@ main section:not(.hidden) {
       }
 
       let board = Array.from({ length: COLS }, () => Array.from({ length: ROWS }, () => randSym(false)));
-      let busy=false,freeSpins=0,cumMult=0;
-      let bonusStake = state.olympusBonus?.bet || 0;
+      let busy=false;
 
       ctrl.innerHTML = `
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="bg-obsidian-950 border border-obsidian-600 rounded p-2">
-            <div class="text-[10px] text-ink-subtle font-bold">Free Spins</div>
+            <div class="text-[10px] text-ink-subtle font-bold">Bonus spins played</div>
             <div id="ol-fs" class="text-sm font-black text-amber-400 tabular">0</div>
           </div>
           <div class="bg-obsidian-950 border border-obsidian-600 rounded p-2">
@@ -5927,6 +5995,7 @@ main section:not(.hidden) {
         </div>
 
         <button id="ol-spin-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Spin</button>
+        ${window.spadeLastSession?.classicTables===1?'<button id="ol-buy-btn" class="btn-secondary w-full py-2.5 rounded-md text-xs font-bold">Buy 10 Free Spins (65×)</button>':''}
       `;
 
       stage.innerHTML = `
@@ -5944,47 +6013,78 @@ main section:not(.hidden) {
         </div>
       `;
 
-      function render(winSet = new Set()) {
+      function render() {
         const el = document.getElementById('ol-grid');
         let html = '';
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
             const cell = board[c][r];
-            const hit = winSet.has(`${c},${r}`);
+
             const isOrb = cell.id === 'ORB';
             const inner = isOrb
-              ? `<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-black text-[11px] sm:text-xs text-white border border-win/70 tabular" style="background:radial-gradient(circle at 35% 30%,#86efac 0%,#22c55e 45%,#052e16 100%)">${cell.label}</div>`
-              : `<svg viewBox="-40 -40 80 80" class="w-9 h-9 sm:w-11 sm:h-11 drop-shadow-sm" role="img" aria-label="${cell.id}"><use href="#sp-sym-${cell.id}"/></svg>`;
-            html += `<div class="slot-cell aspect-square rounded-md flex items-center justify-center font-black select-none ${hit ? 'win-cell' : ''} ${isOrb ? 'border-win bg-win/10' : cell.scatter ? 'scatter-cell' : ''}">${inner}</div>`;
+              ? `<div class="ol-orb rounded-full flex items-center justify-center font-black text-white border border-win/70 tabular" style="background:radial-gradient(circle at 35% 30%,#86efac 0%,#22c55e 45%,#052e16 100%)">${cell.label}</div>`
+              : `<svg viewBox="0 0 80 80" class="ol-symbol" role="img" aria-label="${cell.id}"><use width="80" height="80" href="#sp-sym-${cell.id}"/></svg>`;
+            html += `<div class="slot-cell aspect-square rounded-md flex items-center justify-center font-black select-none ${isOrb ? 'border-win bg-win/10' : cell.scatter ? 'scatter-cell' : ''}">${inner}</div>`;
           }
         }
         el.innerHTML = html;
-        document.getElementById('ol-fs').textContent = freeSpins;
-        document.getElementById('ol-cm').textContent = cumMult + '×';
-        document.getElementById('ol-spin-btn').textContent = freeSpins ? 'Free spin · $' + fmtMoney(bonusStake) : 'Spin';
+
       }
 
-      async function runSpin(){
+      async function runSpin(buy=false){
         if(busy)return;
         const amount=getBet();if(!(amount>0)){stopAutobet();return toast('Enter a valid bet amount.','err')}
         busy=true;desk('ol-spin-btn').disabled=true;
+        cancelAnimationFrame(counterFrame);
+        desk('ol-status').textContent='Spinning…';
+        desk('ol-win').textContent='$0.00';
+        desk('ol-fs').textContent='0';
+        desk('ol-cm').textContent='—';
         let s;
         try{
-          s=await window.spadeApi('bet',{game:'Olympus Vault',amount});
+          s=await window.spadeApi('bet',{game:buy?'Olympus Vault Bonus':'Olympus Vault',amount:buy?Math.round(amount*6500)/100:amount});
           const {board:frames,payout,mult,draw}=s.result;
           const paint=frame=>{
             board=Array.from({length:COLS},(_,c)=>Array.from({length:ROWS},(_,row)=>{
               const label=frame.cells[row*COLS+c];
-              return SYMS.find(x=>x.label===label)||{id:'ORB',label,mult:parseFloat(label)}
+              if(typeof label==='string'&&/^\d{1,3}×$/.test(label))return {id:'ORB',label};
+              const symbol=SYMS.find(x=>x.label===label||x.id===label);
+              if(!symbol)throw Error('Unexpected symbol. Check your bet history.');
+              return symbol;
             }));
-            render(new Set((frame.hits||[]).map(i=>(i%COLS)+','+Math.floor(i/COLS))))
+            render()
           };
-          const all=[...frames.tumbles,frames];
+          const all=[...((frames.replayBoards?.length?frames.replayBoards:frames.tumbles)||[]),frames];
+          const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
           for(const [i,frame] of all.entries()){
             paint(frame);
+            if(frame.left){
+              desk('ol-status').textContent='Free spins remaining · '+frame.left;
+              desk('ol-fs').textContent=i;
+            }
+            const tiles=desk('ol-grid').children;
             if(!i)await dropGrid('ol-grid',COLS,c=>board[c].filter(x=>x.scatter).length,4);
-            else if(!quietMotion.matches)for(const el of desk('ol-grid').children)el.animate([{opacity:.5,transform:'translateY(-16px)'},{opacity:1,transform:'none'}],{duration:fastTime(160)});
-            if(frame.hits?.length){sfx.tick();await new Promise(resolve=>setTimeout(resolve,fastTime(300)))}
+            else if(!quietMotion.matches){
+              // A bonus can skip intermediate boards. Only animate gravity for contiguous frames.
+              const prev=all[i-1],removed=new Set(prev.hits||[]);
+              let contiguous=!!prev.hits;
+              for(let c=0;c<COLS;c++){
+                let dest=(ROWS-1)*COLS+c;
+                for(let j=dest;j>=0;j-=COLS){
+                  if(removed.has(j))continue;
+                  if(prev.cells[j]!==frame.cells[dest])contiguous=false;
+                  dest-=COLS;
+                }
+              }
+              if(contiguous)tumbleDrop(COLS,ROWS,new Set(prev.hits.map(n=>n%COLS+','+Math.floor(n/COLS))));
+              else Array.from(tiles).forEach((el,j)=>land(el,j%COLS*10));
+              await wait(state.turboMode?160:300);
+            }
+            if(frame.hits?.length){
+              for(const n of frame.hits)tiles[n]?.classList.add('win-cell');
+              sfx.tick();
+              await wait(fastTime(320));
+            }
           }
           if(draw.includes('spins'))sfx.bonus();
           desk('ol-win').textContent='$'+fmtMoney(payout);
@@ -5992,10 +6092,13 @@ main section:not(.hidden) {
           desk('ol-fs').textContent=draw.includes('spins')?parseInt(draw)-1:0;
           desk('ol-cm').textContent=fmtMult(mult);
           payout?sfx.win():sfx.loss()
-        }catch(e){stopAutobet();toast(e.message,'err')}
+        }catch(e){desk('ol-status').textContent='Check bet history for the result';stopAutobet();toast(e.message,'err')}
         finally{busy=false;desk('ol-spin-btn').disabled=false;if(s)window.spadeApplyServer(s)}
       }
-      desk('ol-spin-btn').onclick=runSpin;
+      desk('ol-spin-btn').onclick=()=>runSpin();
+      desk('ol-buy-btn')?.addEventListener('click',async()=>{
+        if(await confirmBonus('ol-buy-btn',getBet(),65,'10 free spins'))runSpin(true)
+      });
       render();
     }
 
@@ -6008,10 +6111,18 @@ main section:not(.hidden) {
         name:c.name, price:c.price, items:c.items.map(t=>({n:t.name,v:t.val,w:t.w,c:colors[t.r]}))
       }]));
 
-      const BOTS=['Computer'], seats=2, rounds=1;
-      let caseKey='cyber', running=false;
+      const BOTS=['kairo_','vortex99','nova.gg'],extended=window.spadeLastSession?.classicTables===1;
+      let seats=2,rounds=1,isTeam=false,crazy=false,terminal=false,caseKey='cyber',running=false;
       ctrl.innerHTML = `
-        <div class="text-xs font-bold text-ink-muted">1 vs 1 · Computer</div>
+${extended?`        <div><label class="block text-xs font-semibold text-ink-muted mb-1">Format</label>
+          <div class="grid grid-cols-3 gap-1.5" id="cb-seats">
+            <button data-seats="2" class="cb-s py-2 rounded border text-xs font-bold border-crimson bg-crimson text-white">1v1</button>
+            <button data-seats="3" class="cb-s py-2 rounded border text-xs font-bold border-obsidian-600 bg-obsidian-950 text-ink-muted">3-Way</button>
+            <button data-seats="4" class="cb-s py-2 rounded border text-xs font-bold border-obsidian-600 bg-obsidian-950 text-ink-muted">4-Way</button>
+            <button data-seats="2v2" class="cb-s col-span-3 py-1.5 rounded border text-xs font-bold border-obsidian-600 bg-obsidian-950 text-ink-muted">2v2 Team Battle</button>
+          </div>
+        </div>
+`:'<div class="text-xs font-bold text-ink-muted">1 vs 1 · Bot</div>'}
         <div><label class="block text-xs font-semibold text-ink-muted mb-1">Case</label>
           <select id="cb-case" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 text-xs font-bold text-white">
             <option value="street">Street ($5)</option>
@@ -6019,13 +6130,30 @@ main section:not(.hidden) {
             <option value="vault">Gold Vault ($100)</option>
           </select>
         </div>
-
+${extended?`        <div><label class="block text-xs font-semibold text-ink-muted mb-1">Rounds</label>
+          <select id="cb-rounds" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 text-xs font-bold text-white">
+            <option value="1" selected>1 Round</option>
+            <option value="2">2 Rounds</option>
+            <option value="3">3 Rounds</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label class="flex items-center justify-between bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-1.5 text-[11px] cursor-pointer">
+            <span class="font-bold text-amber-400">Crazy Mode (Lowest Wins)</span>
+            <input id="cb-crazy" type="checkbox" class="accent-crimson" />
+          </label>
+          <label class="flex items-center justify-between bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-1.5 text-[11px] cursor-pointer">
+            <span class="font-bold text-sky-400">Terminal Mode (Last Round)</span>
+            <input id="cb-term" type="checkbox" class="accent-crimson" />
+          </label>
+        </div>
+`:''}
         <div class="bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 flex justify-between text-xs font-bold">
           <span class="text-ink-subtle">Entry Cost</span>
           <span id="cb-cost" class="text-white tabular">$25.00</span>
         </div>
         <button id="cb-start" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Start Battle</button>
-        <button type="button" class="btn-secondary rounded-md py-2.5 text-xs font-bold" data-room="battles">Player vs player</button>
+
       `;
 
       stage.innerHTML = `
@@ -6047,11 +6175,11 @@ main section:not(.hidden) {
         arena.innerHTML = Array.from({ length: seats }, (_, i) => {
           const name = i === 0 ? state.username : BOTS[i - 1];
           const r = results ? results[i] : { items: [], total: 0 };
-          const isWin = winnerIdx === i;
+          const isWin = winnerIdx>=0&&(isTeam?Math.floor(i/2)===winnerIdx/2:winnerIdx===i);
           return `
             <div class="bg-obsidian-850 rounded-lg border-2 p-3 flex flex-col gap-2 transition ${isWin ? 'border-win bg-win/10' : 'border-obsidian-600'}">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold truncate ${i === 0 ? 'text-crimson' : 'text-white'}">${escapeHTML(name)}</span>
+                <span class="font-bold truncate ${i === 0 ? 'text-crimson' : 'text-white'}">${isTeam?(i<2?'A · ':'B · '):''}${escapeHTML(name)}</span>
                 ${isWin ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-win text-obsidian-950">WIN</span>' : ''}
               </div>
               <div class="space-y-1.5 min-h-[76px] flex flex-col justify-center">
@@ -6072,27 +6200,64 @@ main section:not(.hidden) {
       }
 
       const select=desk('cb-case'), start=desk('cb-start'), status=desk('cb-status');
-      select.onchange=()=>{
-        caseKey=select.value;syncCost();renderArena();status.textContent='Winner takes full pot';
-      };
+      function resetBattle(){
+        syncCost();renderArena();
+        status.className='text-xs font-bold text-ink-muted';
+        status.textContent=(isTeam?'Winning team splits the pot':crazy?'Lowest wins':'Highest wins')+(terminal?' · Last round':'');
+      }
+      select.onchange=()=>{caseKey=select.value;resetBattle()};
+      if(extended){
+      ctrl.querySelectorAll('.cb-s').forEach(b => b.addEventListener('click', () => {
+        if (running) return;
+        const v = b.dataset.seats;
+        isTeam = v === '2v2';
+        seats = isTeam ? 4 : +v;
+        sfx.click();
+        ctrl.querySelectorAll('.cb-s').forEach(x => {
+          const act = x.dataset.seats === v;
+          x.className = `cb-s ${x.dataset.seats === '2v2' ? 'col-span-3 py-1.5' : 'py-2'} rounded border text-xs font-bold ${act ? 'border-crimson bg-crimson text-white' : 'border-obsidian-600 bg-obsidian-950 text-ink-muted'}`;
+        });
+        resetBattle();
+      }));
+
+        ctrl.onchange=()=>{
+          rounds=+desk('cb-rounds').value;crazy=desk('cb-crazy').checked;
+          terminal=desk('cb-term').checked;resetBattle()
+        };
+      }
       start.onclick=async()=>{
         if(running)return;
-        const box=CASES[caseKey];
-        running=start.disabled=select.disabled=true;
-        status.textContent='Opening…'; renderArena();
+        const box=CASES[caseKey],entry=box.price*rounds;
+        const choice=extended?[caseKey,isTeam?'2v2':seats,rounds,+crazy,+terminal].join(':'):caseKey;
+        running=true;
+        const controls=ctrl.querySelectorAll('button,input,select');
+        controls.forEach(x=>x.disabled=true);
+        let s;
         try{
-          const s=await window.spadeApi('bet',{game:'Case Battles',amount:box.price,choice:caseKey});
-          const r=s.result, won=r.mult>0;
-          const items=String(r.draw).split(' vs computer · ').map(name=>box.items.find(it=>it.n===name));
-          window.spadeApplyServer(s);
-          if(!stage.isConnected)return;
-          if(items.length===2 && items.every(Boolean)){
-            renderArena(items.map(it=>({items:[it],total:it.v})),won?0:1);
-            status.textContent=won?'Won $'+fmtMoney(r.payout):'Computer wins';
-          }else status.textContent=r.draw+' · Paid $'+fmtMoney(r.payout);
-          won?sfx.win():sfx.loss();
+          resetBattle();status.textContent='Opening…';
+          s=await window.spadeApi('bet',{game:'Case Battles',amount:entry,choice});
+          const r=s.result,won=r.mult>0;
+          const hands=r.board?.hands||String(r.draw).split(' vs computer · ').map(name=>[name]);
+          const winner=r.board?.winner??(won?0:1);
+          const results=Array.from({length:seats},()=>({items:[],total:0}));
+          for(let j=0;j<rounds;j++){
+            status.textContent='Round '+(j+1)+' / '+rounds;
+            await new Promise(resolve=>setTimeout(resolve,fastTime(650)));
+            if(desk('cb-start')!==start)return;
+            for(let i=0;i<seats;i++){
+              const item=box.items.find(x=>x.n===hands[i]?.[j]);
+              if(!item){status.textContent=r.draw+' · Paid $'+fmtMoney(r.payout);return}
+              results[i].items.push(item);
+              results[i].total=Math.round((results[i].total+item.v)*100)/100;
+            }
+            sfx.gem(j);renderArena(results,j===rounds-1?winner:-1);
+          }
+          status.className='text-xs font-extrabold '+(won?'text-win':'text-crimson');
+          status.textContent=(won?(isTeam?'Your split':'Victory')+' · $'+fmtMoney(r.payout):
+            (isTeam?'Team B':BOTS[winner-1])+' won $'+fmtMoney(results.reduce((a,p)=>a+p.total,0)))+(terminal?' · Terminal':'');
+          won?sfx.bigWin():sfx.loss();
         }catch(e){status.textContent='Battle unavailable';toast(e.message,'err')}
-        finally{running=start.disabled=select.disabled=false}
+        finally{running=false;controls.forEach(x=>x.disabled=false);if(s)window.spadeApplyServer(s)}
       };
 
       syncCost();
@@ -6550,18 +6715,34 @@ main section:not(.hidden) {
     // =========================================================================
     function initJackpot(ctrl, stage) {
       const COLORS = ['#e23744', '#22c55e', '#3b82f6', '#f59e0b', '#8b5cf6'];
+      const names=['kairo_','vortex99','nova.gg'];
+      // Older Workers include the settled round's proof instead of individual stakes.
+      async function jackpotSlices(s,bet,pot){
+        const r=s.result;
+        if(r.board?.stakes)return r.board;
+        const record=s.fair?.proofs?.[0];
+        if(record?.input?.game!=='Jackpot'||record.input.amount!==bet||record.draw!==r.draw||record.mult!==r.mult)return null;
+        const {seed,client,nonce,commitment}=record.proof;
+        const hash=text=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+        const encoded=btoa(String.fromCharCode(...new Uint8Array(await hash(seed)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+        if(encoded!==commitment)return null;
+        const key=await crypto.subtle.importKey('raw',await hash(JSON.stringify(['spade-instant-v1',seed,client,nonce])),'AES-CTR',false,['encrypt']);
+        const data=new DataView(await crypto.subtle.encrypt({name:'AES-CTR',counter:new Uint8Array(16),length:64},key,new Uint8Array(16)));
+        const unit=i=>data.getUint32(i*4)/4294967296;
+        return {stakes:[1,2,3].map(i=>Math.round(bet*(.4+unit(i)*1.4)*100)/100),ticket:unit(0)};
+      }
       let spinning = false, animId = null, angle = 0;
 
       ctrl.innerHTML = `
         <div class="bg-obsidian-950 border border-obsidian-600 rounded p-2.5 text-xs space-y-1">
-          <div class="flex justify-between"><span class="text-ink-subtle">Players</span><span class="font-bold">You + 3 Bots</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">Players</span><span class="font-bold">You + 3 bots</span></div>
           <div class="flex justify-between"><span class="text-ink-subtle">Rule</span><span class="font-bold text-win">Winner gets 99% of pot</span></div>
         </div>
         <button id="jp-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Enter Pot</button>
       `;
       stage.innerHTML = `
-        <div class="w-full max-w-xl flex flex-col sm:flex-row items-center justify-center gap-6">
-          <div class="relative w-60 h-60 shrink-0">
+        <div id="jp-table" class="w-full max-w-xl flex flex-col sm:flex-row items-center justify-center gap-6">
+          <div id="jp-wheel" class="relative w-60 h-60 shrink-0">
             <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[9px] border-r-[9px] border-t-[16px] border-l-transparent border-r-transparent border-t-white"></div>
             <canvas id="jp-canvas" class="w-full h-full block"></canvas>
             <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -6589,15 +6770,15 @@ main section:not(.hidden) {
         if(!players.length){ctx.fillStyle='#252934';ctx.beginPath();ctx.arc(s/2,s/2,Math.max(0,s/2-6),0,Math.PI*2);ctx.fill()}
         if(painted===players)return;
         painted=players;
-        desk('jp-pot').textContent=players.length?'$'+fmtMoney(players.prize??.99*total):'—';
+        desk('jp-pot').textContent=players===idle?'Preview':players.length?'$'+fmtMoney(players.prize??.99*total):'—';
         document.getElementById('jp-list').innerHTML = players.map((p, i) => `
           <div class="bg-obsidian-850 border border-obsidian-600 rounded px-2.5 py-1.5 flex items-center justify-between">
-            <span class="flex items-center gap-2 font-bold truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${COLORS[i%COLORS.length]}"></span>${escapeHTML(p.name)}</span>
+            <span class="flex items-center gap-2 font-bold truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${COLORS[i%COLORS.length]}"></span><span class="truncate">${escapeHTML(p.name)}</span></span>
             <span class="tabular text-ink-muted">${((p.bet/total)*100).toFixed(1)}%</span>
           </div>
         `).join('');
       }
-      const idle=[];
+      const idle=names.map((name,i)=>({name,bet:[25,40,15][i]}));
       drawPot(idle);
 
       document.getElementById('jp-btn').addEventListener('click', async () => {
@@ -6613,9 +6794,21 @@ main section:not(.hidden) {
             drawPot([]);desk('jp-list').textContent=rObj.draw+' · Paid $'+fmtMoney(prize);
             spinning=false;window.spadeApplyServer(s);return;
           }
-          const players=[{name:state.username,bet},{name:'3 opponents',bet:pot-bet}];
+          const info=await jackpotSlices(s,bet,pot).catch(()=>null);
+          const stakes=info?.stakes;
+          const total=bet+(Array.isArray(stakes)?stakes.reduce((v,n)=>v+n,0):0);
+          if(stakes?.length!==3||!stakes.every(n=>Number.isFinite(n)&&n>=0)||
+             Math.round(total*100)/100!==pot||!(info.ticket>=0&&info.ticket<1)||
+             (info.ticket*total<bet)!==youWon){
+            drawPot([]);desk('jp-list').textContent='Pot $'+fmtMoney(pot)+' · Paid $'+fmtMoney(prize)+' · Wheel data unavailable';
+            spinning=false;window.spadeApplyServer(s);return;
+          }
+          const players=[{name:state.username,bet},...stakes.map((bet,i)=>({name:names[i],bet}))];
           if(youWon)players.prize=prize;
-          const winFrac=(bet/pot+(youWon?0:1))/2;
+          let upper=0;
+          const winner=youWon?0:players.findIndex(p=>(upper+=p.bet)>info.ticket*total);
+          if(winner<0){drawPot([]);desk('jp-list').textContent=rObj.draw;spinning=false;window.spadeApplyServer(s);return}
+          const winFrac=info.ticket;
           const targetA = Math.PI * 2 * 5 + ((1 - winFrac) * Math.PI * 2);
           const sa = angle % (Math.PI * 2), t0 = performance.now();
           const step = now => {
@@ -6625,8 +6818,14 @@ main section:not(.hidden) {
             if (p < 1) animId = requestAnimationFrame(step);
             else {
               spinning = false;
+              desk('jp-list').children[winner]?.classList.add('jp-winner');
               youWon ? sfx.bigWin() : sfx.loss();
-              toast(youWon ? `Jackpot! Won $${fmtMoney(prize)}` : 'Jackpot round missed', youWon ? 'win' : 'err');
+              const resultName=youWon?'You':players[winner].name;
+              const detail=document.createElement('small');
+              detail.textContent=resultName+' won';
+              detail.className='text-[10px] text-ink-muted';
+              const potEl=desk('jp-pot');potEl.style.flexDirection='column';potEl.prepend(detail);
+              desk('jp-list').children[winner]?.setAttribute('aria-label',resultName+' won the pot');
               window.spadeApplyServer(s);
             }
           };
@@ -6992,8 +7191,8 @@ main section:not(.hidden) {
     const hasSpins=()=>false; // Earned spins settle in the same server round.
     function actionButton(){
       const button=desk('dynamic-controls').querySelector('.btn-primary')||desk('dynamic-controls').querySelector('.btn-cashout:not(#mh-buy-btn)');
-      return ['magmahold','slots','olympus','mines','crash'].includes(currentView) ?
-        desk(({magmahold:'mh-spin-btn',slots:'slot-spin-btn',olympus:'ol-spin-btn',mines:'mines-btn',crash:'crash-btn'})[currentView]) : button;
+      return ['magmahold','slots','olympus','mines'].includes(currentView) ?
+        desk(({magmahold:'mh-spin-btn',slots:'slot-spin-btn',olympus:'ol-spin-btn',mines:'mines-btn'})[currentView]) : button;
     }
     function lockAuto(locked){
       for (const id of ['auto-settings','shared-bet-wrap','game-stage','dynamic-controls']) desk(id).inert=locked;
@@ -7019,7 +7218,6 @@ main section:not(.hidden) {
       if(!abActive) return;
       if(document.hidden) return stopAutobet();
       const btn=actionButton();
-      if(currentView==='crash' && btn?.disabled){ abTimer=setTimeout(triggerNextAuto,220); return; }
       if(!btn || btn.disabled || pendingRounds) return stopAutobet('Autobet paused');
       if(!hasSpins()){
         if(getBet()<=0 || getBet()>state.balance) return stopAutobet('Insufficient balance for the next bet');
@@ -7049,7 +7247,7 @@ main section:not(.hidden) {
         }
         seriesNet=0;
       }
-      abTimer=setTimeout(triggerNextAuto,state.turboMode?250:480);
+      abTimer=setTimeout(triggerNextAuto,currentView==='plinko'?(state.turboMode?90:180):state.turboMode?100:480);
     }
     function wireAuto(){
       desk('mode-auto-btn').onclick=()=>setAutoMode(true);
@@ -7074,7 +7272,7 @@ main section:not(.hidden) {
         const qty=desk('ab-count').valueAsNumber;
         for(const el of desk('auto-settings').querySelectorAll('input')) if(el.offsetWidth && !el.reportValidity()) return;
         if(!Number.isSafeInteger(qty)||qty<0) return toast('Check the bet count.');
-        if(currentView==='crash' && (!desk('crash-auto').value || !desk('crash-auto').reportValidity())) return toast('Set an auto cashout first.');
+
         stopQueuedSpins(); abBaseBet=getBet(); abRem=qty||Infinity; seriesNet=abSessPnL=0;
         abActive=true; lockAuto(true);
         if(innerWidth<768) desk('bet-rail').scrollIntoView({block:'start',behavior:'instant'});
@@ -7263,13 +7461,24 @@ main section:not(.hidden) {
     const serviceOrigin=location.hostname==='gamble.sparklecat.dev'||location.hostname==='sparklecatdev.github.io'?'https://jolly-fog-4671.jsjfamilyemail.workers.dev':location.origin;
     const endpoint=serviceOrigin+'/api', FB_DB_URL='/api';
     let tabKey='',wsEpoch=0,appliedVersion=-1,writeBusy=false;
+    // Only the cross-site fallback needs tab storage. The Worker verifies it on every restore.
+    const tabStorageKey='spade.session.v1.'+serviceOrigin;
+    function storeTab(value){
+      tabKey=serviceOrigin!==location.origin&&typeof value==='string'&&/^[a-z0-9_]{2,20}\.[\w-]{43}$/.test(value)?value:'';
+      try{
+        if(tabKey)sessionStorage.setItem(tabStorageKey,tabKey);
+        else sessionStorage.removeItem(tabStorageKey);
+      }catch{} // Storage can be disabled in private browsing.
+    }
+    try{storeTab(sessionStorage.getItem(tabStorageKey))}catch{}
     var playSocket=null,wire=null,seq=0,roundUI=null,recovery=null,reconnecting=false,protocol=false;
     document.addEventListener('click',e=>{
+      if(roundUI&&currentView==='plinko'&&!abActive&&e.target.closest('#pk-btn,#pk-clear'))return;
       if(roundUI&&e.target.closest('#dynamic-controls,#shared-bet-wrap,#game-stage')){
         e.preventDefault();e.stopImmediatePropagation()
       }
     },true);
-    const fastTime=ms=>quietMotion.matches?1:state.turboMode?Math.max(12,Math.round(ms*.29)):ms;
+    const fastTime=ms=>quietMotion.matches?1:state.turboMode?Math.max(12,Math.round(ms*(ms>=1000 ? .13 : .29))):ms;
     function sessionKey(){return 'spade.pending.'+state.uid}
     let pendingId=null;
     const recentTiming=[];
@@ -7291,10 +7500,10 @@ main section:not(.hidden) {
       const stage=desk('game-stage');
       roundUI={stake,base:workerVersion,start:performance.now(),auto:abActive};
       remember(workerVersion);
-      drawBalance();pendingLabel('Pending');
+      drawBalance();pendingLabel(currentView==='plinko'?'':'Pending');
       stage.setAttribute('aria-busy','true');
       document.body.classList.add('in-play');
-      if(!quietMotion.matches)stage.classList.add('waiting-play');
+      if(!quietMotion.matches&&currentView!=='plinko')stage.classList.add('waiting-play');
       document.body.classList.toggle('fast-round',!!state.turboMode);
       roundUI.wait=setTimeout(()=>pendingLabel('Waiting for server…'),1300);
     }
@@ -7361,7 +7570,7 @@ main section:not(.hidden) {
         else if(['videopoker','blackjack','hilo','tower','mines','pump','chicken'].includes(currentView))navigate(currentView);
         toast(game?'Hand restored.':s.confirmed?'Last play confirmed. Balance updated.':'Balance refreshed. Check My Bets for the last result.','info');
       }catch(e){
-        if(e.status===401){workerStopWS();location.reload();return}
+        if(e.status===401){storeTab('');workerStopWS();location.reload();return}
         if(recovery!=null){pendingLabel('Reconnecting…');clearTimeout(recheck);recheck=setTimeout(reconcile,Math.min(12000,750*2**Math.min(4,reconcileMisses++)))}
       }finally{reconnecting=false}
     }
@@ -7426,8 +7635,11 @@ main section:not(.hidden) {
           if(s.playId&&s.playId!==pendingId)throw Error('Checking response');
           measurePlay(s,started,viaSocket?'socket':'https');remember(null)
         }else s=await workerRequest(action,data,timeout);
-        if(auth){tabKey=s.tabCredential||'';delete s.tabCredential;appliedVersion=-1;workerVersion=s.version||0}
-        if(action==='logout')tabKey='';
+        if(auth){storeTab(s.tabCredential);delete s.tabCredential;appliedVersion=-1;workerVersion=s.version||0}
+        if(action==='logout'||(action==='session'&&s.anonymous))storeTab('');
+        if(action==='session'&&tabKey&&s.uid&&s.uid!==tabKey.split('.')[0]){
+          storeTab('');throw Error('Session changed. Sign in again.')
+        }
         if(signedIn&&!auth&&s.uid&&s.uid!==state.uid)throw Error('Session changed. Reload to sign in.');
         if(s.uid&&Number.isSafeInteger(s.version))workerVersion=Math.max(workerVersion,s.version);
         if(s.uid&&signedIn&&Number.isSafeInteger(s.version)&&s.version>=workerVersion&&s.version>=appliedVersion)window.spadeLastSession=s;
@@ -7446,7 +7658,7 @@ main section:not(.hidden) {
         if(!game&&!readOnly&&!auth&&action!=='logout'&&(!e.status||e.status>=500||e.status===408||e.status===409||e.name==='AbortError'||e instanceof TypeError)){
           try{const s=await workerRequest('me',{});applyWorkerState(s)}catch{}
         }
-        if(e.status===401&&signedIn&&!auth){workerStopWS();tabKey='';location.reload()}
+        if(e.status===401&&!auth){storeTab('');if(signedIn){workerStopWS();location.reload()}}
         throw e
       }finally{if(!readOnly)writeBusy=false}
     }
@@ -7624,6 +7836,15 @@ main section:not(.hidden) {
     }
 
     let renderedBag;
+    let itemCatalog;
+    function catalogItem(name){
+      if(!itemCatalog){
+        itemCatalog=new Map();
+        for(const entry of [...SHOP_SKINS,...SPADE_CASES.flatMap(box=>box.items)])
+          if(!itemCatalog.has(entry.name))itemCatalog.set(entry.name,entry);
+      }
+      return itemCatalog.get(name);
+    }
     function questSnapshot(input){
       const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
       const period=(v,key)=>{
@@ -7639,7 +7860,7 @@ main section:not(.hidden) {
       appliedVersion=s.version;
       if(s.profile){state.bio=s.profile.bio||'';state.pfp=s.profile.pfp||''}
       if(Array.isArray(s.bag)&&s.bag!==renderedBag){renderedBag=s.bag;state.inventory=s.bag.map((x,i)=>{
-        const item=SHOP_SKINS.find(v=>v.name===x.name)||SPADE_CASES.flatMap(b=>b.items).find(v=>v.name===x.name);
+        const item=catalogItem(x.name);
         return {uid:'bag-'+i,r:item?.r||'rare',icon:item?.icon||'box',...x};
       });
       }
@@ -7696,7 +7917,7 @@ main section:not(.hidden) {
       if (changedHistory) renderHistory();
       if(signedIn&&GAMES.some(g=>g.id===currentView))syncHandControls();
       if (typeof syncDailyUI === 'function') syncDailyUI();
-      if(changedHistory&&document.getElementById('livehub-modal')?.classList.contains('hidden')===false)paintShared();
+      if(changedHistory&&tablePages.includes(currentView)&&!botTable)paintShared();
     }
     window.spadeApplyServer = s=>{
       const pending=roundUI?.answer===s;
@@ -7861,14 +8082,24 @@ main section:not(.hidden) {
       if(previousRoom===c)return;
       const changedChat=previousRoom?.chat!==c.chat||previousRoom?.party!==c.party||previousRoom?.people!==c.people;
       const changedBets=previousRoom?.bets!==c.bets;
+      const rosterChanged=previousRoom?.people!==c.people||
+        JSON.stringify(previousRoom?.members)!==JSON.stringify(c.members)||!window.roomPlayers;
+      const seenAt=Date.now();
+      if(rosterChanged){
+        const members=new Set(c.members||[]);
+
+        window.roomPlayers=(c.people||[]).map(p=>({...p,photoVersion:c.tags?.photos,uid:p.id,pnl:p.profit,party:members.has(p.id)?state.partyCode:"",lvl:p.level,ts:p.online?seenAt:0,frame:p.style?.frame,badges:p.style?.badges||[]}));
+      }else for(const p of window.roomPlayers)if(p.online)p.ts=seenAt;
+      if(rosterChanged||changedBets){
+        const recent=new Map();
+        for(const x of c.bets||[]){if(!recent.has(x.id))recent.set(x.id,[]);recent.get(x.id).push(x)}
+        for(const p of window.roomPlayers)p.recentBets=recent.get(p.uid)||[];
+      }
       previousRoom=c;
-      window.roomPlayers=(c.people||[]).map(p=>({...p,photoVersion:c.tags?.photos,uid:p.id,pnl:p.profit,party:c.members?.includes(p.id)?state.partyCode:"",lvl:p.level,ts:p.online?Date.now():0,frame:p.style?.frame,badges:p.style?.badges||[]}));
-      const recent=new Map();
-      for(const x of c.bets||[]){if(!recent.has(x.id))recent.set(x.id,[]);recent.get(x.id).push(x)}
-      for(const p of window.roomPlayers)p.recentBets=recent.get(p.uid)||[];
-      const users=new Map(window.roomPlayers.map(p=>[p.uid,p]));
-      const msgs=(rows,party='')=>(rows||[]).map(m=>({user:users.get(m.id)?.name||m.id,uid:m.id,text:m.text,ts:m.ts,party,sys:false}));
       if(changedChat){
+        const users=new Map(window.roomPlayers.map(p=>[p.uid,p]));
+        const msgs=(rows,party='')=>(rows||[]).map(m=>({user:users.get(m.id)?.name||m.id,uid:m.id,text:m.text,ts:m.ts,party,sys:false}));
+
         chatMsgs.splice(0,chatMsgs.length,...msgs(c.chat),...msgs(c.party,state.partyCode||'party'));
         renderChat()
       }
@@ -8040,13 +8271,39 @@ main section:not(.hidden) {
       renderTotals(rows);
       desk('bets-count-badge').textContent=activeHistoryTab==='unboxed'?(state.unboxedLog||[]).length:rows.length;
       const empty=activeHistoryTab==='lucky'?'No personal wins of 10× or higher.':activeHistoryTab==='high'?'No bets of $100 or more.':activeHistoryTab==='all'?'Your bets and shared room bets will appear here.':'No matching bets.';
-      const markup=rows.slice(0,100).map(r=>{
-        const time=ledgerClock.format(new Date(r.ts));
-        const game=escapeHTML(r.game);
-        const link=r.draw?`<button data-verify-nonce="${+r.nonce}" data-index="${r.index}" title="Verify this round">${game}<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1l6 2v5q0 4-6 7Q2 12 2 8V3z"/><path d="m5 8 2 2 4-4"/></svg></button>`:r.index!=null?`<button data-index="${r.index}" title="Round details">${game}</button>`:game;
-        return `<tr ${r.index==null?"":`data-round="${r.index}"`}><td>${link}</td><td>${escapeHTML(r.user)}</td><td>${time}</td><td>$${fmtMoney(r.bet)}</td><td>${fmtMult(r.mult)}</td><td class="${netClass(r)}">$${fmtMoney(r.payout)}</td></tr>`;
-      }).join('')||`<tr><td colspan="6">${empty}</td></tr>`;
-      if(body.lastPaint!==markup){body.innerHTML=markup;body.lastPaint=markup}
+      const old=body.ledgerRows||new Map(),next=new Map();
+      let cursor=body.firstElementChild;
+      const duplicates=new Map();
+      for(const r of rows.slice(0,100)){
+        const signature=JSON.stringify([r.index!=null,r.roundId,r.game,r.ts,r.user,r.bet,r.mult,r.payout,!!r.draw,r.nonce]);
+        const count=duplicates.get(signature)||0;
+        duplicates.set(signature,count+1);
+        const key=count+'|'+signature;
+        let row=old.get(key);
+        if(!row){
+          const fragment=document.createElement('tbody');
+            const time=ledgerClock.format(new Date(r.ts));
+            const game=escapeHTML(r.game);
+            const link=r.draw?`<button data-verify-nonce="${+r.nonce}" data-index="${r.index}" title="Verify this round">${game}<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1l6 2v5q0 4-6 7Q2 12 2 8V3z"/><path d="m5 8 2 2 4-4"/></svg></button>`:r.index!=null?`<button data-index="${r.index}" title="Round details">${game}</button>`:game;
+            fragment.innerHTML=`<tr ${r.index==null?"":`data-round="${r.index}"`}><td>${link}</td><td>${escapeHTML(r.user)}</td><td>${time}</td><td>$${fmtMoney(r.bet)}</td><td>${fmtMult(r.mult)}</td><td class="${netClass(r)}">$${fmtMoney(r.payout)}</td></tr>`;
+          row=fragment.firstElementChild;
+        }else if(r.index!=null&&row.dataset.round!==String(r.index)){
+          row.dataset.round=r.index;
+          row.querySelector('button').dataset.index=r.index;
+        }
+        if(row!==cursor)body.insertBefore(row,cursor);
+        cursor=row.nextElementSibling;
+        next.set(key,row);
+      }
+      if(!rows.length){
+        if(body.textContent!==empty){
+          const td=document.createElement('td');td.colSpan=6;td.textContent=empty;
+          body.replaceChildren();body.insertRow().append(td);
+        }
+      }else while(cursor){
+        const following=cursor.nextElementSibling;cursor.remove();cursor=following;
+      }
+      body.ledgerRows=next;
     }
     function netClass(r){return r.payout>r.bet?'positive':r.payout<r.bet?'negative':'level'}
     function paintStats(){
@@ -8106,9 +8363,9 @@ main section:not(.hidden) {
       const quote=desk('bet-quote');
       if(!quote || !GAMES.some(g=>g.id===currentView))return;
       const v=currentView,amount=getBet();
-      quote.hidden=['dice','limbo','cases','battles','tradeup'].includes(v);
+      quote.hidden=['crash','dice','limbo','cases','battles','tradeup'].includes(v);
       if(quote.hidden)return;
-      let label='Profit on win',m={coinflip:1.98,crash:+desk('crash-auto')?.value,slide:+desk('sl-target')?.value}[v];
+      let label='Profit on win',m={coinflip:1.98,slide:+desk('sl-target')?.value}[v];
       const h=window.spadeLastSession?.hand;
       if(h?.kind==='steps'){quote.innerHTML='Cash out now<b>'+(h.step?'$'+fmtMoney(h.bet*h.mult):'—')+'</b>';return}
       if(v==='mines'){
@@ -8123,7 +8380,7 @@ main section:not(.hidden) {
       if(v==='baccarat')m=({player:2.005,tie:10.375,banker:1.951})[document.querySelector('[data-bc][aria-pressed=true]')?.dataset.bc||'player'];
       if(v==='dragontiger')m=document.querySelector('[data-dt][aria-pressed=true]')?.dataset.dt==='tie'?12.87:2.062;
       if(v==='blackjack'){label='Blackjack profit';m=2.5}
-      if(v==='roulette') m=desk('dynamic-controls').querySelector('[data-rc=green]')?.getAttribute('aria-pressed')==='true'?14.85:2.121;
+      if(v==='roulette')m=desk('roulette-controls').dataset.color==='green'?36.63:2.035;
       quote.innerHTML=label+'<b>'+(m>=1 && isFinite(m)?'$'+fmtMoney(amount*(m-1)):'Varies')+'</b>';
     }
     function mountDesk(){
@@ -8134,13 +8391,7 @@ main section:not(.hidden) {
       syncQuote(); paintStrip();
     }
     function paintShared(){
-      for(const [target,game] of [['sr-crash-mult','Shared Crash'],['sr-roul-num','Shared Roulette']]){
-        const host=desk(target)?.parentElement?.closest('.p-4');
-        if(!host) continue;
-        let strip=host.querySelector('.shared-strip');
-        if(!strip){strip=document.createElement('div');strip.className='shared-strip';host.prepend(strip)}
-        strip.innerHTML=state.history.filter(h=>h.game===game).slice(0,6).map(r=>`<span class="${netClass(r)}">${fmtMult(r.mult)}</span>`).join('');
-      }
+      if(['crash','roulette'].includes(currentView))paintStrip();
     }
     function paintStrip(r){
       const strip=desk('stage-log'), g=GAMES.find(g=>g.id===currentView);
@@ -8148,7 +8399,7 @@ main section:not(.hidden) {
       const cards=cardTables.includes(currentView);
       strip.hidden=!cards&&!['crash','mines','plinko','dice','limbo','roulette','slide','wheel','tower'].includes(currentView);
       if(strip.hidden)return;
-      const recent=state.history.filter(h=>h.game===g.name).slice(0,12);
+      const recent=state.history.filter(h=>h.game===(g.mp?'Shared '+g.name:g.name)).slice(0,12);
       strip.classList.toggle('felt',cards);
       if(cards){
         const bust=currentView==='blackjack' && /\bbust\b/i.test(desk('bj-st').textContent);
@@ -8449,7 +8700,7 @@ main section:not(.hidden) {
       finally{tipBusy=false;desk('live-tip-send-btn').disabled=false;}
     }
 
-    let rewardTimer,dropEnd=0,prevBalFlash=null;
+    let rewardTimer,dropEnd=0,prevBalFlash=null,balanceFlash;
     function rescueOffer(){
       const list=window.spadeLastSession?.bonuses;
       return Array.isArray(list)?list.find(x=>x?.id==='rescue'):null
@@ -8490,8 +8741,7 @@ main section:not(.hidden) {
       document.body.addEventListener('click', e => {
         const nav = e.target.closest('[data-nav]');
         if (nav) { const game=nav.dataset.nav;
-          if(['crash','roulette','battles'].includes(game)&&(nav.closest('#sidebar-multiplayer')||(currentCat==='mp'&&nav.closest('#lobby-grid'))))window.openSharedTable(game);
-          else navigate(game); return; }
+          navigate(game); return; }
         const close = e.target.closest('[data-close-modal]');
         if (close) { const m = document.getElementById(close.dataset.closeModal); m.classList.add('hidden'); m.classList.remove('flex'); return; }
         /* Refill disabled: balance adjustments are Admin-only */
@@ -8659,6 +8909,7 @@ main section:not(.hidden) {
       document.getElementById('chat-toggle-btn').addEventListener('click', () => {
         const rail = document.getElementById('chat-rail');
         rail.classList.toggle('hidden'); rail.classList.toggle('flex'); renderChat();
+        if(!rail.classList.contains('hidden'))fbSync();
       });
       document.getElementById('chat-close-btn').addEventListener('click', () => {
         const rail = document.getElementById('chat-rail');
@@ -9211,7 +9462,7 @@ main section:not(.hidden) {
         location.reload();
       });
 
-      // Auto-restore existing HTTP-only cookie session from Cloudflare Worker on load
+      // Auto-restore existing cookie or tab session from Cloudflare Worker on load
       (async () => {
         if (!/^https?:$/.test(location.protocol)) return;
         setBusy(true);
@@ -9222,7 +9473,7 @@ main section:not(.hidden) {
             await enterWithUser(s, DEFAULT_ROOM, isOwn);
           }
         } catch (_) {
-          // Not signed in yet — leave auth gate visible.
+          agErr('Could not verify your session. Refresh to retry or sign in.');
         } finally {
           resetAgBtn();
         }
@@ -10153,16 +10404,16 @@ main section:not(.hidden) {
         olympus: 'Spin the 6×5 grid. Match 8+ identical symbols anywhere to tumble and score chain wins. Random multiplier orbs stack together on winning tumbles. Four stars on the opening grid give 10 free spins. A bonus buy costs 65 times your bet.',
         slots: 'Spin the 5×3 Crimson Vault reels. Line up matching symbols from left to right across paylines. Three stars award 10 free spins with double payouts.',
         magmahold: 'Land three or more orbs to trigger Hold & Win. New orbs reset the counter to three respins.',
-        battles: 'Choose one case. You and the computer each open one. The higher value wins both items’ combined value.',
+        battles: 'Host a match or join another player. Higher case rank wins. The eight ranks are distinct and each player has the same odds. Both stake the same amount and the winner receives 1.98× their entry. Cancel an unmatched room for a refund. Select Play bots for case opening modes. Highest total wins the pot. In Crazy mode the lowest score wins. Terminal scores only the final round. In 2v2 the winning pair splits the pot.',
         cases: 'Open one or more cases. Item value counts toward the result. Sell unlocked items to add their value to your balance or combine them in Trade-Up.',
         upgrader: 'Select a cash multiplier and choose Roll Under or Roll Over. Land in the winning part of the dial to receive the displayed payout.',
         tradeup: 'Choose 3–10 unlocked items. Signing a contract exchanges them for a single item worth 0.4 to 3.2 times their combined value.',
-        jackpot: 'Enter a cash stake against three bots. The wheel shows your share and the bots’ combined share. The winner collects the pot after a 1% fee.',
+        jackpot: 'Enter a cash stake against three bots. The wheel shows your share and each bot’s individual share. The winner collects the pot after a 1% fee.',
         tower: 'Pick a difficulty and climb level by level by choosing one safe tile per row. Cash out anytime to lock in your multiplier, or hit a trap and lose the bet.',
-        crash: 'Set an auto cashout before betting. For shared rounds and manual cashout, choose Open Live Crash.',
+        crash: 'Every player sees the same 15-second round. Join in the first five seconds, then cash out before the crash. The server confirms the multiplier when your cashout reaches it.',
         mines: 'Choose how many mines to hide on the 5×5 grid. Click safe tiles to grow your multiplier and cash out whenever you want. Hitting a mine ends the round.',
         plinko: 'Set your risk level and number of rows, then drop the ball. It bounces down the pegs into a multiplier slot at the bottom — higher risk means bigger outer slots.',
-        roulette: 'Choose red or black for 2.121×, or green for 14.85×. The wheel has 15 numbers. Zero is green, odd numbers are red and even numbers are black.',
+        roulette: 'Everyone plays one 37-pocket wheel. Choose a color and confirm your bet. Betting closes two seconds before each 20-second round ends. Red and black pay 2.035×. Zero pays 36.63×.',
         blackjack: 'Beat the dealer without going over 21. Hit for another card, stand to finish or double your two-card hand for one final card. Blackjack pays 3 to 2.',
         dice: 'Adjust the slider to pick your target win chance. Higher multiplier = smaller win zone. Roll under/over your target to win.',
         limbo: 'Type your target multiplier and click Bet. If the generated multiplier meets or beats your target, you win that multiplier.',
@@ -10274,85 +10525,48 @@ main section:not(.hidden) {
     })();
   </script>
 
-  <!-- MODAL: LIVE HUB (SHARED ROUNDS, CASE BATTLES, PROPS) -->
-  <div id="livehub-modal" class="hidden fixed inset-0 z-[92] bg-black/80 items-center justify-center p-4">
-    <div class="w-full max-w-3xl bg-obsidian-850 border border-obsidian-600 rounded-xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-5 py-3.5 border-b border-obsidian-600 flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-black text-white tracking-tight">Live Room Hub</h3>
-          <p class="text-[11px] text-ink-subtle">Shared rounds, head-to-head matches and prediction markets</p>
-        </div>
-        <button id="lh-close-btn" type="button" class="text-ink-subtle hover:text-white text-xl font-bold px-2">&times;</button>
+  <div id="room-storage" hidden>
+    <div id="crash-controls" class="table-rail">
+      <p>Join in the first 5 seconds. Cash out before the crash.</p>
+      <button type="button" id="sr-crash-btn" class="btn-primary" disabled>Connecting…</button>
+    </div>
+    <div id="roulette-controls" class="table-rail" data-color="red">
+      <div class="bet-colors" role="group" aria-label="Choose a color">
+        <button data-sr-roul="red" aria-pressed="true">Red<small>2.035×</small></button>
+        <button data-sr-roul="black" aria-pressed="false">Black<small>2.035×</small></button>
+        <button data-sr-roul="green" aria-pressed="false">Zero<small>36.63×</small></button>
       </div>
-      <div class="px-5 pt-3 flex items-center gap-1.5 border-b border-obsidian-700 text-xs font-bold overflow-x-auto">
-        <button type="button" data-lh-tab="rounds" class="lh-tab px-3 py-2 border-b-2 border-crimson text-white shrink-0">Rounds</button>
-        <button type="button" data-lh-tab="battles" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">1 vs 1</button>
-        <button type="button" data-lh-tab="props" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">Markets</button>
-
+      <button id="live-wheel-bet" class="btn-primary" disabled>Connecting…</button>
+    </div>
+    <div id="table-note" class="table-note" role="status"></div>
+    <div id="crash-table" class="live-stage">
+      <div class="live-line"><span>Round <b id="sr-crash-id">—</b></span><strong id="sr-crash-phase">Connecting…</strong></div>
+      <div class="flight-plot">
+        <svg viewBox="0 0 500 250" preserveAspectRatio="none" aria-hidden="true"><path id="flight-trail" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle id="flight-tip" r="6" fill="currentColor"/></svg>
+        <strong id="sr-crash-mult">—</strong>
       </div>
-      <div class="p-5 overflow-y-auto flex-1 text-xs space-y-4">
-        <!-- TAB: SHARED ROUNDS -->
-        <div id="lh-panel-rounds" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-white">Shared Crash</span>
-                <span id="sr-crash-phase" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-win tabular">Next 15s</span>
-              </div>
-              <div id="sr-crash-mult" class="text-3xl font-black text-white tabular">1.00×</div>
-              <div class="round-track"><i id="flight-progress"></i></div>
-              <div class="text-[10px] text-ink-subtle font-mono">Round #<span id="sr-crash-id">—</span> · Last: <span id="sr-crash-last" class="text-ink-muted">—</span></div>
-              <div class="flex gap-1.5">
-                <input id="sr-crash-bet" aria-label="Live Crash stake" step="0.01" type="number" min="1" value="10" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
-                <button id="sr-crash-btn" type="button" class="flex-1 btn-primary py-1.5 rounded font-bold">Syncing…</button>
-              </div>
-            </div>
-            <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-white">Shared Roulette</span>
-                <span id="sr-roul-cd" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-amber-400 tabular">—</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <div id="sr-roul-num" class="w-12 h-12 rounded-lg bg-obsidian-900 border border-obsidian-600 flex items-center justify-center text-xl font-black text-white tabular">—</div>
-                <div class="text-[11px] text-ink-muted">Last spin · 37 pockets · Red or black pays 2.035×. Zero pays 36.63×.</div>
-              </div>
-              <div id="sr-wheel-history" aria-label="Previous spins, newest first"></div><div class="round-track"><i id="wheel-progress"></i></div>
-              <div class="shared-roulette-controls">
-                <input id="sr-roul-bet" aria-label="Live Roulette stake" step="0.01" type="number" min="1" value="10" class="w-20 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
-                <button type="button" data-sr-roul="red" class="flex-1 py-1.5 rounded font-bold bg-crimson/20 text-crimson border border-crimson/40 hover:bg-crimson hover:text-white transition">Red 2.035×</button>
-                <button type="button" data-sr-roul="black" class="flex-1 py-1.5 rounded font-bold bg-obsidian-800 text-white border border-obsidian-600 hover:bg-obsidian-700 transition">Black 2.035×</button>
-                <button type="button" data-sr-roul="green" class="px-2.5 py-1.5 rounded font-bold bg-win/20 text-win border border-win/40 hover:bg-win hover:text-black transition">0 · 36.63×</button>
-              </div>
-            </div>
-          </div>
-          <div id="sr-bets-status" class="bg-obsidian-950 border border-obsidian-700 rounded px-3 py-2 text-[11px] text-ink-muted">No active shared bets. Place a bet above to join the current room round.</div>
-          <div class="flex gap-2"><button type="button" data-solo="crash" class="btn-secondary rounded-md flex-1 py-2">Solo Crash</button><button type="button" data-solo="roulette" class="btn-secondary rounded-md flex-1 py-2">Solo Roulette</button></div>
-        </div>
-
-        <!-- TAB: CASE BATTLES -->
-        <div id="lh-panel-battles" class="hidden space-y-3">
-          <p class="text-xs text-ink-muted">Each player has a 50% chance to win 1.98× their entry. Listings expire after 30 minutes. Cancel any unmatched entry to return your stake.</p>
-          <div class="flex flex-wrap items-center gap-2 bg-obsidian-950 border border-obsidian-600 rounded-lg p-3">
-            <input id="lb-name" type="text" maxlength="24" placeholder="Battle name (e.g. Friday 1v1)" class="flex-1 min-w-[140px] bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 text-white" />
-            <input id="lb-amt" type="number" min="5" value="25" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 font-bold text-white tabular" />
-            <button id="lb-create-btn" type="button" class="btn-primary px-4 py-1.5 rounded font-bold">Create Room</button>
-          </div>
-          <div id="lb-list" class="space-y-2"></div>
-          <button type="button" data-solo="battles" class="btn-secondary w-full rounded-md py-2">Open cases against the computer</button>
-        </div>
-
-        <!-- TAB: SPORTSBOOK / PROPS -->
-        <div id="lh-panel-props" class="hidden space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] text-ink-subtle">Staff markets · Returns vary by outcome</span>
-            <button id="lp-refresh-btn" type="button" class="text-[11px] font-bold text-ink-muted hover:text-white">Refresh</button>
-          </div>
-          <div id="lp-list" class="space-y-2.5"></div>
-        </div>
-
-      </div>
+      <div class="round-track"><i id="flight-progress"></i></div>
+      <div class="live-line"><span>Last crash <b id="sr-crash-last">—</b></span><span>15s rounds</span></div>
+    </div>
+    <div id="roulette-table" class="live-stage">
+      <div class="live-line"><span>37 pockets</span><strong id="sr-roul-cd">Connecting…</strong></div>
+      <div class="live-disc"><canvas width="820" height="820" id="roulette-disc"></canvas><div><small>Last spin</small><b id="sr-roul-num">—</b></div></div>
+      <div class="round-track"><i id="wheel-progress"></i></div>
+      <div id="sr-wheel-history" aria-label="Previous spins"></div>
+    </div>
+    <div id="battles-controls" class="table-rail">
+      <label>Room name<input id="lb-name" maxlength="24" placeholder="Optional"></label>
+      <label>Entry per player ($)<input id="lb-amt" type="number" min="5" step="0.01" value="25"></label>
+      <button id="lb-create-btn" class="btn-primary">Create room</button>
+      <p>Both players pay the entry. The winner receives 1.98×. Cancel an unmatched room for a refund.</p>
+    </div>
+    <div class="live-stage" id="battles-table">
+      <div class="live-line"><strong>Player rooms</strong><button id="lb-refresh" class="btn-secondary rounded px-3 py-2">Refresh</button></div>
+      <div class="duel"><div><b id="battle-player">You</b><small id="battle-side">Player 1</small></div><span>VS</span><div><b id="battle-other">Open seat</b><small id="battle-result">Player 2</small></div></div>
+      <div id="lb-list" class="space-y-2" aria-live="polite">Loading rooms…</div>
     </div>
   </div>
+
 
   <!-- MODAL: SESSION RECAP CARD -->
   <div id="recap-modal" class="hidden fixed inset-0 z-[95] bg-black/80 items-center justify-center p-4">
@@ -10391,50 +10605,68 @@ main section:not(.hidden) {
 
   <script>
     (function() {
-      // Deterministic hash for shared UTC rounds
-      function detHash(str) {
-        return parseInt(simpleHash(str).slice(0,8),16) / 0x100000000;
-
-      }
-
-      // Live Hub modal & tabs
-      const lhModal = document.getElementById('livehub-modal');
-      function switchLhTab(name) {
-        document.querySelectorAll('.lh-tab').forEach(b => {
-          const on = b.dataset.lhTab === name;
-          b.classList.toggle('border-crimson', on);
-          b.classList.toggle('text-white', on);
-          b.classList.toggle('border-transparent', !on);
-          b.classList.toggle('text-ink-muted', !on);
-        });
-        ['rounds','battles','props'].forEach(t => {
-          document.getElementById('lh-panel-' + t)?.classList.toggle('hidden', t !== name);
-        });
-        if (name === 'battles') loadBattles();
-        if (name === 'props') loadProps();
-      }
-      document.querySelectorAll('.lh-tab').forEach(b => b.addEventListener('click', () => switchLhTab(b.dataset.lhTab)));
-      window.openSharedTable=(game='crash')=>{
-        window.closeSpadeDrawer();
-        lhModal.classList.remove('hidden');lhModal.classList.add('flex');
-        paintShared();switchLhTab(game==='battles'?'battles':'rounds');
-        const first=desk(game==='roulette'?'sr-roul-num':'sr-crash-mult').closest('.p-4');
-        first.parentElement.prepend(first);
-        lhModal.querySelector('.overflow-y-auto').scrollTop=0;
-        tickSharedRounds();
-      };
-      desk('side-livehub-btn').onclick=()=>window.openSharedTable();
+      const storage=desk('room-storage');
+      window.openSharedTable=(page='crash')=>{if(tablePages.includes(page))navigate(page)};
       document.addEventListener('click',e=>{
-        const a=e.target.closest('[data-room]'),solo=e.target.closest('[data-solo]');
-        if(a)window.openSharedTable(a.dataset.room);
-        if(solo){
-          if(sharedInPlay())return toast('Finish your live round first.','info');
-          desk('lh-close-btn').click();navigate(solo.dataset.solo)
+        const link=e.target.closest('[data-room]');
+        if(link)window.openSharedTable(link.dataset.room);
+      });
+      window.showMarkets=()=>{lastPoll=Date.now();loadProps()};
+      window.mountLiveTable=(ctrl,stage)=>{
+        const game=currentView,mode=botTable;
+        if(mode)initCaseBattles(ctrl,stage);
+        else{
+          const rail=desk(game+'-controls'),board=desk(game+'-table'),note=desk('table-note');
+          ctrl.append(rail);
+          if(game!=='battles')ctrl.append(note);
+          stage.append(board);
+          activeCleanup=()=>{storage.append(rail,board,note);desk('shared-bet-wrap').inert=false};
+          if(game==='battles'){
+            lastPoll=Date.now();
+            desk('battle-player').textContent=state.username;
+            loadBattles();
+          }else{
+            if(game==='roulette')chooseColor(rounds().roulette?.color||desk('roulette-controls').dataset.color);
+            tickSharedRounds();
+          }
         }
-      });
-      document.getElementById('lh-close-btn')?.addEventListener('click', () => {
-        lhModal.classList.add('hidden'); lhModal.classList.remove('flex');
-      });
+        if(game==='battles'){
+          const tabs=document.createElement('div');tabs.className='battle-switch';
+          for(const [index,title] of ['Multiplayer','Play bots'].entries()){
+            const btn=document.createElement('button');btn.textContent=title;btn.type='button';
+            btn.setAttribute('aria-pressed',mode===!!index);
+            btn.onclick=()=>{if(mode!==!!index)navigate('battles',!!index)};
+            tabs.append(btn);
+          }
+          ctrl.prepend(tabs);
+        }
+      };
+      desk('lb-refresh').onclick=()=>loadBattles(true);
+      const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+      let discRound=-1,rotation=0,discPainted=false;
+      function rotateDisc(num,round,closed){
+        const disc=desk('roulette-disc');
+        if(!discPainted){
+          const c=disc.getContext('2d'),step=2*Math.PI/order.length;
+          c.translate(410,410);
+          for(const number of order){
+            c.beginPath();c.arc(0,0,391,-Math.PI/2-step/2,-Math.PI/2+step/2);
+            c.arc(0,0,256,-Math.PI/2+step/2,-Math.PI/2-step/2,true);
+            c.closePath();c.fillStyle=wheelColor(number);c.fill();
+            c.strokeStyle='#161920';c.lineWidth=4;c.stroke();
+            c.fillStyle='#fff';c.font='bold 33px Inter,sans-serif';c.textAlign='center';
+            c.fillText(number,0,-319);c.rotate(step)
+          }
+          discPainted=true;
+        }
+        if(round!==discRound){
+          const animate=discRound===round-1&&!quietMotion.matches;
+          rotation=(animate?Math.ceil(rotation/360)+2:0)*360-order.indexOf(num)*360/order.length;
+          disc.style.transition=animate?'transform 1.15s cubic-bezier(.18,.6,.27,1)':'none';
+          disc.style.transform='rotate('+rotation+'deg)';discRound=round
+        }
+      }
+
 
       let liveClock=null,offset=0,liveBusy=false,lastAttempt=0,clockPending=false,refreshDue=0;
       const rounds=()=>window.spadeLastSession?.live?.rounds||{};
@@ -10479,6 +10711,7 @@ main section:not(.hidden) {
       async function liveRequest(op,fields={}){
         if(liveBusy)throw Error('Please wait for the current request.');
         liveBusy=true;
+        if(fields.kind==='roulette')desk('live-wheel-bet').disabled=true;
         if(fields.kind==='crash'){desk('sr-crash-btn').disabled=true;desk('sr-crash-btn').textContent=op==='collect'?'Collecting…':'Joining…'}
         try{
           let s=await workerCall('live',{...fields,op});
@@ -10489,8 +10722,22 @@ main section:not(.hidden) {
       }
       function tickSharedRounds(){
         if(!signedIn||document.hidden)return;
-        const visible=!lhModal.classList.contains('hidden'),lobby=currentView==='lobby'&&!desk('room-line').hidden;
+        const visible=['crash','roulette'].includes(currentView),lobby=currentView==='lobby'&&!desk('room-line').hidden;
+        if((currentView==='props'||(currentView==='battles'&&!botTable))&&Date.now()-lastPoll>10000&&!liveBusy&&!writeBusy&&navigator.onLine){
+          lastPoll=Date.now();if(currentView==='props')loadProps();else loadBattles();
+        }
         const r=rounds();
+        const back=desk('room-return');
+        const active=Object.keys(r).filter(k=>k!==currentView&&['crash','roulette'].includes(k));
+        if(window.spadeLastSession?.live?.hosting&&(currentView!=='battles'||botTable))active.push('battles');
+        const key=active.join(',');
+        if(back.dataset.active!==key){
+          back.dataset.active=key;back.hidden=!active.length;
+          back.replaceChildren(...active.map(k=>{
+            const btn=document.createElement('button');btn.dataset.room=k;
+            btn.textContent=k==='battles'?'Your battle ›':k==='crash'?'Return to Crash ›':'Your Roulette bet ›';return btn
+          }));
+        }
         if(!visible&&!lobby&&!Object.keys(r).length)return;
         const now=liveNow(),n=Math.floor(now/15000),age=now%15000;
         const socket=workerWs?.readyState===1,online=navigator.onLine;
@@ -10504,11 +10751,7 @@ main section:not(.hidden) {
           const overdue=Object.entries(r).find(([k,x])=>now>x.end+1800);
           if(overdue)checkEnded(overdue[0],overdue[1].end)
         }
-        if(visible&&Date.now()-lastPoll>10000&&!liveBusy&&!writeBusy&&online){
-          lastPoll=Date.now();
-          if(!desk('lh-panel-battles').classList.contains('hidden'))loadBattles();
-          if(!desk('lh-panel-props').classList.contains('hidden'))loadProps()
-        }
+
         if(!visible&&!lobby)return;
         const bust=aligned&&liveClock.bust,open=age<5000,cur=bust||Math.floor(Math.pow(1.18,Math.max(0,age-5000)*.00135)*100)/100;
         const put=(id,text)=>{const x=desk(id);if(x&&x.textContent!==String(text))x.textContent=text};
@@ -10524,8 +10767,7 @@ main section:not(.hidden) {
         const blocked=!!window.spadeLastSession?.hand||!!roundUI||abActive||recovery!=null;
         desk('flight-progress').style.transform='scaleX('+(aligned?(open?age/5000:(age-5000)/10000):0)+')';
         desk('wheel-progress').style.transform='scaleX('+(wheelReady?(now%20000)/20000:0)+')';
-        desk('sr-crash-bet').disabled=!!r.crash||liveBusy;
-        desk('sr-roul-bet').disabled=!!r.roulette||liveBusy;
+        desk('shared-bet-wrap').inert=!!r[currentView]||liveBusy||!!window.spadeLastSession?.hand;
         put('sr-crash-id',n);put('sr-crash-last',aligned?liveClock.last.toFixed(2)+'×':'—');
         put('sr-crash-mult',aligned?cur.toFixed(2)+'×':'—');
         put('sr-crash-phase',phase);
@@ -10535,14 +10777,29 @@ main section:not(.hidden) {
         }
         const joined=r.crash,late=joined&&joined.end<=now;
         desk('sr-crash-btn').disabled=recovery!=null||(!joined&&blocked)||!online||liveBusy||writeBusy||!aligned||!!bust||!!late||(joined?cur<1.01:!open);
-        if(!liveBusy)put('sr-crash-btn',!online?'Offline':!aligned?'Syncing…':late?'Settling…':bust?'Crashed':joined?open?'Joined':'Cash $'+fmtMoney(cur*joined.amount):open?'Join round':'Closed');
+        if(!liveBusy)put('sr-crash-btn',!online?'Offline':!aligned?'Syncing…':late?'Settling…':bust?'Crashed':joined?open?'Joined':'Cash out $'+fmtMoney(cur*joined.amount):open?'Join round':'Round in progress');
         put('sr-roul-cd',!wheelReady?'Syncing…':remaining<=2?'Closed · '+remaining+'s':'Bets close in '+(remaining-2)+'s');
         put('sr-roul-num',wheelReady?liveClock.wheel:'—');
         const num=liveClock?.wheel;
         desk('sr-roul-num').style.backgroundColor=wheelReady?wheelColor(num):'';
-        document.querySelectorAll('[data-sr-roul]').forEach(b=>b.disabled=blocked||liveBusy||writeBusy||!wheelReady||!!r.roulette||now%20000>=18000);
-        const last=window.spadeLastSession?.history?.find(x=>x.game?.startsWith('Shared '));
-        put('sr-bets-status',Object.entries(r).map(([k,x])=>k+' '+(x.color||'')+' $'+fmtMoney(x.amount)).join(' · ')||(last?.game?.startsWith('Shared ')?last.game+' · '+last.draw+' · Paid $'+fmtMoney(last.payout):blocked?'Finish your current game before joining.':'No active shared bets.'));
+        const wheelBet=desk('live-wheel-bet'),wheelClosed=now%20000>=18000;
+        const unavailable=blocked||liveBusy||writeBusy||!wheelReady||!!r.roulette||wheelClosed;
+        wheelBet.disabled=unavailable;
+        for(const b of colors.querySelectorAll('button'))b.disabled=!!r.roulette||liveBusy;
+        put('live-wheel-bet',!online?'Offline':!wheelReady?'Syncing…':r.roulette?'Bet placed':wheelClosed?'Bets closed':liveBusy?'Sending…':'Bet on '+(colors.dataset.color==='green'?'zero':colors.dataset.color));
+        const crash=currentView==='crash',mine=r[currentView],last=window.spadeLastSession?.history?.find(x=>x.game===(crash?'Shared Crash':'Shared Roulette'));
+        if(mine&&!crash&&mine.color!==colors.dataset.color)chooseColor(mine.color);
+        if(mine&&getBet()!==mine.amount){desk('bet-input').value=mine.amount.toFixed(2);syncQuote()}
+        put('table-note',mine?'In play · $'+fmtMoney(mine.amount)+(mine.color?' on '+(mine.color==='green'?'zero':mine.color):''):last?'Last bet · $'+fmtMoney(last.bet)+' → $'+fmtMoney(last.payout):'Minimum bet $1');
+        if(crash){
+          const f=!aligned||open?0:Math.min(1,bust?Math.log(Math.max(1,bust))/Math.log(1.18)/13.5:(age-5000)/10000);
+          const x=10+480*f,y=240-221*f*f;
+          desk('flight-trail').setAttribute('d','M10 240 Q'+((x+10)/2)+' 240 '+x+' '+y);
+          desk('flight-tip').setAttribute('cx',x);desk('flight-tip').setAttribute('cy',y);
+          desk('flight-trail').parentElement.style.color=bust?'#ed485b':'#36d999';
+          desk('flight-progress').style.transform='scaleX('+(aligned?(open?age/5000:f):0)+')';
+        }else if(wheelReady)rotateDisc(num,Math.floor(now/20000),wheelClosed);
+
       }
       setInterval(tickSharedRounds,100);
       window.addEventListener('spade-room-clock',tickSharedRounds);
@@ -10561,14 +10818,21 @@ main section:not(.hidden) {
         try{
           if(kind==='crash'&&rounds().crash)await liveRequest('collect',{kind});
           else{
-            const amount=desk(kind==='crash'?'sr-crash-bet':'sr-roul-bet').valueAsNumber;
+            if(!desk('bet-input').reportValidity())return;const amount=getBet();
             if(!(amount>=1))throw Error('Minimum amount is $1.');
             await liveRequest('enter',{kind,num,color,amount})
           }
         }catch(e){toast(e.message,'err')}finally{tickSharedRounds()}
       }
       desk('sr-crash-btn').onclick=()=>liveClick('crash');
-      document.querySelectorAll('[data-sr-roul]').forEach(b=>b.onclick=()=>liveClick('roulette',b.dataset.srRoul));
+      const colors=desk('roulette-controls');
+      function chooseColor(color){
+        colors.dataset.color=color;
+        for(const el of colors.querySelectorAll('[data-sr-roul]'))el.setAttribute('aria-pressed',el.dataset.srRoul===color);
+        if(currentView==='roulette')syncQuote();
+      }
+      colors.querySelectorAll('[data-sr-roul]').forEach(b=>b.onclick=()=>chooseColor(b.dataset.srRoul));
+      desk('live-wheel-bet').onclick=()=>liveClick('roulette',colors.dataset.color);
 
 
       function roomRow(list,title){
@@ -10582,7 +10846,7 @@ main section:not(.hidden) {
           if(op==='settle'&&!confirm('Settle as '+data.result+'?'))return;
           b.disabled=true;
           try{await liveRequest(op,data);await refresh(true)}
-          catch(e){toast(e.message,'err');b.disabled=false}
+          catch(e){toast(e.message,'err');b.disabled=false;if(refresh===loadBattles)await loadBattles(true)}
         };row.append(b)
       }
       async function loadBattles(force=false){
@@ -10593,18 +10857,45 @@ main section:not(.hidden) {
         list.replaceChildren();
         const v=window.spadeLastSession?.live;
         const match=window.spadeLastSession?.history?.find(x=>x.game==='Live battle');
-        if(match)roomRow(list,'Last match vs '+match.draw+' · Paid $'+fmtMoney(match.payout));
-        if(v?.joining)roomAction(roomRow(list,'Pending battle'),'Finish','resolve',{},loadBattles);
-        if(v?.hosting)roomAction(roomRow(list,'Your battle'),'Cancel & refund','cancel',{key:v.hosting},loadBattles);
-        for(const b of room?.battles||[]){
-          if(b.host===state.uid)continue;
-          roomAction(roomRow(list,b.title+' · '+b.host),'Join $'+fmtMoney(b.amount),'join',{key:b.key,amount:b.amount,host:b.host},loadBattles)
+        if(match&&!v?.hosting)roomRow(list,'Last match vs '+match.draw+' · Paid $'+fmtMoney(match.payout));
+        desk('lb-create-btn').disabled=!!(v?.hosting||v?.joining||liveBusy);
+        desk('lb-create-btn').textContent=v?.hosting?'Room open':'Create room';
+        const mine=room?.battles?.find(x=>x.key===v?.hosting);
+        desk('battle-side').textContent=mine?'$'+fmtMoney(mine.amount)+' entry':v?.hosting?'Host':match?(match.payout?'Winner':'You'):'Player 1';
+        desk('battle-other').textContent=v?.hosting?'Open seat':match?match.draw:'Open seat';
+        desk('battle-result').textContent=v?.hosting?'Waiting for player':match?(match.payout?'Opponent':'Winner'):'Player 2';
+
+        const pulls=match&&match.roundId===v?.battlePulls?.roundId&&!v?.hosting&&!v?.joining?v.battlePulls:null;
+        const items=[['Canvas Cap','shield'],['Graphic Tee','shirt'],['Retro Runners','footprints'],['Tech Jacket','zap'],['Limited Hoodie','sparkles'],['Obsidian Watch','watch'],['Gold Reserve','coins'],['Royal Crown','crown']];
+        for(const [id,rank,win] of [['battle-side',pulls?.self,match?.payout>0],['battle-result',pulls?.other,match?.payout===0]]){
+          const label=desk(id),tile=label.parentNode;
+          tile.dataset.won=String(!!pulls&&win);
+          const old=tile.querySelector('.pull');
+          if(!items[rank-1]){old?.remove();continue}
+          if(old?.dataset.round===match.roundId)continue;
+          old?.remove();
+          const item=document.createElement('span'),icon=document.createElement('i');
+          item.className='pull';item.dataset.round=match.roundId;
+          icon.dataset.lucide=items[rank-1][1];item.append(icon,items[rank-1][0]+' · '+rank+'/8');
+          tile.insertBefore(item,label);
+          const shape=lucide.icons[items[rank-1][1].replace(/^./,x=>x.toUpperCase())];if(shape&&lucide.createElement)icon.replaceWith(lucide.createElement(shape));
+          if(!quietMotion.matches)item.animate([{transform:'translateY(-12px)',opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'ease-out'});
         }
-        if(!list.children.length)list.textContent=room?'No open battles yet.':'Room unavailable.'
+        if(v?.joining)roomAction(roomRow(list,'Pending battle'),'Finish','resolve',{},loadBattles);
+        if(v?.hosting)roomAction(roomRow(list,mine?mine.title+' · $'+fmtMoney(mine.amount):'Your battle'),'Cancel & refund','cancel',{key:v.hosting},loadBattles);
+        for(const b of room?.battles||[]){
+          if(b.host===state.uid||b.end<=liveNow())continue;
+          roomAction(roomRow(list,b.title+' · '+b.host+' · '+Math.max(1,Math.ceil((b.end-liveNow())/60000))+' min left'),'Join $'+fmtMoney(b.amount),'join',{key:b.key,amount:b.amount,host:b.host},loadBattles)
+        }
+        if(!list.children.length)list.textContent=room?'No open rooms. Create one or refresh to join another player.':'Room unavailable.'
       }
       desk('lb-create-btn').onclick=async()=>{
-        try{await liveRequest('host',{title:desk('lb-name').value.trim()||state.username+' battle',amount:desk('lb-amt').valueAsNumber});await loadBattles(true)}
+        const amount=desk('lb-amt').valueAsNumber;
+        if(!desk('lb-amt').reportValidity()||!Number.isFinite(amount)||amount<5)return toast('Minimum entry is $5.','info');
+        desk('lb-create-btn').disabled=true;
+        try{await liveRequest('host',{title:desk('lb-name').value.trim()||state.username.slice(0,17)+' battle',amount:desk('lb-amt').valueAsNumber});await loadBattles(true)}
         catch(e){toast(e.message,'err')}
+        finally{desk('lb-create-btn').disabled=!!(window.spadeLastSession?.live?.hosting||window.spadeLastSession?.live?.joining)}
       };
       async function loadProps(force=false){
         const list=desk('lp-list'),room=await window.spadeCommunity(force);
@@ -10621,7 +10912,12 @@ main section:not(.hidden) {
         if(!list.children.length)list.textContent=room?'No open prop markets right now.':'Room unavailable.'
       }
 
-      document.getElementById('lp-refresh-btn')?.addEventListener('click', loadProps);
+      desk('lp-refresh-btn').onclick=()=>loadProps(true);
+      window.addEventListener('room-presence',()=>{
+        if(!signedIn||liveBusy||writeBusy||document.hidden||Date.now()-lastPoll<1500)return;
+        if(currentView==='battles'&&!botTable){lastPoll=Date.now();loadBattles()}
+        else if(currentView==='props'){lastPoll=Date.now();loadProps()}
+      });
 
       // Staff Panel: Create Server Drop Code & Post Prop
       document.getElementById('adm-promo-create-btn')?.addEventListener('click', async () => {
@@ -10648,7 +10944,7 @@ main section:not(.hidden) {
         if(!minutes)return;
         try{await liveRequest('post',{title:title+' ('+a+' / '+b+')',yes:oa,no:ob,minutes})}
         catch(e){return toast(e.message,'err')}
-        toast('Prop market posted to Live Hub!', 'win');
+        toast('Prop market posted to Prop Markets!', 'win');
       });
 
       // Redeem Server Drop Code
@@ -11227,8 +11523,8 @@ main section:not(.hidden) {
         document.getElementById('pf-badges').innerHTML = (state.equipped.badges || []).map(badgeHTML).join('');
       }
 
-      async function fetchRemoteProfile(uname){
-        const c=await window.spadeCommunity();
+      let profileRequest=0;
+      function publicProfile(uname,c){
         const p=c?.people?.find(x=>x.id===uname.toLowerCase()||x.name.toLowerCase()===uname.toLowerCase());
         return p?{...p,username:p.name,uid:p.id,betsCount:p.rounds,winsCount:p.wins,biggestWin:p.biggest,equipped:p.style||{}}:null
       }
@@ -11237,6 +11533,7 @@ main section:not(.hidden) {
         const target = (uname || state.username || '').trim();
         if (!target) return;
         currentTargetName = target;
+        const request=++profileRequest;
         window._activeProfileUser = target;
         const tLow = target.toLowerCase(); const isMe = !!((state.username && tLow === state.username.toLowerCase()) || (state.uid && tLow === String(state.uid).toLowerCase()));
 
@@ -11266,32 +11563,40 @@ main section:not(.hidden) {
           return;
         }
 
-        // Loading state for another player
-        document.getElementById('pf-role').textContent = 'Member';
-        document.getElementById('pf-meta').textContent = 'Loading profile...';
-        document.getElementById('pf-bio').textContent = '';
-        document.getElementById('pf-badges').innerHTML = '';
-        applyTheme(document.getElementById('pf-banner'), 'default');
-        renderAvatarInto(document.getElementById('pf-avatar'), { equipped: {} }, target);
-        renderOverviewStats({},false);
-        desk('pf-stat-bal').textContent='—';
-
-        const hit = await fetchRemoteProfile(target);
-        if (currentTargetName !== target) return;
-        if (!hit) {
+        function paintPublic(hit){
+          currentProfileData = hit;
+          const eq = hit.equipped || {};
+          const hRk = window.getEffectiveRank ? window.getEffectiveRank(hit) : ''; document.getElementById('pf-role').textContent = hRk === 'owner' ? 'Owner · All Perks' : hRk === 'god' ? 'God' : hRk === 'legend' ? 'Legend' : hRk === 'vip' ? 'VIP' : (hit.role === 'staff' ? 'Staff' : 'Member');
+          document.getElementById('pf-meta').textContent = `Level ${hit.level || 1}${hit.crewTag || hit.crew ? ' · [' + (hit.crewTag || hit.crew) + ']' : ''}`;
+          document.getElementById('pf-bio').textContent = hit.bio || '';
+          applyTheme(document.getElementById('pf-banner'), eq.theme || 'default');
+          renderAvatarInto(document.getElementById('pf-avatar'), hit, target);
+          document.getElementById('pf-badges').innerHTML = (Array.isArray(eq.badges) ? eq.badges : []).map(badgeHTML).join('');
+          renderOverviewStats(hit, false);
+        }
+        function clearPublic(){
+          currentProfileData=null;
+          document.getElementById('pf-role').textContent = 'Member';
+          document.getElementById('pf-meta').textContent = 'Loading profile...';
+          document.getElementById('pf-bio').textContent = '';
+          document.getElementById('pf-badges').innerHTML = '';
+          applyTheme(document.getElementById('pf-banner'), 'default');
+          renderAvatarInto(document.getElementById('pf-avatar'), { equipped: {} }, target);
+          renderOverviewStats({},false);
+          desk('pf-stat-bal').textContent='—';
+        }
+        const snapshot=window.spadePublicSnapshot?.();
+        const preview=publicProfile(target,snapshot);
+        if(preview)paintPublic(preview);
+        else clearPublic();
+        const room=await window.spadeCommunity();
+        if(request!==profileRequest||currentTargetName!==target||!signedIn)return;
+        if(preview&&room?.people===snapshot.people)return;
+        const hit=publicProfile(target,room);
+        if(hit){paintPublic(hit);return}
+        if(preview)clearPublic();
           document.getElementById('pf-meta').textContent = 'Profile not found or offline.';
           document.getElementById('pf-games-body').innerHTML = `<tr><td colspan="6" class="px-3 py-6 text-center text-ink-subtle text-xs">Player data unavailable.</td></tr>`;
-          return;
-        }
-        currentProfileData = hit;
-        const eq = hit.equipped || {};
-        const hRk = window.getEffectiveRank ? window.getEffectiveRank(hit) : ''; document.getElementById('pf-role').textContent = hRk === 'owner' ? 'Owner · All Perks' : hRk === 'god' ? 'God' : hRk === 'legend' ? 'Legend' : hRk === 'vip' ? 'VIP' : (hit.role === 'staff' ? 'Staff' : 'Member');
-        document.getElementById('pf-meta').textContent = `Level ${hit.level || 1}${hit.crewTag || hit.crew ? ' · [' + (hit.crewTag || hit.crew) + ']' : ''}`;
-        document.getElementById('pf-bio').textContent = hit.bio || '';
-        applyTheme(document.getElementById('pf-banner'), eq.theme || 'default');
-        renderAvatarInto(document.getElementById('pf-avatar'), hit, target);
-        document.getElementById('pf-badges').innerHTML = (Array.isArray(eq.badges) ? eq.badges : []).map(badgeHTML).join('');
-        renderOverviewStats(hit, false);
       };
 
       // Shared profile route for linked player names
@@ -11462,6 +11767,12 @@ main section:not(.hidden) {
       // Hash routing (#/profile/<username>)
       function checkHashRoute() {
         if (!signedIn || signingOut) return;
+        const live=/^#\/live\/(crash|roulette|battles|props)(\/bots)?$/.exec(location.hash);
+        if(live&&(!live[2]||live[1]==='battles')){
+          if(currentView!==live[1]||botTable!==!!live[2])navigate(live[1],!!live[2],true);
+          return;
+        }
+        if(!location.hash&&tablePages.includes(currentView)){navigate('lobby',false,true);return}
         const m = /^#\/profile\/([^/?#]+)/.exec(location.hash || '');
         if (m) {
           let uname;try{uname=decodeURIComponent(m[1])}catch{return}
@@ -12927,8 +13238,8 @@ main section:not(.hidden) {
       document.getElementById('chat-toggle-btn')?.click();
       setTimeout(() => document.getElementById('ctab-party')?.click(), 60);
     });
-    document.getElementById('party-livehub-btn')?.addEventListener('click', () => {
-      document.getElementById('side-livehub-btn')?.click();
+    document.getElementById('party-battles-btn')?.addEventListener('click', () => {
+      navigate('battles');
     });
     document.getElementById('fr-search-input')?.addEventListener('input', () => {
       const q = (document.getElementById('fr-search-input')?.value || '').trim().toLowerCase();
@@ -13140,6 +13451,11 @@ main section:not(.hidden) {
   // Cached live /api community reader for chat & presence
   let cached=null,at=0,pending=null,cacheUser=null;
   let nextRoomRead=0,failures=0,fullRefresh=false;
+  function roomLifetime(){
+    if(!GAMES.some(game=>game.id===currentView)||state.partyCode||window.spadeLastSession?.offer||
+       ((currentView==='battles'||currentView==='props')&&!botTable)||['chat-rail','rewards-modal'].some(id=>!desk(id)?.classList.contains('hidden')))return 10000;
+    return 26000;
+  }
   function mergeRoom(next,prev){
     if(!next.tags)return next;
     for(const k of ['photos','people','chat','party','bets','markets']){
@@ -13152,6 +13468,7 @@ main section:not(.hidden) {
       next.people=next.people.map(p=>({...p,pfp:next.photos[p.id]||''}));
     return next
   }
+  window.spadePublicSnapshot=()=>signedIn&&cacheUser===state.uid&&Date.now()-at<30000?cached:null;
   window.spadeCommunity=async function(force=false){
     if(!signedIn)return null;
     if(document.hidden&&!force)return cacheUser===state.uid?cached:null;
@@ -13164,7 +13481,7 @@ main section:not(.hidden) {
       if(pending)return pending
     }
     if(!navigator.onLine||Date.now()<nextRoomRead)return cached;
-    if(!force&&cached&&Date.now()-at<10000)return cached;
+    if(!force&&cached&&Date.now()-at<roomLifetime())return cached;
     const wait=roomDelay();
     if(wait){
       if(!refresh)refresh=setTimeout(()=>{refresh=null;at=0;fbSync()},wait+70);
@@ -13190,8 +13507,15 @@ main section:not(.hidden) {
   window.addEventListener('online',()=>{nextRoomRead=0;at=0;clearTimeout(refresh);refresh=null;queueMicrotask(fbSync)});
   window.addEventListener('spade-party-changed',()=>{cached=null;fullRefresh=true;at=0});
   window.addEventListener('spade-room-refresh',()=>{
-   if(refresh)return;
-   refresh=setTimeout(()=>{refresh=null;at=0;fbSync()},Math.max(200,at+8000-Date.now()))
+    if(refresh||!signedIn||signingOut)return;
+    const owner=state.uid;
+    refresh=setTimeout(async()=>{
+      if(pending)await pending;
+      refresh=null;
+      if(owner!==state.uid||!signedIn||signingOut)return;
+      at=0;
+      if(!document.hidden)await syncRoom();
+    },Math.max(200,at+8000-Date.now()))
   });
 
   // Compact Worker Actions panel (Rakeback, 2FA, Promo, Tip, Owner Admin) matching exact original UI theme
@@ -13282,7 +13606,7 @@ main section:not(.hidden) {
     const _sess = window.spadeLastSession || {};
     cssBtn.textContent = (_sess.role === 'owner' || _sess.role === 'staff') ? '2FA / Tools' : 'Tools';
     cssBtn.classList.remove('hidden');
-    window.spadeCommunity(true);
+
   });
 
   document.getElementById('wt-rakeback').addEventListener('click', async () => {
