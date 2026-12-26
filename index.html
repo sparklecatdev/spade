@@ -2304,6 +2304,7 @@ main section:not(.hidden) {
                     <input id="live-tip-amt" type="number" min="0.01" step="0.01" placeholder="10.00" class="flex-1 bg-obsidian-950 border border-obsidian-600 focus:border-win rounded-md px-2.5 py-2 font-bold text-white tabular focus:outline-none" />
                     <button id="live-tip-send-btn" type="button" class="btn-cashout px-5 py-2 rounded-md font-extrabold shrink-0">Send Tip</button>
                   </div>
+                  <div id="tip-inbox" class="space-y-2"></div>
                   <div class="grid grid-cols-5 gap-1 mt-2">
                     <button type="button" data-tipq="5" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win text-[11px] font-bold text-ink-muted hover:text-white transition">$5</button>
                     <button type="button" data-tipq="10" class="py-1 rounded bg-obsidian-950 border border-obsidian-600 hover:border-win text-[11px] font-bold text-ink-muted hover:text-white transition">$10</button>
@@ -2352,7 +2353,7 @@ main section:not(.hidden) {
               <div id="party-invites-box" class="hidden space-y-1.5"></div>
               <div class="flex flex-wrap gap-1.5">
                 <button id="party-create-btn" type="button" class="btn-cashout px-3 py-1.5 rounded font-bold shrink-0">Create</button>
-                <input id="party-join-input" type="text" maxlength="6" placeholder="Party code..." class="flex-1 min-w-[90px] bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 font-mono uppercase text-white" />
+                <input id="party-join-input" type="text" maxlength="12" placeholder="Party code..." class="flex-1 min-w-[90px] bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 font-mono uppercase text-white" />
                 <button id="party-join-btn" type="button" class="btn-secondary px-3 py-1.5 rounded font-bold shrink-0">Join</button>
                 <button id="party-copy-btn" type="button" class="hidden btn-secondary px-2.5 py-1.5 rounded font-bold shrink-0">Copy</button>
                 <button id="party-chat-btn" type="button" class="hidden btn-secondary px-2.5 py-1.5 rounded font-bold text-sky-400 shrink-0">Chat</button>
@@ -7305,7 +7306,7 @@ main section:not(.hidden) {
       const play=roundUI;if(!play)return;
       endWait();clearTimeout(play.timer);roundUI=null;
       desk('game-stage').removeAttribute('aria-busy');document.body.classList.remove('in-play');
-      pendingLabel(recovery?'Checking last play…':'');drawBalance();
+      pendingLabel(recovery!=null?'Checking last play…':'');drawBalance();
       if(!success){stopQueuedSpins();stopAutobet();return}
       if(play.auto&&abActive){
         const r=play.answer?.result;
@@ -7319,6 +7320,7 @@ main section:not(.hidden) {
     }
     function socketPlay(ws,body){
       return new Promise((resolve,reject)=>{
+        if(wire||ws.readyState!==1)return reject(Error('Connection changed'));
         const id=++seq;
         const done=(fn,data)=>{if(wire?.id!==id)return;clearTimeout(wire.timer);wire=null;fn(data)};
         wire={ws,id,fail:e=>done(reject,e),ok:d=>done(resolve,d),
@@ -7345,24 +7347,24 @@ main section:not(.hidden) {
       delete out.delta;return out
     }
     async function reconcile(){
-      if(recovery==null||reconnecting||!signedIn)return;
+      if(recovery==null||reconnecting||!signedIn||!navigator.onLine||document.hidden)return;
       reconnecting=true;
       const base=recovery;
       try{
         const s=await workerRequest((protocol||window.spadeLastSession?.playProtocol===1)?'reconcile':'me',{base,pendingId});
         if(s.uid!==state.uid||!Number.isSafeInteger(s.version)||s.version<=base)throw Error('Waiting for confirmation');
-        recovery=null;remember(null);pendingLabel('');
+        if(recovery!==base)return;
         workerVersion=Math.max(workerVersion,s.version);applyWorkerState(s);
+        recovery=null;remember(null);pendingLabel('');reconcileMisses=0;
         const game={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo','Mines':'mines','Tower':'tower','Pump':'pump','Chicken Cross':'chicken'}[s.hand?.game];
         if(game&&GAMES.some(g=>g.id===currentView))navigate(game);
         else if(['videopoker','blackjack','hilo','tower','mines','pump','chicken'].includes(currentView))navigate(currentView);
         toast(game?'Hand restored.':s.confirmed?'Last play confirmed. Balance updated.':'Balance refreshed. Check My Bets for the last result.','info');
       }catch(e){
         if(e.status===401){workerStopWS();location.reload();return}
-        pendingLabel('Reconnecting…');setTimeout(reconcile,4000)
+        if(recovery!=null){pendingLabel('Reconnecting…');clearTimeout(recheck);recheck=setTimeout(reconcile,Math.min(12000,750*2**Math.min(4,reconcileMisses++)))}
       }finally{reconnecting=false}
     }
-    window.addEventListener('online',()=>{if(signedIn&&!document.hidden){reconcile();if(!workerWs||workerWs.readyState>1)workerStartWS()}});
     window.addEventListener('spade-login',()=>{
       queueMicrotask(()=>{
         desk('fast-spin').checked=!!state.turboMode;
@@ -7392,6 +7394,8 @@ main section:not(.hidden) {
       const game=action==='bet'||action==='move';
       const live=action==='live'&&['enter','collect'].includes(data.op);
       const baseVersion=workerVersion,started=performance.now();
+      if(!navigator.onLine)throw Object.assign(Error('Offline. Reconnect to continue.'),{status:0});
+      if(!readOnly&&!auth&&recovery!=null)throw Error('Confirming your previous play. Please wait.');
       if(!readOnly&&(writeBusy||((game||live)&&recovery!=null)||(game&&roundUI)))throw Error('Please wait for the last play.');
       if(!readOnly)writeBusy=true;
       try{
@@ -7407,7 +7411,7 @@ main section:not(.hidden) {
           const compact=base?.version===workerVersion?1:0;
           const packet={...data,compact,action,version:workerVersion};
           const ws=playSocket;
-          const raw=ws&&ws.readyState===1?await socketPlay(ws,packet):await workerRequest(action,packet,12000);
+          const raw=socketReady(ws)?await socketPlay(ws,packet):await workerRequest(action,packet,12000);
           if(raw?.playId&&raw.playId!==pendingId)throw Error('Checking response');
           measurePlay(raw,started,ws?.readyState===1?'socket':'https');
           s=fullPlay(base,raw);remember(null);endWait();pendingLabel('');
@@ -7415,7 +7419,7 @@ main section:not(.hidden) {
           roundUI.timer=setTimeout(()=>{if(roundUI?.answer===s){stopAutobet();window.spadeApplyServer(s)}},9000)
         }else if(live){
           remember(baseVersion);
-          const viaSocket=data.op==='collect'&&data.kind==='crash'&&playSocket?.readyState===1;
+          const viaSocket=data.op==='collect'&&data.kind==='crash'&&socketReady(playSocket);
           s=viaSocket?
             await socketPlay(playSocket,{...data,action,version:baseVersion}):await workerRequest(action,data,timeout);
           if(s?.uid!==state.uid||!(s.version>baseVersion))throw Error('Checking room');
@@ -7424,22 +7428,23 @@ main section:not(.hidden) {
         }else s=await workerRequest(action,data,timeout);
         if(auth){tabKey=s.tabCredential||'';delete s.tabCredential;appliedVersion=-1;workerVersion=s.version||0}
         if(action==='logout')tabKey='';
-        if(s.uid&&Number.isFinite(s.version))workerVersion=Math.max(workerVersion,s.version);
-        if(s.uid&&signedIn&&s.version>=workerVersion&&s.version>=appliedVersion)window.spadeLastSession=s;
+        if(signedIn&&!auth&&s.uid&&s.uid!==state.uid)throw Error('Session changed. Reload to sign in.');
+        if(s.uid&&Number.isSafeInteger(s.version))workerVersion=Math.max(workerVersion,s.version);
+        if(s.uid&&signedIn&&Number.isSafeInteger(s.version)&&s.version>=workerVersion&&s.version>=appliedVersion)window.spadeLastSession=s;
         return s
       }catch(e){
         if(game&&roundUI){
-          const uncertain=!e.status||e.status>=500||e.status===409;
+          const uncertain=!e.status||e.status===408||e.status>=500||e.status===409;
           if(uncertain)recovery=roundUI.base;else remember(null);
           finishPlay(false);
           if(uncertain){reconcile();throw Error('Checking last play. No automatic retry.')}
         }
         if(live){
-          if(!e.status||e.status>=500||e.status===409){recovery=baseVersion;pendingLabel('Checking live play…');reconcile();throw Error('Checking live play. No automatic retry.')}
+          if(!e.status||e.status===408||e.status>=500||e.status===409){recovery=baseVersion;pendingLabel('Checking live play…');reconcile();throw Error('Checking live play. No automatic retry.')}
           remember(null)
         }
-        if(!game&&!readOnly&&!auth&&action!=='logout'&&(e.status===409||e.name==='AbortError'||e instanceof TypeError)){
-          try{const s=await workerRequest('me',{});workerVersion=Math.max(workerVersion,s.version);applyWorkerState(s)}catch{}
+        if(!game&&!readOnly&&!auth&&action!=='logout'&&(!e.status||e.status>=500||e.status===408||e.status===409||e.name==='AbortError'||e instanceof TypeError)){
+          try{const s=await workerRequest('me',{});applyWorkerState(s)}catch{}
         }
         if(e.status===401&&signedIn&&!auth){workerStopWS();tabKey='';location.reload()}
         throw e
@@ -7460,7 +7465,40 @@ main section:not(.hidden) {
         applyWorkerState(s);sfx.win();refresh?.();toast('Reward claimed.','win')
       }catch(e){toast(e.message,'err')}
     }
-    async function workerRequest(action, data = {}, timeout = 12000) {
+
+    const pendingReads=new Map();
+    async function workerRequest(action,data={},timeout=12000){
+      const safe=['session','me','clock','community','directory'].includes(action);
+      if(!safe)return oneRequest(action,data,timeout);
+      const id=state?.uid, key=JSON.stringify([id,action,workerVersion,data]);
+      if(pendingReads.has(key))return pendingReads.get(key);
+      const task=(async()=>{
+        for(let attempt=0;;attempt++){
+          try{return await oneRequest(action,data,Math.min(timeout,action==='clock'?3200:8500))}
+          catch(e){
+            if(attempt||!navigator.onLine||document.hidden||signingOut||id!==state?.uid||
+               (e.status&&![408,502,503,504].includes(e.status)))throw e;
+            await new Promise(resolve=>setTimeout(resolve,220+Math.random()*200));
+            if(!navigator.onLine||document.hidden||signingOut||id!==state?.uid)throw e
+          }
+        }
+      })();
+      pendingReads.set(key,task);
+      try{return await task}finally{pendingReads.delete(key)}
+    }
+
+    const communityReads=[];
+    function roomDelay(){
+      const now=performance.now();
+      while(communityReads.length&&now-communityReads[0]>=60500)communityReads.shift();
+      return communityReads.length>=8?Math.max(1,Math.ceil(60500+communityReads[0]-now)):0
+    }
+    async function oneRequest(action, data = {}, timeout = 12000) {
+      if(action==='community'){
+        const wait=roomDelay();
+        if(wait)throw Object.assign(Error('Room refresh scheduled.'),{status:429,wait});
+        communityReads.push(performance.now())
+      }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeout);
       try {
@@ -7475,20 +7513,54 @@ main section:not(.hidden) {
         let s = {};
         try { s = await r.json(); } catch (_) {}
         if (!r.ok) {
-          const err = new Error(s.error || ('HTTP ' + r.status));
+          const err = new Error(s?.error || ('HTTP ' + r.status));
           err.status = r.status;
           err.data = s;
           throw err;
         }
 
-        if(!s||typeof s!=='object'||!Object.keys(s).length&&action!=='logout')throw Error('Invalid server response');
+        if(Array.isArray(s)||!s||typeof s!=='object'||!Object.keys(s).length&&action!=='logout')throw Error('Invalid server response');
         return s;
+       } catch(e){
+        if(e.name==='AbortError'||e instanceof TypeError){
+          throw Object.assign(Error(navigator.onLine?'Connection interrupted. Check the latest account activity.':'Offline. Reconnect to continue.'),{status:0})
+        }
+        throw e
       } finally { clearTimeout(timer); }
     }
     window.spadeApi = workerCall;
-    document.addEventListener('visibilitychange',()=>{if(!signedIn)return;if(document.hidden){workerStopWS();}else{workerStartWS();reconcile();fbSync();workerCall('me').then(applyWorkerState).catch(()=>{})}});
+    let opening=0,hideTimer,handshake,heartbeat,wsFailures=0,recheck,reconcileMisses=0,lastPacket=0;
+    const socketReady=ws=>!!ws&&ws.readyState===1&&performance.now()-lastPacket<33000;
+    function scheduleSocket(delay){
+      if(workerWsClosed||!signedIn||signingOut||!navigator.onLine||document.hidden)return;
+      clearTimeout(workerWsRetry);
+      const ms=delay||Math.min(30000,950*2**Math.min(wsFailures++,5));
+      workerWsRetry=setTimeout(workerStartWS,ms+Math.random()*450)
+    }
+    function resumeRoom(){
+      clearTimeout(hideTimer);
+      if(!signedIn||signingOut||document.hidden||!navigator.onLine)return;
+      if(workerWs?.readyState===1&&!socketReady(workerWs))workerStopWS();
+      workerStartWS();fbSync();
+      if(recovery!=null)reconcile();
+      else if(!writeBusy&&!roundUI)workerCall('me').then(applyWorkerState).catch(()=>{})
+    }
+    window.addEventListener('offline',()=>{
+      if(!signedIn)return;
+      workerStopWS();stopAutobet();stopQueuedSpins();setFbStatus(false,'Offline');
+      if(recovery!=null)pendingLabel('Offline · checking when connected')
+    });
+    window.addEventListener('online',resumeRoom);
+    window.addEventListener('pageshow',e=>{if(e.persisted)resumeRoom()});
+    window.addEventListener('pagehide',()=>workerStopWS());
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden)return resumeRoom();
+      clearTimeout(hideTimer);
+      hideTimer=setTimeout(()=>{if(document.hidden)workerStopWS()},3500)
+    });
 
     function workerStopWS() {
+      opening=0;clearTimeout(handshake);clearTimeout(heartbeat);clearTimeout(hideTimer);
       if(workerWs)brokenSocket(workerWs);
       wsEpoch++;workerWsClosed = true;
       if (workerWsPing) { clearInterval(workerWsPing); workerWsPing = null; }
@@ -7496,28 +7568,41 @@ main section:not(.hidden) {
       if (workerWs) { try { workerWs.close(1000, 'Done'); } catch (_) {} workerWs = null; }
     }
     async function workerStartWS() {
-      if (!signedIn) return;
+      if(!signedIn||signingOut||!navigator.onLine||document.hidden||opening||workerWs?.readyState<=1)return;
       workerStopWS();
-      workerWsClosed = false;const epoch=wsEpoch;
+      workerWsClosed=false;const epoch=wsEpoch;opening=epoch;
       try {
-        const { ticket,play } = await workerCall('roomPass', {});
-        if (!ticket || workerWsClosed||epoch!==wsEpoch) return;protocol=play===1;if(recovery!=null)reconcile();
+        const { ticket,play } = await workerCall('roomPass', {},6500);
+        if(!ticket)throw Error("Room ticket missing");if ( workerWsClosed||epoch!==wsEpoch) return;protocol=play===1;if(recovery!=null)reconcile();
         const proto=serviceOrigin.replace(/^http/,'ws');
         let pingAt=0;
         const ws = new WebSocket(`${proto}/room`, [`spade-${ticket}`]);
         workerWs = ws;
+        handshake=setTimeout(()=>{
+          if(workerWs===ws&&ws.readyState===0){
+            workerStopWS();workerWsClosed=false;scheduleSocket()
+          }
+        },7000);
         ws.addEventListener('open', () => {if(workerWs!==ws||epoch!==wsEpoch)return;
+          clearTimeout(handshake);lastPacket=performance.now();
           if(play===1)playSocket=ws;setFbStatus(true, `Live · ${fbRoom}`);
           workerWsPing = setInterval(() => {
-            if (ws.readyState === WebSocket.OPEN) { try { if(pingAt){ws.close(4000,'Heartbeat');return}pingAt=performance.now();ws.send('ping'); } catch (_) {} }
-          }, 25000);
+            if(ws.readyState!==1||workerWs!==ws)return;
+            try{
+              pingAt=performance.now();ws.send('ping');
+              heartbeat=setTimeout(()=>{
+                if(workerWs===ws&&pingAt){workerStopWS();workerWsClosed=false;scheduleSocket()}
+              },6500)
+            }catch{workerStopWS();workerWsClosed=false;scheduleSocket()}
+          },20000);
         });
         ws.addEventListener('message', ev => {if(workerWs!==ws||epoch!==wsEpoch)return;
-          if (ev.data === 'pong') return;
+          lastPacket=performance.now();
+          if(ev.data==='pong'){pingAt=0;clearTimeout(heartbeat);wsFailures=0;return}
           let msg = null;
           try { msg = JSON.parse(ev.data); } catch (_) { return; }
           if (!msg || typeof msg !== 'object') return;
-          if(msg.type==='play'){receivePlay(ws,msg);return}if(msg.type==='pong'){if(pingAt&&msg.now)window.spadeLag=Math.min(350,(performance.now()-pingAt)/2);pingAt=0;return}
+          if(msg.type==='play'){receivePlay(ws,msg);return}if(msg.type==='pong'){clearTimeout(heartbeat);wsFailures=0;if(pingAt&&msg.now)window.spadeLag=Math.min(350,(performance.now()-pingAt)/2);pingAt=0;return}
           if (msg.type === 'clock') {
             window.dispatchEvent(new CustomEvent('spade-room-clock', { detail: msg }));
           } else if (msg.type === 'refresh') {
@@ -7528,22 +7613,29 @@ main section:not(.hidden) {
         });
         ws.addEventListener('close', () => {if(workerWs!==ws||epoch!==wsEpoch)return;
           brokenSocket(ws);
+          clearTimeout(handshake);clearTimeout(heartbeat);
           if (workerWsPing) { clearInterval(workerWsPing); workerWsPing = null; }
           workerWs = null;
-          if (!workerWsClosed && signedIn&&epoch===wsEpoch) {
-            workerWsRetry = setTimeout(workerStartWS, 2000+Math.random()*800);
-          }
+          scheduleSocket();
         });
-      } catch (_) {
-        if (!workerWsClosed && signedIn&&epoch===wsEpoch) {
-          workerWsRetry = setTimeout(workerStartWS, 15000);
-        }
-      }
+      }catch(e){
+        if(epoch===wsEpoch)scheduleSocket(e.status===429?60000:e.status===503?30000:0)
+      }finally{if(opening===epoch)opening=0}
     }
 
     let renderedBag;
+    function questSnapshot(input){
+      const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+      const period=(v,key)=>{
+        const p=obj(v);
+        return {wager:0,bets:0,[key]:0,...p,claimed:{...obj(p.claimed)}}
+      };
+      const q=obj(input);
+      return {day:q.day,week:q.week,daily:period(q.daily,'hit5x'),weekly:period(q.weekly,'hit20x')}
+    }
     function applyWorkerState(s) {
-      if (!s || !s.uid||s.version<workerVersion||s.version<appliedVersion) return;
+      if (!s || !s.uid||!Number.isSafeInteger(s.version)||(signedIn&&s.uid!==state.uid)||s.version<workerVersion||s.version<appliedVersion) return;
+      workerVersion=Math.max(workerVersion,s.version);
       appliedVersion=s.version;
       if(s.profile){state.bio=s.profile.bio||'';state.pfp=s.profile.pfp||''}
       if(Array.isArray(s.bag)&&s.bag!==renderedBag){renderedBag=s.bag;state.inventory=s.bag.map((x,i)=>{
@@ -7574,7 +7666,15 @@ main section:not(.hidden) {
       if (Array.isArray(s.ownedTitles)) state.ownedTitles = s.ownedTitles;
       if (typeof s.activeTitle === 'string') state.activeTitle = s.activeTitle;
       if (s.rankChallengeClaims && typeof s.rankChallengeClaims === 'object') state.rankChallengeClaims = s.rankChallengeClaims;
-      if (s.quests && typeof s.quests === 'object') state.quests = s.quests;
+      if (s.quests && typeof s.quests === 'object') state.quests = questSnapshot(s.quests);
+      if(typeof s.party==='string'&&s.party!==state.partyCode){
+        state.partyCode=s.party;
+        window.dispatchEvent(new Event('spade-party-changed'));
+        for(const user of window.roomPlayers||[])user.party='';
+        chatMsgs.splice(0,chatMsgs.length,...chatMsgs.filter(x=>!x.party));
+        if(!s.party&&activeChatTab==='party')desk('ctab-room')?.click();
+        window.syncPartyUI?.();renderChat()
+      }
       if (typeof s.dailyAt === 'number') state.lastDailyAt = Math.max(0, s.dailyAt - 86400000);
       if (typeof s.hourlyAt === 'number') state.lastHourlyAt = Math.max(0, s.hourlyAt - 3600000);
       if (typeof s.personalMaxBet === 'number') state.personalMaxBet = s.personalMaxBet;
@@ -7742,24 +7842,10 @@ main section:not(.hidden) {
     }
     async function fbSendChat(user, text, sys = false, party = "", meta = null) {
       if (!signedIn || !fbConnected || !fbRoom) return;
-      const body = {
-        user, text, sys, party, ts: Date.now(),
-        ...(sys ? {} : {
-          lvl: state.level || 1,
-          uid:state.uid,emblem:state.emblem||'',frame:state.equipped?.frame||'none',
-          rank:(window.getEffectiveRank ? window.getEffectiveRank(state) : (state.uid === OWNER_USERNAME ? 'owner' : (state.rank || ''))),
-          badges: Array.isArray(state.equipped?.badges) ? state.equipped.badges.slice(0, 3) : [],
-        }),
-        ...(meta ? { meta } : {})
-      };
-      try {
-        await fbFetch(`${fbBase()}/chat.json`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
-      } catch (_) { toast('Message could not be sent.', 'err'); return false; }
-      return true;
+      try{
+        await workerCall('chat',party?{text,party}:{text});
+        window.dispatchEvent(new Event('spade-room-refresh'));return true
+      }catch(e){toast(e.message,'err');return false}
     }
 
     async function fbSync() {
@@ -7768,15 +7854,15 @@ main section:not(.hidden) {
       try { await syncRoom(); } finally { syncing = false; }
     }
     let previousRoom;
-    async function syncRoom(){
+    async function syncRoom(force=false){
       if(!fbConnected||document.hidden||!window.spadeCommunity)return;
-      const c=await window.spadeCommunity();
+      const c=await window.spadeCommunity(force);
       if(!c||!signedIn)return;
       if(previousRoom===c)return;
       const changedChat=previousRoom?.chat!==c.chat||previousRoom?.party!==c.party||previousRoom?.people!==c.people;
       const changedBets=previousRoom?.bets!==c.bets;
       previousRoom=c;
-      window.roomPlayers=(c.people||[]).map(p=>({...p,photoVersion:c.tags?.photos,uid:p.id,lvl:p.level,ts:p.online?Date.now():0,frame:p.style?.frame,badges:p.style?.badges||[]}));
+      window.roomPlayers=(c.people||[]).map(p=>({...p,photoVersion:c.tags?.photos,uid:p.id,pnl:p.profit,party:c.members?.includes(p.id)?state.partyCode:"",lvl:p.level,ts:p.online?Date.now():0,frame:p.style?.frame,badges:p.style?.badges||[]}));
       const recent=new Map();
       for(const x of c.bets||[]){if(!recent.has(x.id))recent.set(x.id,[]);recent.get(x.id).push(x)}
       for(const p of window.roomPlayers)p.recentBets=recent.get(p.uid)||[];
@@ -7789,6 +7875,11 @@ main section:not(.hidden) {
       if(changedBets&&['all','high'].includes(activeHistoryTab))renderHistory();
       window.dispatchEvent(new Event('room-presence'));
       if(currentView==='friends')window.dispatchEvent(new Event('spade-roster'));
+      const listed=window.spadeLastSession?.offer;
+      if(listed&&!writeBusy&&!roundUI&&state.uid){
+        const mine=c.people?.find(p=>p.id===state.uid);
+        if(mine&&mine.online)await window.refreshTradeAccount?.(listed.key,force)
+      }
       if(currentView==='race')renderRaceView();
     }
     function fbDisconnect() {
@@ -7862,7 +7953,7 @@ main section:not(.hidden) {
                   </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" data-fr-inv="${safeName}" class="px-2 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 font-bold text-[11px] transition">Invite</button>
+                  <button type="button" data-fr-inv="${safeName}" class="px-2 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 font-bold text-[11px] transition">Copy invite</button>
                   <button type="button" data-fr-tip="${safeName}" class="px-2.5 py-1 rounded bg-win/15 hover:bg-win/25 text-win font-bold text-[11px] transition">Tip</button>
                   <button type="button" data-fr-rm="${f._idx}" class="px-2 py-1 rounded bg-obsidian-800 hover:bg-crimson/20 text-ink-subtle hover:text-crimson font-bold text-[11px] transition">Remove</button>
                 </div>
@@ -7871,20 +7962,9 @@ main section:not(.hidden) {
           rEl.querySelectorAll('[data-fr-prof]').forEach(b => b.addEventListener('click', () => window.openPlayerProfile(b.dataset.frProf)));
           rEl.querySelectorAll('[data-fr-tip]').forEach(b => b.addEventListener('click', () => window.openQuickTip?.(b.dataset.frTip)));
           rEl.querySelectorAll('[data-fr-inv]').forEach(b => b.addEventListener('click', async () => {
-            if (!state.partyCode) {
-              state.partyCode = Math.random().toString(36).slice(2, 6).toUpperCase();
-              saveState(); window.syncPartyUI?.(); fbPushProfile?.();
-            }
-            const toUid = String(b.dataset.frInv || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
-            if (fbConnected && toUid) {
-              try {
-                await fbFetch(`${fbBase()}/partyInvites/${encodeURIComponent(toUid)}/${encodeURIComponent(state.uid)}.json`, {
-                  method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ from: state.username, code: state.partyCode, ts: Date.now() })
-                });
-                toast(`Invited ${b.dataset.frInv} to Party ${state.partyCode}!`, 'win');
-              } catch (_) { toast('Could not send invite.', 'err'); }
-            }
+            if(!state.partyCode)await window.changeParty({create:true});
+            if(state.partyCode)desk('party-copy-btn').click()
+
           }));
           rEl.querySelectorAll('[data-fr-rm]').forEach(b => b.addEventListener('click', async () => {
             const idx = +b.dataset.frRm;
@@ -7898,14 +7978,7 @@ main section:not(.hidden) {
             });
             if (!ok) return;
             const rmUid = String(target.uid || target.name || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
-            state.friends.splice(idx, 1);
-            if (fbConnected && state.uid && rmUid) {
-              fbFetch(`${fbBase()}/friends/${encodeURIComponent(state.uid)}/${encodeURIComponent(rmUid)}.json`, { method: 'DELETE' }).catch(() => {});
-              fbFetch(`${fbBase()}/friends/${encodeURIComponent(rmUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
-            }
-            saveState(); updateBalanceUI(); renderFriendsView();
-            if (typeof window.refreshSocialSuite === 'function') window.refreshSocialSuite();
-            toast(`Removed ${target.name}`, 'info');
+            await window.changeFollow(rmUid,false);
           }));
         }
       }
@@ -8372,13 +8445,21 @@ main section:not(.hidden) {
         toast('Sent $'+fmtMoney(amt)+' to '+name+'.','win');
 
         return true;
-      }catch(_){toast('Could not confirm the recipient.','err');return false;}
+      }catch(e){toast(e.message||'Tip not confirmed. Check your balance before trying again.','err');return false;}
       finally{tipBusy=false;desk('live-tip-send-btn').disabled=false;}
     }
 
     let rewardTimer,dropEnd=0,prevBalFlash=null;
-    function rescueReady(){return false}
-    function dropReady(){return false}
+    function rescueOffer(){
+      const list=window.spadeLastSession?.bonuses;
+      return Array.isArray(list)?list.find(x=>x?.id==='rescue'):null
+    }
+    function rescueReady(){const x=rescueOffer();return !!x?.ready&&x.reward>0}
+    let collectedFlash;
+    function flashOffer(){
+      return previousRoom?.events?.find(x=>x.name==='autoEvent'&&x.id!==collectedFlash&&x.expires>Date.now())
+    }
+    function dropReady(){return !!flashOffer()}
     function refreshRewardCount(){clearTimeout(rewardTimer);rewardTimer=setTimeout(()=>window.dispatchEvent(new Event('reward-change')),80)}
 
     function initGlobal() {
@@ -8596,6 +8677,7 @@ main section:not(.hidden) {
         try {
           await window.spadeApi('chat', party ? { text: txt, party } : { text: txt });
           message.pending = false;
+          window.dispatchEvent(new Event('spade-room-refresh'));
           renderChat();
         } catch (err) {
           const index = chatMsgs.indexOf(message);
@@ -8611,9 +8693,7 @@ main section:not(.hidden) {
         const last = state.history[0];
         if (!last) { toast('No bet to share yet', 'info'); return; }
         const shareTxt = `${state.username} hit ${fmtMult(last.mult)} on ${last.game} ($${fmtMoney(last.payout)})`;
-        chatMsgs.push({ user: state.username, text: shareTxt, sys:true, pending:true, party:activeChatTab==='party'?state.partyCode:'' });
-        renderChat();
-        if (fbConnected) fbSendChat(state.username, shareTxt,true,activeChatTab==="party"?state.partyCode:"");
+        fbSendChat(state.username,shareTxt,false,activeChatTab==='party'?state.partyCode:'');
       });
 
       // Auto-bet mode buttons
@@ -8743,25 +8823,22 @@ main section:not(.hidden) {
         }).join('');
       }
       window.syncPartyUI = syncPartyUI;
-      document.getElementById('party-create-btn')?.addEventListener('click', () => {
-        const code = Math.random().toString(36).slice(2, 6).toUpperCase();
-        state.partyCode = code; saveState(); syncPartyUI();
-        renderChat(); fbPushProfile();
-        toast(`Created Party ${code}! Share code with friends.`, 'win');
-      });
-      document.getElementById('party-join-btn')?.addEventListener('click', () => {
-        const code = (document.getElementById('party-join-input').value || '').trim().toUpperCase();
-        if (!/^[A-Z0-9]{4}$/.test(code)) return toast('Enter the four-character party code.', 'err');
-        state.partyCode = code; saveState(); syncPartyUI();
-        renderChat(); fbPushProfile();
-        document.getElementById('party-join-input').value = '';
-        toast(`Joined Party ${code}!`, 'win');
-      });
-      document.getElementById('party-leave-btn')?.addEventListener('click', () => {
-        state.partyCode = ''; saveState(); syncPartyUI();
-        renderChat(); fbPushProfile();
-        toast('Left party.', 'info');
-      });
+      window.changeParty=async data=>{
+        try{
+          const s=await workerCall('party',data);
+          applyWorkerState(s);
+          desk('party-join-input').value='';
+          await syncRoom(true);syncPartyUI();
+          toast(s.party?'Party '+s.party:'Left party.','info')
+        }catch(e){toast(e.message,'err')}
+      };
+      desk('party-create-btn').onclick=()=>window.changeParty({create:true});
+      desk('party-join-btn').onclick=()=>{
+        const party=desk('party-join-input').value.trim().toUpperCase();
+        if(!/^[A-Z0-9]{4,12}$/.test(party))return toast('Enter a valid party code.','err');
+        window.changeParty({party})
+      };
+      desk('party-leave-btn').onclick=()=>window.changeParty({party:''});
       syncPartyUI();
 
       let lastReviewedUser = null;
@@ -9020,10 +9097,7 @@ main section:not(.hidden) {
           if (!Array.isArray(state[key])) state[key] = [];
         }
         state.customCases = state.customCases.map(priceCustomCase).filter(Boolean);
-        if (state.quests?.daily && state.quests?.weekly) {
-          state.quests.daily.claimed ||= {};
-          state.quests.weekly.claimed ||= {};
-        } else delete state.quests;
+        state.quests=questSnapshot(u.quests);
         state.seedId ||= Date.now();
         state.uid = u.uid;
         state.isAdmin = !!isOwner;
@@ -9216,11 +9290,8 @@ main section:not(.hidden) {
         const maintenance = !!document.getElementById('adm-maint-chk').checked;
         const maxBet = Math.max(0, parseFloat(document.getElementById('adm-maxbet-input').value) || 0);
         try {
-        await fbFetch(`${fbBase()}/meta/settings.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({maintenance,maxBet})
-        });
-        } catch { toast('Room settings could not be saved.', 'err'); return; }
+          applyWorkerState(await workerCall('configure',{maintenance,cap:maxBet}));
+        }catch(e){toast(e.message,'err');return}
         roomSettings = {maintenance, maxBet};
         window.logStaffAction(`Settings: maintenance=${maintenance}, maxBet=${maxBet}`);
         toast('Room settings saved!', 'win');
@@ -9274,6 +9345,15 @@ main section:not(.hidden) {
         }
       }
       window.addEventListener('spade-roster',populateTradeSelects);
+      window.addEventListener('spade-friends',populateTradeSelects);
+      let checkedAt=0;
+      window.refreshTradeAccount=async (key,force)=>{
+        if((!force&&Date.now()-checkedAt<15000)||document.hidden)return;
+        checkedAt=Date.now();
+        try{const s=await workerCall('me');
+          if(window.spadeLastSession?.offer?.key!==key){applyWorkerState(s);populateTradeSelects();renderTransfers()}
+        }catch{}
+      };
       document.getElementById('trade-send-btn')?.addEventListener('click', async () => {
         if (!fbConnected) { toast('Connect to live room first', 'err'); return; }
         const iVal = document.getElementById('trade-item-sel').value;
@@ -9283,65 +9363,40 @@ main section:not(.hidden) {
         const item = state.inventory[parseInt(iVal, 10)];
         if (!item || item.locked) return;
         const idx = parseInt(iVal, 10);
-        state.inventory.splice(idx, 1);
-        updateBalanceUI(); populateTradeSelects();
-        try {
-
-        await fbFetch(`${fbBase()}/trades/${encodeURIComponent(to)}.json`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from: state.username, fromUid: state.uid, item, ask, ts: Date.now() })
-        });
-        toast(`Sent trade offer (${item.name}) to ${to}!`, 'win');
-        } catch {
-          state.inventory.splice(idx, 0, item);
-          updateBalanceUI(); populateTradeSelects();
-          toast('Trade could not be sent. Item returned.', 'err');
-        }
+        await transfer('trade',{op:'offer',to,slot:idx,price:ask})
       });
-      setInterval(async () => {
-        if (currentView !== 'friends' || !fbConnected || !state.uid) return;
-        populateTradeSelects();
-        const box = document.getElementById('trade-inbox-list');
-        if (!box) return;
-        try {
-          const res = await fbFetch(`${fbBase()}/trades/${encodeURIComponent(state.uid)}.json`);
-          const data = await res.json();
-          const entries = data && typeof data === 'object' ? Object.entries(data) : [];
-          if (!entries.length) { box.innerHTML = ''; return; }
-          box.innerHTML = entries.map(([k, t]) => `
-            <div class="bg-obsidian-950 border border-amber-500/40 rounded p-2 flex items-center justify-between gap-2 text-[10px]">
-              <span class="truncate text-white"><button type="button" onclick="window.openPlayerProfile('${escapeHTML(t.from)}')" class="font-bold text-white hover:text-win hover:underline">${escapeHTML(t.from)}</button> offers <strong>${escapeHTML(t.item.name)}</strong> for <strong class="text-win">$${fmtMoney(t.ask)}</strong></span>
-              <div class="flex gap-1 shrink-0">
-                <button data-tr-acc="${escapeHTML(k)}" class="px-2 py-0.5 rounded bg-win/20 text-win font-bold">Accept</button>
-                <button ${t.returned?'hidden':''} data-tr-dec="${escapeHTML(k)}" class="px-2 py-0.5 rounded bg-crimson/20 text-crimson font-bold">Decline</button>
-              </div>
-            </div>
-          `).join('');
-          box.querySelectorAll('[data-tr-acc],[data-tr-dec]').forEach(b => b.addEventListener('click', async () => {
-            const accepted = b.hasAttribute('data-tr-acc');
-            const key = b.dataset.trAcc || b.dataset.trDec;
-            const offer = data[key];
-            if (!offer || !offer.fromUid || !offer.item || !Number.isFinite(offer.item.val) || offer.item.val<=0) return;
-            const cost = accepted ? Number(offer.ask || 0) : 0;
-            if (!Number.isFinite(cost) || cost < 0 || cost > state.balance) return toast('Check your balance.', 'err');
-            b.parentElement.querySelectorAll('button').forEach(el=>el.disabled=true);
-            const updates = {[`trades/${state.uid}/${key}`]: null};
-            if (!accepted) updates[`trades/${offer.fromUid}/${key}`] = {...offer, ask:0, returned:true, from:'Returned item'};
-            if (cost) updates[`tips/${offer.fromUid}/${key}`] = {from:state.username,amt:cost,ts:Date.now()};
-            state.balance = Math.round((state.balance-cost)*100)/100;
-            try {
-              await fbFetch(fbBase()+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
-            } catch {
-              returnFunds(cost); toast('Could not update the trade. Please retry.', 'err'); return;
-            }
-            if (accepted) state.inventory.unshift({...offer.item,uid:Date.now()+Math.random()});
-            b.parentElement.parentElement.remove();
-            updateBalanceUI(); populateTradeSelects();
-            toast(accepted ? 'Item added to inventory.' : 'Item returned to sender.', 'info');
-          }));
-
-        } catch (_) {}
-      }, 6000);
+      const claimedTips=new Set(),finishedOffers=new Set();
+      async function transfer(action,data){
+        try{
+          const s=await workerCall(action,data);applyWorkerState(s);
+          if(action==='receive')claimedTips.add(data.key);
+          if(data.op==='accept'&&s.pendingTrade)applyWorkerState(await workerCall('trade',{op:'complete'}));
+          if(data.op==='accept'&&!window.spadeLastSession?.pendingTrade)finishedOffers.add(data.key);
+          populateTradeSelects();renderTransfers();window.dispatchEvent(new Event('spade-room-refresh'));
+          toast('Account updated.','win')
+        }catch(e){renderTransfers();toast(e.message,'err')}
+      }
+      function renderTransfers(){
+        const room=previousRoom||{},s=window.spadeLastSession||{};
+        const inbox=desk('trade-inbox-list'),tips=desk('tip-inbox');
+        inbox.replaceChildren();tips.replaceChildren();
+        function button(box,text,action,fields){
+          const btn=document.createElement('button');btn.type='button';
+          btn.className='btn-secondary w-full rounded-md px-2 py-2 text-xs font-bold';
+          btn.textContent=text;btn.onclick=async()=>{
+            if(fields.op==='accept'&&fields.price>0&&!await window.spadeConfirm({title:'Accept trade?',message:text,confirmText:'Buy'}))return;
+            btn.disabled=true;try{await transfer(action,fields)}finally{btn.disabled=false}
+          };
+          box.append(btn)
+        }
+        for(const t of room.tips||[])if(!claimedTips.has(t.key))button(tips,'Collect $'+fmtMoney(t.n)+' from '+t.from,'receive',{from:t.from,key:t.key});
+        if(s.offer)button(inbox,'Cancel offer · '+s.offer.name+' to '+s.offer.to,'trade',{op:'cancel',key:s.offer.key});
+        if(s.pendingTrade)button(inbox,'Finish pending trade','trade',{op:'complete'});
+        else for(const t of room.offers||[])if(!finishedOffers.has(t.key))button(inbox,'Accept '+t.name+' from '+t.seller+' · $'+fmtMoney(t.price),'trade',{op:'accept',seller:t.seller,price:t.price,key:t.key});
+        if(!inbox.children.length)inbox.textContent='No pending trades.'
+      }
+      window.addEventListener('spade-roster',renderTransfers);
+      window.addEventListener('room-presence',renderTransfers);
 
       desk('adm-race-payout-btn').onclick=async e=>{
         if(!staffAccess()||state.uid!==OWNER_USERNAME)return;
@@ -9603,6 +9658,12 @@ main section:not(.hidden) {
             </div>
           </div>
         </div>
+        <div class="bg-obsidian-900 rounded-md p-3 space-y-2">
+          <strong>Daily lossback</strong>
+          <p class="text-ink-muted" id="sr-lb-desc">5% on daily losses of $25 or more, up to $250.</p>
+          <button disabled id="sr-lb-btn" type="button" class="btn-secondary w-full py-2 rounded-md font-bold">Claim lossback</button>
+          <button hidden id="bonus-flash" type="button" class="btn-cashout w-full py-2 rounded-md font-bold">Claim flash drop</button>
+        </div>
         <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
@@ -9660,6 +9721,7 @@ main section:not(.hidden) {
             <button id="rw-ref-copy-btn" type="button" class="btn-primary px-3 py-1.5 rounded font-bold shrink-0">Copy</button>
           </div>
           <div id="rw-ref-note" class="text-[11px] text-ink-subtle"></div>
+          <div id="invite-credits" class="space-y-1"></div>
         </div>
 </section>
 <section data-pane="4" hidden>
@@ -9793,24 +9855,24 @@ main section:not(.hidden) {
       function weekKey() { const d = new Date(); return `${d.getUTCFullYear()}-W${Math.ceil((((d - new Date(Date.UTC(d.getUTCFullYear(),0,1)))/86400000)+1)/7)}`; }
 
       function ensureQuests() {
-        if (!state.quests || state.quests.day !== dayKey() || state.quests.week !== weekKey()) {
-          const prev = state.quests || {};
-          const sameWeek = prev.week === weekKey();
-          state.quests = {
-            day: dayKey(),
-            week: weekKey(),
-            daily: { wager: 0, bets: 0, hit5x: 0, claimed: {} },
-            weekly: sameWeek && prev.weekly ? prev.weekly : { wager: 0, bets: 0, hit20x: 0, claimed: {} }
-          };
+        const day=dayKey(),week=weekKey(),q=state.quests;
+        if(q?.day!==day||q?.week!==week||!q.daily?.claimed||!q.weekly?.claimed){
+          state.quests=questSnapshot({day,week,daily:q?.day===day?q.daily:null,weekly:q?.week===week?q.weekly:null})
         }
         return state.quests;
       }
       window.syncRewardsFromServer=s=>{
         const q=ensureQuests();state.claimedMissions||={};state.achievements||={};
+        if(!Array.isArray(s.bonuses))return;
         for(const x of s.bonuses){
-          if(x.field&&['claimedMissions','achievements'].includes(x.field))state[x.field][x.id]=!!x.claimed;
-          if(x.period){
-            const part=q[x.period.toLowerCase()];part[x.key]=x.progress;part.claimed[x.id]=!!x.claimed
+          if(!x||typeof x.id!=='string')continue;
+          if((x.field==='claimedMissions'||x.field==='achievements')&&/^[a-z0-9_-]+$/i.test(x.id))
+            state[x.field][x.id]=!!x.claimed;
+          const def=QUEST_DEFS.find(d=>d.id===x.id);
+          if(def){
+            const part=q[def.period.toLowerCase()];
+            if(Number.isFinite(x.progress))part[def.key]=x.progress;
+            if(typeof x.claimed==='boolean')part.claimed[def.id]=x.claimed
           }
           if(x.id==='boost')state.lastBoostWeek=x.ready?'':weekKey()
         }
@@ -9826,22 +9888,7 @@ main section:not(.hidden) {
         if (isWin && mult >= 20) q.weekly.hit20x = 1;
         saveState();
 
-        // Check referral threshold ($100 wagered)
-        try {
-          const refBy=state.referredBy;
-          if (refBy && !state.refPaid && state.username && refBy!==state.uid && (state.wagered || 0) >= 100) {
-            state.refPaid = true;
-            state.balance = Math.round((state.balance + 25) * 100) / 100;
-            updateBalanceUI();
-            if (typeof fbFetch === 'function') {
-              fbFetch(`${fbBase()}/referrals/${encodeURIComponent(refBy)}/${encodeURIComponent(state.uid)}.json`, {
-                method: 'PUT', headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({ user: state.username, ts: Date.now(), bonus: 25 })
-              }).catch(() => {});
-            }
-            toast(`Referral unlocked! +$25.00 bonus credited`, 'win');
-          }
-        } catch (_) {}
+
       };
 
       const getVipInfo = getVipTier;
@@ -9869,6 +9916,28 @@ main section:not(.hidden) {
         desk('rewards-modal').querySelector('.overflow-y-auto').scrollTop=0;
       }
       tabs.forEach((t,i)=>t.onclick=()=>selectReward(i));
+      let inviteCredits=[];
+      const claimedInvites=new Set();
+      function drawInvites(){
+        const el=desk('invite-credits');el.replaceChildren();
+        for(const from of inviteCredits){
+          const btn=document.createElement('button');
+          btn.type='button';btn.className='btn-cashout w-full py-2 rounded-md font-bold';
+          btn.textContent='Claim $25 referral · '+from;
+          btn.onclick=async()=>{
+            btn.disabled=true;
+            try{
+              applyWorkerState(await workerCall('referral',{from}));claimedInvites.add(from);
+              inviteCredits=inviteCredits.filter(x=>x!==from);drawInvites();rewardStatus();toast('Referral credited.','win')
+            }catch(e){toast(e.message,'err')}finally{btn.disabled=false}
+          };
+          el.append(btn)
+        }
+      }
+      window.addEventListener('room-presence',()=>{
+        const list=(previousRoom?.refs||[]).filter(x=>!claimedInvites.has(x));
+        if(list.join()!==inviteCredits.join()){inviteCredits=list;drawInvites();rewardStatus()}
+      });
       let raceWeeks=[];
       const paidWeeks=new Set();
       function renderRaceClaims(){
@@ -9904,7 +9973,7 @@ main section:not(.hidden) {
         ].filter(Boolean).length+raceWeeks.length,
         MISSIONS.filter(m=>!state.claimedMissions?.[m.id]&&m.get()>=m.goal).length+
         QUEST_DEFS.filter(d=>{const s=d.period==='Daily'?q.daily:q.weekly;return !s.claimed?.[d.id]&&s[d.key]>=d.goal}).length,
-        ACHIEVEMENTS.filter(a=>!state.achievements?.[a.id]&&a.get()>=a.goal).length+(window.countTrophies?.()||0),0,0];
+        ACHIEVEMENTS.filter(a=>!state.achievements?.[a.id]&&a.get()>=a.goal).length+(window.countTrophies?.()||0),inviteCredits.length,0];
         const total=count.reduce((a,b)=>a+b,0);
         desk('ready-count').textContent=total;desk('ready-count').hidden=!total;
         desk('mobile-menu-btn').classList.toggle('reward-dot',!!total);
@@ -10033,7 +10102,7 @@ main section:not(.hidden) {
         const storedRef=state.referredBy;
         document.getElementById('rw-ref-note').textContent = storedRef
           ? (state.refPaid?'Referral bonus claimed.':'Referred by @'+storedRef+' · $'+fmtMoney(Math.min(100,state.wagered||0))+' of $100 wagered toward the $25 bonus.')
-          : `Share your link with friends — once they wager $100, they unlock a +$25.00 bonus.`;
+          : `Share your link with friends — once they wager $100, you can each receive $25.`;
       }
 
       document.getElementById('side-rewards-btn')?.addEventListener('click', () => {
@@ -10163,25 +10232,23 @@ main section:not(.hidden) {
       window.addEventListener('spade-login',syncPinnedAndMutes);
       setInterval(syncPinnedAndMutes, 12000);
 
-      document.getElementById('adm-pin-save-btn')?.addEventListener('click', async () => {
+      async function pinNotice(notice){
         if(!staffAccess())return;
-        const val = (document.getElementById('adm-pinmsg-input')?.value || '').trim();
-        if (!val || typeof fbBase !== 'function') return;
-        try {
-          await fbFetch(`${fbBase()}/meta/pinnedMsg.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(val) });
-          await syncPinnedAndMutes();
-          toast('Pinned chat announcement updated', 'win');
-        } catch (_) { toast('Failed to pin message', 'err'); }
-      });
-      document.getElementById('adm-pin-clear-btn')?.addEventListener('click', async () => {
-        if(!staffAccess())return;
-        if (typeof fbBase !== 'function') return;
-        try {
-          await fbFetch(`${fbBase()}/meta/pinnedMsg.json`, { method: 'DELETE' });
-          await syncPinnedAndMutes();
-          toast('Pinned notice cleared', 'info');
-        } catch (_) {}
-      });
+        try{
+          applyWorkerState(await workerCall('configure',{notice}));
+          desk('chat-pinned-text').textContent=notice;
+          desk('chat-pinned-bar').classList.toggle('hidden',!notice);
+          desk('adm-pinmsg-input').value=notice;
+          toast(notice?'Pinned notice updated.':'Pinned notice cleared.','win');
+          window.dispatchEvent(new Event('spade-room-refresh'))
+        }catch(e){toast(e.message,'err')}
+      }
+      desk('adm-pin-save-btn').onclick=()=>{
+        const text=desk('adm-pinmsg-input').value.trim();
+        if(text&&text.length<=200)return pinNotice(text);
+        toast('Enter 1–200 characters.','info')
+      };
+      desk('adm-pin-clear-btn').onclick=()=>pinNotice('');
 
 
       // Enforce mute SYNCHRONOUSLY before chat-form submits (cached from live poll)
@@ -11261,10 +11328,7 @@ main section:not(.hidden) {
         if (!target || typeof fbBase !== 'function') return;
         if(target.toLowerCase()===OWNER_USERNAME)return;
         try {
-          await fbFetch(`${fbBase()}/meta/mutes/${encodeURIComponent(target.toLowerCase())}.json`, {
-            method: 'PUT', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ by: state.username, until: Date.now() + 15 * 60 * 1000 })
-          });
+          applyWorkerState(await workerCall('admin',{task:'mute',targetId:target.toLowerCase(),delta:15,requestId:crypto.randomUUID()}));
           toast(`${target} muted for 15 minutes.`, 'win');
         } catch (_) { toast('Could not mute player.', 'err'); }
       });
@@ -11937,10 +12001,9 @@ main section:not(.hidden) {
           }
           if (cmd === 'online') {
             try {
-              const r = await fbFetch(`${fbBase()}/players.json`);
-              const players = await r.json();
-              const now = Date.now();
-              const names = Object.values(players || {}).filter(p => p && p.name && (now - (p.ts || 0) < 120000)).map(p => p.name);
+              const room=await window.spadeCommunity();
+              if(!room)throw Error('Room unavailable');
+              const names=room.people.filter(p=>p.online).map(p=>p.name);
               toast(names.length ? `Online (${names.length}): ${names.join(', ')}` : 'Nobody else online right now.', 'info');
             } catch (_) { toast('Could not fetch online players.', 'err'); }
             return;
@@ -12054,25 +12117,28 @@ main section:not(.hidden) {
         const m=desk('session-recap-modal');m.classList.remove('hidden');m.classList.add('flex');
       }
       function refreshRescue(){
-        dayAnchor();
-        const dailyLoss = Math.max(0, Number(state.dailyStartProfit || 0) - Number(state.profit || 0));
-        const cooldownOk = Date.now() - Number(state.lastLossbackAt || 0) >= 24 * 60 * 60 * 1000;
-        const rescue = dailyLoss >= 25 ? Math.min(250, Math.round(dailyLoss * 0.05 * 100) / 100) : 0;
-        const btn = document.getElementById('sr-lb-btn');
-        const desc = document.getElementById('sr-lb-desc');
-        if (rescue > 0 && cooldownOk) {
-          desc.textContent = `Eligible for +$${fmtMoney(rescue)} (5% of $${fmtMoney(dailyLoss)} daily loss).`;
-          btn.disabled = false; btn.classList.remove('opacity-50');
-          btn.onclick = () => {
-            if(!rescueReady())return;
-            claimWorkerReward('rescue',()=>{state.lastLossbackAt=Date.now();refreshRescue()});
-          };
-        } else {
-          desc.textContent = !cooldownOk ? 'Already claimed in the last 24h.' : `Daily loss $${fmtMoney(dailyLoss)} / $25.00 threshold.`;
-          btn.disabled = true; btn.classList.add('opacity-50'); btn.onclick = null;
-        }
+        const button=desk('sr-lb-btn'),reward=rescueOffer(),ready=rescueReady();
+        button.disabled=!ready;
+        button.textContent=ready?'Claim $'+fmtMoney(reward.reward):'Lossback unavailable';
+        button.onclick=async()=>{
+          if(!rescueReady())return;
+          button.disabled=true;await claimWorkerReward('rescue',refreshRescue);refreshRescue()
+        };
+        const drop=flashOffer(),claim=desk('bonus-flash');claim.hidden=!drop;
+        if(!drop)return;
+        claim.textContent='Claim flash drop · $'+fmtMoney(drop.amount);
+        claim.onclick=async()=>{
+          if(flashOffer()?.id!==drop.id)return refreshRescue();
+          claim.disabled=true;
+          try{
+            applyWorkerState(await workerCall('drop',{name:drop.name,key:drop.id}));
+            collectedFlash=drop.id;refreshRewardCount();toast('Flash drop claimed.','win')
+          }catch(e){toast(e.message,'err')}
+          finally{claim.disabled=false;refreshRescue()}
+        };
 
       }
+      window.addEventListener('room-presence',()=>{refreshRescue();refreshRewardCount()});
       document.getElementById('lp-recap-btn')?.addEventListener('click', openSessionRecap);
       window.addEventListener('refresh-clock',refreshRescue);
       document.getElementById('sr-close-btn')?.addEventListener('click', () => {
@@ -12349,80 +12415,18 @@ main section:not(.hidden) {
       });
 
       // === 3. ROOM-WIDE PROGRESSIVE JACKPOT TICKER ===
-      let potQueue=[],potWriting=false;
-      async function pollProgressiveJackpot() {
-        if (!signedIn || !fbConnected || typeof fbBase !== 'function') return;
-        const pill = document.getElementById('prog-jp-pill');
-        if (!pill) return;
-        try {
-          const r = await fbFetch(`${fbBase()}/meta/progressiveJackpot.json`);
-          let jp = await r.json();
-          if (jp === null) {
-            jp = { amount: 100, lastWinner: '', lastAmt: 0, updatedAt: Date.now() };
-            try {
-              await fbFetch(`${fbBase()}/meta/progressiveJackpot.json`, {
-                method: 'PUT', headers: { 'if-match':'null_etag', 'Content-Type': 'application/json' }, body: JSON.stringify(jp)
-              });
-            } catch (_) {}
-          }
-          if(Number.isFinite(jp.amount))pill.textContent = `Jackpot $${fmtMoney(jp.amount)}`;
-        } catch (_) {}
-      }
-
-      // Process every paid settlement, including consecutive rounds within a poll.
-      async function postPot(){
-        if(potWriting||!potQueue.length)return;
-        potWriting=true;
-        const batch=potQueue.splice(0);
-        let wins=[],balance;
-        try{
-          for(let attempt=0;attempt<3;attempt++){
-            try{
-              wins=[];
-              await changeRoomEntry('meta/progressiveJackpot',cur=>{
-                if(!Number.isFinite(cur.amount)||cur.amount<0)return;
-                const past=Array.isArray(cur.winners)?cur.winners.slice(0,10):cur.lastWinner?[{user:cur.lastWinner,amount:cur.lastAmt,ts:cur.updatedAt}]:[];
-                for(const {bet,mult,ts} of batch){
-                  const slice=Math.max(.01,Math.round(bet*.0025*100)/100);
-                  cur.amount=Math.round(((cur.amount||100)+slice)*100)/100;
-                  if(mult>=100&&cur.amount>=100){
-                    const amount=cur.amount;
-                    wins.push(amount);
-                    past.unshift({user:state.username,amount,ts});
-                    Object.assign(cur,{amount:100,lastWinner:state.username,lastAmt:amount,winners:past.slice(0,10)});
-                  }
-                }
-                cur.updatedAt=Date.now();balance=cur.amount;
-                return cur;
-              });
-              break;
-            }catch(error){
-              if(attempt===2||!/^That record has changed|^Entry unavailable/.test(error.message))throw error;
-              await pollProgressiveJackpot();
-            }
-          }
-          desk('prog-jp-pill').textContent='Jackpot $'+fmtMoney(balance);
-          if(wins.length){
-            state.balance=Math.round((state.balance+wins.reduce((a,b)=>a+b,0))*100)/100;
-            updateBalanceUI();await flushProfile();
-            for(const wonAmt of wins){
-              fbSendChat('JACKPOT',state.username+' hit the Room Progressive Jackpot for $'+fmtMoney(wonAmt)+'!',true);
-              window.addNotification?.('Progressive Jackpot','Won $'+fmtMoney(wonAmt),'win');
-              toast('Progressive jackpot · +$'+fmtMoney(wonAmt),'win');
-            }
-          }
-        }catch(_){toast('Room jackpot update could not be confirmed.','err');}
-        finally{
-          potWriting=false;
-          if(potQueue.length)postPot();else roomAwardBusy=false;
+      function pollProgressiveJackpot(){
+        const pot=previousRoom?.pot,pill=desk('prog-jp-pill');
+        if(!pill||!Number.isFinite(pot?.amount))return;
+        pill.textContent='Jackpot $'+fmtMoney(pot.amount);
+        const button=desk('jp-collect');
+        if(button){
+          button.hidden=!(pot.due>0);
+          button.textContent='Collect $'+fmtMoney(pot.due||0)
         }
       }
-      notifyPot=detail=>{
-        if(!signedIn||!fbConnected||detail!==state.history[0]||detail.bet<=0)return;
-        potQueue.push({bet:detail.bet,mult:detail.mult,ts:detail.ts});
-        if(!roomAwardBusy){roomAwardBusy=true;setTimeout(postPot,180);}
-      };
-      setInterval(pollProgressiveJackpot,15000);
+      window.addEventListener('room-presence',pollProgressiveJackpot);
+
 
       // Session version guard (checks every 30s if another device signed you out)
       setInterval(async () => {
@@ -12461,6 +12465,7 @@ main section:not(.hidden) {
         </div>
         <button id="jp-close-btn" type="button" class="text-ink-subtle hover:text-white text-xl font-bold leading-none">&times;</button>
       </div>
+      <button hidden type="button" id="jp-collect" class="btn-cashout w-full py-2 rounded-md font-bold">Collect jackpot</button>
       <div id="jp-winners-list" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
     </div>
   </div>
@@ -12469,6 +12474,15 @@ main section:not(.hidden) {
     (function() {
       // === 1. JACKPOT WINNERS MODAL ===
       const jpModal = document.getElementById('jp-winners-modal');
+      desk('jp-collect').onclick=async e=>{
+        const btn=e.currentTarget;
+        btn.disabled=true;
+        try{
+          applyWorkerState(await workerCall('jackpot'));
+          btn.hidden=true;toast('Jackpot balance updated.','win');
+          window.dispatchEvent(new Event('spade-room-refresh'))
+        }catch(err){toast(err.message,'err')}finally{btn.disabled=false}
+      };
       jpModal?.addEventListener('click', (e) => { if (e.target === jpModal) { jpModal.classList.add('hidden'); jpModal.classList.remove('flex'); } });
       document.getElementById('jp-close-btn')?.addEventListener('click', () => { jpModal.classList.add('hidden'); jpModal.classList.remove('flex'); });
       document.getElementById('prog-jp-pill')?.addEventListener('click', async () => {
@@ -12476,8 +12490,8 @@ main section:not(.hidden) {
         const list = document.getElementById('jp-winners-list');
         list.innerHTML = `<div class="text-center text-ink-subtle py-4">Loading winners...</div>`;
         try {
-          const r = await fbFetch(`${fbBase()}/meta/progressiveJackpot.json`);
-          const jp = await r.json() || { amount: 100 };
+          const jp=(await window.spadeCommunity())?.pot;
+          if(!jp)throw Error('Jackpot unavailable');
           document.getElementById('jp-cur-pot').textContent = `Current Pot: $${fmtMoney(jp.amount || 100)}`;
           const winners = Array.isArray(jp.winners) ? jp.winners : (jp.lastWinner ? [{ user: jp.lastWinner, amount: jp.lastAmt || 0, ts: jp.updatedAt || Date.now() }] : []);
           if (!winners.length) {
@@ -12740,89 +12754,32 @@ main section:not(.hidden) {
       }
     }
 
-    window.sendFriendRequest = async function(targetName) {
-      if (!fbConnected || !state.uid) return toast('Connecting to live room — try again in a second.', 'err');
-      const toUid = safeUid(targetName);
-      if (!toUid || toUid.length < 2) return toast('Enter a valid username.', 'err');
-      if (toUid === state.uid) return toast('You cannot add yourself.', 'err');
-      if ((state.friends || []).some(f => safeUid(f.uid || f.name) === toUid)) {
-        return toast(`${targetName} is already on your friends list.`, 'info');
-      }
-      try {
-        const uRes = await fbFetch(`${fbBase()}/users/${encodeURIComponent(toUid)}.json`);
-        const uData = await uRes.json();
-        if (!uData || !uData.uid) return toast('Player not found. Check the username.', 'err');
-        const displayName = uData.username || targetName;
-        // If they already sent us a request, accept it immediately!
-        if (incomingReqs[toUid]) {
-          await acceptFriendRequest(toUid, displayName, uData);
-          return;
+    // The Worker exposes mutual follows, not separate request documents.
+    const ignored=new Set();
+    window.changeFollow=async (person,wanted)=>{
+      const id=safeUid(person);
+      if(!id||id===state.uid)return toast('Choose another player.','err');
+      try{
+        if(!window.roomPlayers?.some(p=>p.uid===id))await syncRoom(true);
+        if(wanted&&!window.roomPlayers?.some(p=>p.uid===id))return toast('Player unavailable.','err');
+        const list=window.spadeLastSession?.following;
+        if(!Array.isArray(list))return toast('Refresh your account before changing friends.','info');
+        if(list.includes(id)!==wanted){
+          const s=await workerCall('follow',{person:id});applyWorkerState(s)
         }
-        await fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(toUid)}/${encodeURIComponent(state.uid)}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fromUid: state.uid, fromName: state.username, ts: Date.now() })
-        });
-        outgoingReqs[toUid] = { toUid, toName: displayName, ts: Date.now() };
-        try {
-          await fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(state.uid)}/${encodeURIComponent(toUid)}.json`, {
-            method: 'PUT', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ toUid, toName: displayName, ts: Date.now() })
-          });
-        } catch (_) {}
-        toast(`Friend request sent to ${displayName}!`, 'win');
-        renderSocialLists();
-        updateProfileFriendButton();
-      } catch (_) {
-        toast('Could not send friend request.', 'err');
-      }
+        if(wanted)ignored.delete(id);else ignored.add(id);
+        syncSocialData();toast(wanted?(state.friends.some(f=>f.uid===id)?'Friend added.':'Request sent.'):'Connection removed.','info')
+      }catch(e){toast(e.message,'err')}
     };
-
-    async function acceptFriendRequest(fromUid, fromName, uData) {
-      try {
-        const info = uData || roomUsersCache[fromUid] || {};
-        ensureFriendInState(fromUid, fromName || info.username || fromUid, info);
-        saveState();
-        delete incomingReqs[fromUid];
-        await fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(state.uid)}/${encodeURIComponent(fromUid)}.json`, { method: 'DELETE' });
-        await fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(fromUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
-        await fbFetch(`${fbBase()}/friends/${encodeURIComponent(state.uid)}/${encodeURIComponent(fromUid)}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ uid: fromUid, name: fromName || info.username || fromUid, ts: Date.now() })
-        }).catch(() => {});
-        await fbFetch(`${fbBase()}/friends/${encodeURIComponent(fromUid)}/${encodeURIComponent(state.uid)}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ uid: state.uid, name: state.username, ts: Date.now() })
-        }).catch(() => {});
-        toast(`You and ${fromName || fromUid} are now friends!`, 'win');
-        if (typeof sfx === 'object') sfx.win?.();
-        renderFriendsView();
-        renderSocialLists();
-        updateProfileFriendButton();
-      } catch (_) {
-        toast('Could not accept request.', 'err');
-      }
-    }
-
-    async function declineFriendRequest(fromUid) {
-      try {
-        delete incomingReqs[fromUid];
-        await fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(state.uid)}/${encodeURIComponent(fromUid)}.json`, { method: 'DELETE' });
-        await fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(fromUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
-        renderSocialLists();
-        toast('Request declined.', 'info');
-      } catch (_) {}
-    }
-
-    async function cancelSentRequest(toUid) {
-      try {
-        delete outgoingReqs[toUid];
-        await fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(state.uid)}/${encodeURIComponent(toUid)}.json`, { method: 'DELETE' });
-        await fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(toUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
-        renderSocialLists();
-        updateProfileFriendButton();
-        toast('Request canceled.', 'info');
-      } catch (_) {}
-    }
+    window.sendFriendRequest=name=>{
+      const v=String(name).trim().toLowerCase();
+      const record=window.roomPlayers?.find(p=>p.uid===v||p.name.toLowerCase()===v);
+      if(!record&&!/^[a-z0-9_]{2,20}$/.test(v))return toast('Enter a valid username.','err');
+      return window.changeFollow(record?.uid||v,true)
+    };
+    const acceptFriendRequest=id=>window.changeFollow(id,true);
+    const cancelSentRequest=id=>window.changeFollow(id,false);
+    function declineFriendRequest(id){ignored.add(id);syncSocialData()}
 
     function renderSocialLists() {
       updateBadges();
@@ -12835,7 +12792,7 @@ main section:not(.hidden) {
             <button type="button" data-soc-prof="${nm}" class="font-bold text-white hover:text-win hover:underline truncate">${nm}</button>
             <div class="flex gap-1.5 shrink-0">
               <button type="button" data-req-acc="${escapeHTML(r.fromUid)}" data-req-name="${nm}" class="px-2.5 py-1 rounded bg-win/20 hover:bg-win/30 text-win font-bold text-[11px]">Accept</button>
-              <button type="button" data-req-dec="${escapeHTML(r.fromUid)}" class="px-2.5 py-1 rounded bg-crimson/20 hover:bg-crimson/30 text-crimson font-bold text-[11px]">Decline</button>
+              <button type="button" data-req-dec="${escapeHTML(r.fromUid)}" class="px-2.5 py-1 rounded bg-crimson/20 hover:bg-crimson/30 text-crimson font-bold text-[11px]">Hide</button>
             </div>
           </div>`;
         }).join('') : '<div class="py-5 text-center text-ink-subtle">No incoming requests.</div>';
@@ -12890,33 +12847,19 @@ main section:not(.hidden) {
     async function syncSocialData() {
       if (!fbConnected || !state.uid || signingOut) return;
       try {
-        const [inR, outR, frR, usR] = await Promise.all([
-          fbFetch(`${fbBase()}/friendRequests/${encodeURIComponent(state.uid)}.json`).then(r => r.json()).catch(() => null),
-          fbFetch(`${fbBase()}/friendSent/${encodeURIComponent(state.uid)}.json`).then(r => r.json()).catch(() => null),
-          fbFetch(`${fbBase()}/friends/${encodeURIComponent(state.uid)}.json`).then(r => r.json()).catch(() => null),
-          fbFetch(`${fbBase()}/users.json`).then(r => r.json()).catch(() => null)
-        ]);
-        incomingReqs = (inR && typeof inR === 'object') ? inR : {};
-        outgoingReqs = (outR && typeof outR === 'object') ? outR : {};
-        roomUsersCache = (usR && typeof usR === 'object') ? usR : {};
-        if (frR && typeof frR === 'object') {
-          for (const [k, v] of Object.entries(frR)) {
-            const uid = safeUid(v?.uid || k);
-            if (uid && uid !== state.uid) ensureFriendInState(uid, v?.name || roomUsersCache[uid]?.username || uid, roomUsersCache[uid] || {});
-          }
+        const following=window.spadeLastSession?.following;
+        if(!Array.isArray(following)||!Array.isArray(window.roomPlayers))return;
+        incomingReqs=Object.create(null);outgoingReqs=Object.create(null);
+        roomUsersCache=Object.create(null);state.friends=[];
+        for(const p of window.roomPlayers){
+          const id=p.uid;if(id===state.uid)continue;
+          const u=roomUsersCache[id]={...p,username:p.name,lastSeen:p.online?Date.now():0};
+          if(following.includes(id)){
+            if(p.mutual)ensureFriendInState(id,p.name,u);
+            else outgoingReqs[id]={toUid:id,toName:p.name}
+          }else if(p.mutual&&!ignored.has(id))incomingReqs[id]={fromUid:id,fromName:p.name}
         }
-        // Refresh live stats/online flags for existing friends
-        for (const f of (state.friends || [])) {
-          const uid = safeUid(f.uid || f.name);
-          const u = roomUsersCache[uid];
-          if (u) {
-            f.online = !!(u.lastSeen && (Date.now() - u.lastSeen < 120000));
-            if (u.level) f.lvl = u.level;
-            if (typeof u.wagered === 'number') f.wagered = u.wagered;
-            if (typeof u.profit === 'number') f.pnl = u.profit;
-            if (u.crewTag) f.crewTag = u.crewTag;
-          }
-        }
+        window.dispatchEvent(new Event('spade-friends'));
         renderSocialLists();
         updateProfileFriendButton();
         if (currentView === 'friends' && activeSocialTab === 'friends') renderFriendsView();
@@ -12939,14 +12882,7 @@ main section:not(.hidden) {
         btn.onclick = async () => {
           const ok = await window.spadeConfirm({ title: 'Remove Friend', message: `Remove ${target} from your friends list?`, confirmText: 'Remove', danger: true });
           if (!ok) return;
-          state.friends = (state.friends || []).filter(f => safeUid(f.uid || f.name) !== targetUid);
-          if (fbConnected && state.uid && targetUid) {
-            fbFetch(`${fbBase()}/friends/${encodeURIComponent(state.uid)}/${encodeURIComponent(targetUid)}.json`, { method: 'DELETE' }).catch(() => {});
-            fbFetch(`${fbBase()}/friends/${encodeURIComponent(targetUid)}/${encodeURIComponent(state.uid)}.json`, { method: 'DELETE' }).catch(() => {});
-          }
-          saveState();
-          updateProfileFriendButton();
-          toast(`Removed ${target}`, 'info');
+          await window.changeFollow(targetUid,false);
         };
       } else if (isIn) {
         btn.textContent = 'Accept Request';
@@ -13002,8 +12938,7 @@ main section:not(.hidden) {
     });
     window.addEventListener('room-presence', () => { if (typeof window.syncPartyUI === 'function') window.syncPartyUI(); });
     window.addEventListener('spade-roster', syncSocialData);
-    setTimeout(syncSocialData, 2000);
-    setInterval(syncSocialData, 18000);
+    window.addEventListener('room-presence',syncSocialData);
   })();
   </script>
 
@@ -13204,6 +13139,7 @@ main section:not(.hidden) {
 (() => {
   // Cached live /api community reader for chat & presence
   let cached=null,at=0,pending=null,cacheUser=null;
+  let nextRoomRead=0,failures=0,fullRefresh=false;
   function mergeRoom(next,prev){
     if(!next.tags)return next;
     for(const k of ['photos','people','chat','party','bets','markets']){
@@ -13219,20 +13155,43 @@ main section:not(.hidden) {
   window.spadeCommunity=async function(force=false){
     if(!signedIn)return null;
     if(document.hidden&&!force)return cacheUser===state.uid?cached:null;
-    if(cacheUser!==state.uid){cacheUser=state.uid;cached=null;at=0;pending=null}
-    if(pending)return pending;
-    if(cached&&Date.now()-at<(force?1000:9000))return cached;
-    const owner=cacheUser,prev=cached;
-    pending=window.spadeApi('community',{parts:1,known:prev?.tags}).then(next=>{
+    if(cacheUser!==state.uid){cacheUser=state.uid;cached=null;at=0;pending=null;nextRoomRead=0;fullRefresh=false;failures=0}
+    if(pending){
+      const current=pending;
+      if(!force)return current;
+      const result=await current;
+      if(result)return result;
+      if(pending)return pending
+    }
+    if(!navigator.onLine||Date.now()<nextRoomRead)return cached;
+    if(!force&&cached&&Date.now()-at<10000)return cached;
+    const wait=roomDelay();
+    if(wait){
+      if(!refresh)refresh=setTimeout(()=>{refresh=null;at=0;fbSync()},wait+70);
+      return cached
+    }
+    const owner=cacheUser,prev=cached,group=state.partyCode;
+    pending=window.spadeApi('community',{parts:1,known:fullRefresh?undefined:prev?.tags}).then(next=>{
+      if(group!==state.partyCode){setTimeout(()=>fbSync(),50);return null}
       if(!signedIn||owner!==state.uid)return null;
-      cached=mergeRoom(next,prev);at=Date.now();return cached
-    }).catch(()=>owner===state.uid?cached:null).finally(()=>{if(cacheUser===owner)pending=null});
+      try{cached=mergeRoom(next,prev)}catch(e){fullRefresh=true;throw e}
+      at=Date.now();failures=0;fullRefresh=false;nextRoomRead=0;return cached
+    }).catch(e=>{
+      if(owner!==state.uid)return null;
+      const wait=e.status===429?(e.wait||15000):Math.min(16000,1200*2**Math.min(failures++,4));
+      nextRoomRead=Date.now()+wait;
+      clearTimeout(refresh);
+      refresh=setTimeout(()=>{refresh=null;if(signedIn&&owner===state.uid&&!document.hidden){at=0;fbSync()}},wait+100);
+      return cached
+    }).finally(()=>{if(cacheUser===owner)pending=null});
     return pending
   };
   let refresh;
+  window.addEventListener('online',()=>{nextRoomRead=0;at=0;clearTimeout(refresh);refresh=null;queueMicrotask(fbSync)});
+  window.addEventListener('spade-party-changed',()=>{cached=null;fullRefresh=true;at=0});
   window.addEventListener('spade-room-refresh',()=>{
    if(refresh)return;
-   refresh=setTimeout(()=>{refresh=null;at=0;fbSync()},Math.max(200,at+9000-Date.now()))
+   refresh=setTimeout(()=>{refresh=null;at=0;fbSync()},Math.max(200,at+8000-Date.now()))
   });
 
   // Compact Worker Actions panel (Rakeback, 2FA, Promo, Tip, Owner Admin) matching exact original UI theme
@@ -13435,7 +13394,7 @@ main section:not(.hidden) {
     modal?.classList.add('flex');
     if (res) res.innerHTML = '<div class="text-center text-ink-subtle py-4">Loading players...</div>';
     try {
-      const c = await window.spadeCommunity?.(true);
+      const c = await window.spadeCommunity?.();
       psPeople = Array.isArray(c?.people) ? c.people : [];
     } catch (_) { psPeople = []; }
     renderPS();
