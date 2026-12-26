@@ -1668,7 +1668,7 @@ main section:not(.hidden) {
     from { opacity: 0; transform: translateY(6px) scale(0.988); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
-  #rewards-modal, #rank-perks-modal, #player-search-modal, #game-info-modal, #worker-tools-modal, #fair-receipt-modal {
+  #rewards-modal, #rank-perks-modal, #prestige-modal, #player-search-modal, #game-info-modal, #worker-tools-modal, #fair-receipt-modal {
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
   }
@@ -1676,7 +1676,8 @@ main section:not(.hidden) {
   #player-search-modal:not(.hidden) > div,
   #game-info-modal:not(.hidden) > div,
   #worker-tools-modal:not(.hidden) > div,
-  #rank-perks-modal:not(.hidden) > div {
+  #rank-perks-modal:not(.hidden) > div,
+  #prestige-modal:not(.hidden) > div {
     animation: spadeModalIn 180ms var(--spade-ease);
     border-color: rgba(255, 255, 255, 0.1) !important;
     box-shadow: inset 0 1px 0 var(--spade-hairline-strong), 0 24px 64px rgba(0, 0, 0, 0.6) !important;
@@ -1706,6 +1707,14 @@ main section:not(.hidden) {
     background: rgba(255, 255, 255, 0.12);
     border-radius: 999px;
   }
+
+  /* Whale-tier Avatar Frames */
+  .pf-frame-imperial_gold_ring { border: 3px solid #facc15 !important; outline: 2px solid #92400e; outline-offset: 1px; }
+  .pf-frame-crimson_halo { border: 3px solid #e6334b !important; outline: 2px solid #7f1d1d; outline-offset: 2px; }
+  .pf-frame-mythic_prism { border: 3px solid #38bdf8 !important; outline: 2px solid #c084fc; outline-offset: 2px; }
+  .pf-frame-gold_double_crown { border: 3px solid #fde047 !important; outline: 3px double #b45309; outline-offset: 2px; }
+  .pf-frame-void_sapphire { border: 3px solid #60a5fa !important; outline: 2px solid #1e3a8a; outline-offset: 3px; }
+  .pf-frame-spade_immortal { border: 3px solid #2dd4bf !important; outline: 2px solid #f43f5e; outline-offset: 3px; }
 
   /* 11. Active sidebar item polish */
   #sidebar .side-main button, #sidebar nav button {
@@ -1946,6 +1955,13 @@ main section:not(.hidden) {
             <span>Rank Perks</span>
           </span>
           <span id="side-rank-pill" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-obsidian-800 border border-obsidian-600 text-ink-muted uppercase">Ranks</span>
+        </button>
+        <button id="side-prestige-btn" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-sky-300 hover:text-white hover:bg-obsidian-750 transition">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-sky-400"></i>
+            <span>Prestige Vault</span>
+          </span>
+          <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/40 text-sky-300 uppercase">Sinks</span>
         </button>
         <button data-nav="race" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-semibold text-ink-muted hover:text-white hover:bg-obsidian-750 transition">
           <span class="flex items-center gap-2.5">
@@ -6185,6 +6201,12 @@ main section:not(.hidden) {
       { name: 'Grandmaster Trophy', val: 100000.00, r: 'legendary', icon: 'trophy' },
       { name: 'Imperial Diadem',    val: 250000.00, r: 'legendary', icon: 'crown' },
       { name: 'Vault Monument',     val: 500000.00, r: 'legendary', icon: 'shield' },
+      { name: 'Obsidian Yacht Key', val: 1000000.00,  r: 'legendary', icon: 'key' },
+      { name: 'Diamond Tourbillon', val: 2500000.00,  r: 'legendary', icon: 'watch' },
+      { name: 'Private Jet Charter',val: 5000000.00,  r: 'legendary', icon: 'plane' },
+      { name: 'Emerald Crown Jewels',val: 10000000.00,r: 'legendary', icon: 'crown' },
+      { name: 'Golden Skyscraper',  val: 15000000.00, r: 'legendary', icon: 'building-2' },
+      { name: 'Spade Island Deed',  val: 25000000.00, r: 'legendary', icon: 'globe' },
     ];
     const PROMO_CODES = {
       SPADE: 250,
@@ -7684,6 +7706,9 @@ main section:not(.hidden) {
       if (typeof s.rakebackWeeklyAt === 'number') state.lastRakebackWeeklyAt = Math.max(0, s.rakebackWeeklyAt - 604800000);
       if (typeof s.rankDailyAt === 'number') state.lastRankDailyAt = Math.max(0, s.rankDailyAt - 86400000);
       if (typeof s.rankWeeklyAt === 'number') state.lastRankWeeklyAt = Math.max(0, s.rankWeeklyAt - 604800000);
+      if (typeof s.prestigePts === 'number') state.prestigePts = s.prestigePts;
+      if (Array.isArray(s.ownedTitles)) state.ownedTitles = s.ownedTitles;
+      if (typeof s.activeTitle === 'string') state.activeTitle = s.activeTitle;
       if (s.rankChallengeClaims && typeof s.rankChallengeClaims === 'object') state.rankChallengeClaims = s.rankChallengeClaims;
       if (s.quests && typeof s.quests === 'object') state.quests = s.quests;
       if (typeof s.dailyAt === 'number') state.lastDailyAt = Math.max(0, s.dailyAt - 86400000);
@@ -10841,6 +10866,13 @@ main section:not(.hidden) {
         { id: 'arctic_slate', name: 'Arctic Slate', price: 350, bg: '#141a21', border: '#263a4f', accent: '#7dd3fc', chipBg: '#1a2735', desc: 'Cool slate blue highlight.' },
         { id: 'amethyst_dusk', name: 'Amethyst Dusk', price: 400, bg: '#1a1621', border: '#3d2c54', accent: '#c084fc', chipBg: '#261d34', desc: 'Muted violet velvet finish.' },
         { id: 'carbon_bronze', name: 'Carbon Bronze', price: 600, bg: '#1b1714', border: '#4d3525', accent: '#e08b55', chipBg: '#282019', desc: 'Warm smoked bronze accent.' },
+        { id: 'obsidian_gold', name: 'Obsidian Gold', price: 15000, bg: '#18150f', border: '#6b5320', accent: '#facc15', chipBg: '#2b2312', desc: 'Molten gold executive suite.' },
+        { id: 'imperial_ruby', name: 'Imperial Ruby', price: 40000, bg: '#1e1014', border: '#6d1f30', accent: '#fb7185', chipBg: '#31141c', desc: 'Velvet ruby throne room.' },
+        { id: 'celestial_jade', name: 'Celestial Jade', price: 100000, bg: '#0f1c18', border: '#1d6b52', accent: '#34d399', chipBg: '#142e25', desc: 'Rare high-limit jadeite finish.' },
+        { id: 'sovereign_chrome', name: 'Sovereign Chrome', price: 250000, bg: '#15181d', border: '#5c6675', accent: '#f1f5f9', chipBg: '#222730', desc: 'Liquid platinum prestige trim.' },
+        { id: 'midnight_diamond', name: 'Midnight Diamond', price: 500000, bg: '#0c1220', border: '#1e3a8a', accent: '#60a5fa', chipBg: '#111d36', desc: 'Deep sapphire high-roller vault.' },
+        { id: 'blood_moon', name: 'Blood Moon', price: 1500000, bg: '#1c0a0d', border: '#991b1b', accent: '#ef4444', chipBg: '#2e1015', desc: 'Eclipse crimson luxury finish.' },
+        { id: 'aurora_billionaire', name: 'Aurora Vault', price: 5000000, bg: '#0c181a', border: '#0f766e', accent: '#2dd4bf', chipBg: '#112a2e', desc: 'Rare mythic billionaire suite.' },
       ];
 
       const PROFILE_FRAMES = [
@@ -10851,6 +10883,12 @@ main section:not(.hidden) {
         { id: 'gilded_frame', name: 'Gilded Edge', price: 450, cls: 'pf-frame-gilded_frame', desc: 'Double-lined gold finish.' },
         { id: 'obsidian_pulse', name: 'Pulse Rim', price: 750, cls: 'pf-frame-obsidian_pulse', desc: 'Gentle emerald breathing rim.' },
         { id: 'platinum_hex', name: 'Platinum Crown', price: 1200, cls: 'pf-frame-platinum_hex', desc: 'Crisp high-tier platinum.' },
+        { id: 'imperial_gold_ring', name: 'Imperial Gold', price: 20000, cls: 'pf-frame-imperial_gold_ring', desc: 'Burnished triple-gold rim.' },
+        { id: 'crimson_halo', name: 'Crimson Halo', price: 75000, cls: 'pf-frame-crimson_halo', desc: 'Bold high-roller ruby rim.' },
+        { id: 'mythic_prism', name: 'Mythic Prism', price: 200000, cls: 'pf-frame-mythic_prism', desc: 'Elite iridescent prism rim.' },
+        { id: 'gold_double_crown', name: 'Double Sovereign', price: 500000, cls: 'pf-frame-gold_double_crown', desc: 'Layered molten gold frame.' },
+        { id: 'void_sapphire', name: 'Void Sapphire', price: 1250000, cls: 'pf-frame-void_sapphire', desc: 'Deep sapphire high-limit rim.' },
+        { id: 'spade_immortal', name: 'Immortal Ring', price: 3000000, cls: 'pf-frame-spade_immortal', desc: 'Apex mythic prestige border.' },
       ];
 
       const PROFILE_BADGES = [
@@ -10864,6 +10902,16 @@ main section:not(.hidden) {
         { id: 'crown_vip', name: 'Crown VIP', price: 1500, color: '#d4a64a', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7z"/></svg>', desc: 'Top-table crown pin.' },
         { id: 'whale_pin', name: 'Whale', price: 2500, color: '#38bdf8', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 14c0-3.3 3.6-6 9-6 3.5 0 6.3 1 7.8 2.6L22 9v5c-1 2.8-4.7 5-10 5-5.4 0-9-2.2-9-5z"/></svg>', desc: 'Deep bankroll flex.' },
         { id: 'vault_king', name: 'Vault King', price: 5000, color: '#f59e0b', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 9v6M9 12h6"/></svg>', desc: 'Ultimate Spade prestige.' },
+        { id: 'black_diamond', name: 'Black Diamond', price: 25000, color: '#e2e8f0', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 10l9 12 9-12L12 2z"/></svg>', desc: 'Apex gem collector pin.' },
+        { id: 'sovereign_star', name: 'Sovereign Star', price: 75000, color: '#facc15', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.5 5.8 21 7 14 2 9.2l7.1-.9L12 2z"/></svg>', desc: 'High-limit elite emblem.' },
+        { id: 'golden_laurel', name: 'Golden Laurel', price: 150000, color: '#d4a64a', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21c4.5-2 7-6.5 7-11a7 7 0 0 0-3-5.8M12 21c-4.5-2-7-6.5-7-11a7 7 0 0 1 3-5.8"/><circle cx="12" cy="10" r="3"/></svg>', desc: 'Champion laurel crest.' },
+        { id: 'millionaire_club', name: 'Millionaire', price: 500000, color: '#49dda1', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2 3-2s3 .6 3 2c0 2.5-6 1.5-6 4 0 1.4 1.3 2 3 2s3-.6 3-2"/></svg>', desc: 'Seven-figure club crest.' },
+        { id: 'spade_monarch', name: 'Spade Monarch', price: 1000000, color: '#fb7185', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11H5L3 8z"/></svg>', desc: 'House royalty flex.' },
+        { id: 'eternal_vault', name: 'Eternal Vault', price: 2500000, color: '#38bdf8', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/><circle cx="12" cy="12" r="3.5"/></svg>', desc: 'Legendary billionaire pin.' },
+        { id: 'whale_lord', name: 'Whale Lord', price: 5000000, color: '#60a5fa', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 15c0-4 4.5-7 10.5-7 4 0 7 1.5 8.5 3.5L23 10v5c-1.5 3-5.5 5-11 5-6 0-10-2-10-5z"/></svg>', desc: 'Rules the high-limit room.' },
+        { id: 'spade_titan', name: 'Spade Titan', price: 10000000, color: '#f59e0b', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/></svg>', desc: 'Ten-million status crest.' },
+        { id: 'infinity_crest', name: 'Infinity Crest', price: 25000000, color: '#2dd4bf', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>', desc: 'Boundless bankroll flex.' },
+        { id: 'apex_legend', name: 'Apex House', price: 50000000, color: '#f43f5e', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 19h20L12 2zm0 5l5.5 9.5h-11L12 7z"/></svg>', desc: 'The rarest pin on Spade.' },
       ];
 
       function ensureCosmeticState() {
@@ -13636,19 +13684,24 @@ main section:not(.hidden) {
           </div>`;
       }).join('');
       chBox.querySelectorAll('[data-rp-claim]').forEach(btn => btn.addEventListener('click', async () => {
-        try {
-          const s = await window.spadeApi('rankChallenge', { id: btn.dataset.rpClaim });
-          if (typeof window.spadeApplyServer === 'function') window.spadeApplyServer(s);
-          if (typeof sfx !== 'undefined') sfx.bigWin();
-          if (typeof toast === 'function') toast('Exclusive rank challenge claimed!', 'win');
-          renderRankModal();
-        } catch (err) {
-          if (typeof toast === 'function') toast(err?.message || 'Challenge unavailable.', 'err');
-        }
+        let s;
+        try { s = await window.spadeApi('rankChallenge', { id: btn.dataset.rpClaim }); }
+        catch (err) { if (typeof toast === 'function') toast(err?.message || 'Challenge unavailable.', 'err'); return; }
+        afterRankClaim(s, 'Exclusive rank challenge claimed!');
       }));
     }
     if (window.lucide?.createIcons) window.lucide.createIcons();
     updateSidebarPill();
+  }
+  function afterRankClaim(s, okText) {
+    try {
+      if (typeof window.spadeApplyServer === 'function') window.spadeApplyServer(s);
+      if (s && typeof s.balance === 'number' && typeof state !== 'undefined') state.balance = s.balance;
+      if (typeof updateBalanceUI === 'function') updateBalanceUI();
+    } catch (_) {}
+    try { window.sfx?.bigWin?.(); } catch (_) {}
+    try { if (typeof toast === 'function') toast(okText, 'win'); } catch (_) {}
+    try { renderRankModal(); } catch (_) {}
   }
   const modal = document.getElementById('rank-perks-modal');
   document.getElementById('side-ranks-btn')?.addEventListener('click', () => {
@@ -13658,26 +13711,16 @@ main section:not(.hidden) {
     modal?.classList.add('flex');
   });
   document.getElementById('rp-claim-weekly-btn')?.addEventListener('click', async () => {
-    try {
-      const s = await window.spadeApi('rankWeekly', {});
-      if (typeof window.spadeApplyServer === 'function') window.spadeApplyServer(s);
-      if (typeof sfx !== 'undefined') sfx.bigWin();
-      if (typeof toast === 'function') toast('Weekly rank bonus claimed!', 'win');
-      renderRankModal();
-    } catch (err) {
-      if (typeof toast === 'function') toast(err?.message || 'Weekly drop unavailable.', 'err');
-    }
+    let s;
+    try { s = await window.spadeApi('rankWeekly', {}); }
+    catch (err) { if (typeof toast === 'function') toast(err?.message || 'Weekly drop unavailable.', 'err'); return; }
+    afterRankClaim(s, 'Weekly rank bonus claimed!');
   });
   document.getElementById('rp-claim-daily-btn')?.addEventListener('click', async () => {
-    try {
-      const s = await window.spadeApi('rankDaily', {});
-      if (typeof window.spadeApplyServer === 'function') window.spadeApplyServer(s);
-      if (typeof sfx !== 'undefined') sfx.bigWin();
-      if (typeof toast === 'function') toast('Daily rank stipend claimed!', 'win');
-      renderRankModal();
-    } catch (err) {
-      if (typeof toast === 'function') toast(err?.message || 'Stipend unavailable.', 'err');
-    }
+    let s;
+    try { s = await window.spadeApi('rankDaily', {}); }
+    catch (err) { if (typeof toast === 'function') toast(err?.message || 'Stipend unavailable.', 'err'); return; }
+    afterRankClaim(s, 'Daily rank stipend claimed!');
   });
   document.getElementById('rp-close-btn')?.addEventListener('click', () => { modal?.classList.add('hidden'); modal?.classList.remove('flex'); });
   modal?.addEventListener('click', e => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
@@ -13689,6 +13732,151 @@ main section:not(.hidden) {
   });
   window.addEventListener('spade-login', updateSidebarPill);
   setTimeout(updateSidebarPill, 500);
+})();
+</script>
+
+<div id="prestige-modal" class="hidden fixed inset-0 z-[95] bg-black/75 items-center justify-center p-4">
+  <div class="w-full max-w-3xl bg-obsidian-850 border border-obsidian-600 rounded-xl overflow-hidden max-h-[92vh] flex flex-col">
+    <div class="px-5 py-3.5 border-b border-obsidian-600 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-sky-400"></i>
+        <h3 class="text-base font-black text-white">Prestige Vault</h3>
+      </div>
+      <button id="pv-close-btn" type="button" class="text-ink-subtle hover:text-white text-xl font-bold px-2">&times;</button>
+    </div>
+    <div class="p-5 overflow-y-auto space-y-4 text-xs">
+      <div class="rounded-xl border border-sky-400/40 bg-gradient-to-br from-sky-500/15 via-obsidian-900 to-obsidian-950 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Permanent Wealth Sinks</div>
+          <div id="pv-summary" class="text-lg font-black text-white mt-0.5">0 Prestige Points · Lv 1</div>
+          <div class="text-[11px] text-ink-muted mt-0.5">High-value upgrades &amp; permanent flexing with zero RTP inflation (strictly ≤ 99%).</div>
+        </div>
+        <div id="pv-active-title" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-obsidian-800 border border-obsidian-600 text-ink-muted uppercase">No Title</div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">1. Instant XP Boosters (Level Up Faster)</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="pv-xp-grid"></div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">2. Permanent Chat &amp; Profile Titles</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="pv-title-grid"></div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">3. Burn Cash → Permanent Prestige Score</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="pv-burn-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const XP_PACKS = [
+    { id: 'xp_500',   label: '500 XP',     price: 5000,    xp: 500 },
+    { id: 'xp_5k',    label: '5,000 XP',   price: 40000,   xp: 5000 },
+    { id: 'xp_25k',   label: '25,000 XP',  price: 175000,  xp: 25000 },
+    { id: 'xp_150k',  label: '150,000 XP', price: 1000000, xp: 150000 },
+  ];
+  const TITLES = [
+    { id: 'high_roller',  label: 'HIGH ROLLER',  price: 50000,    cls: 'text-win border-win/40 bg-win/10' },
+    { id: 'whale',        label: 'WHALE',        price: 250000,   cls: 'text-sky-300 border-sky-400/40 bg-sky-500/10' },
+    { id: 'tycoon',       label: 'TYCOON',       price: 1000000,  cls: 'text-amber-300 border-amber-400/40 bg-amber-500/10' },
+    { id: 'house_legend', label: 'HOUSE LEGEND', price: 10000000, cls: 'text-crimson border-crimson/40 bg-crimson/10' },
+    { id: 'immortal',     label: 'IMMORTAL',     price: 50000000, cls: 'text-teal-300 border-teal-400/40 bg-teal-500/10' },
+  ];
+  const BURNS = [
+    { amt: 10000,    pts: 10 },
+    { amt: 100000,   pts: 110 },
+    { amt: 1000000,  pts: 1250 },
+    { amt: 10000000, pts: 15000 },
+  ];
+  function afterSink(s, msg) {
+    try {
+      if (typeof window.spadeApplyServer === 'function') window.spadeApplyServer(s);
+      if (s && typeof s.balance === 'number' && typeof state !== 'undefined') state.balance = s.balance;
+      if (typeof updateBalanceUI === 'function') updateBalanceUI();
+    } catch (_) {}
+    try { if (typeof toast === 'function') toast(msg, 'win'); } catch (_) {}
+    try { renderPV(); } catch (_) {}
+  }
+  function renderPV() {
+    const pts = Number(typeof state !== 'undefined' ? (state.prestigePts || 0) : 0);
+    const lvl = Number(typeof state !== 'undefined' ? (state.level || 1) : 1);
+    const owned = Array.isArray(typeof state !== 'undefined' ? state.ownedTitles : null) ? state.ownedTitles : [];
+    const active = String(typeof state !== 'undefined' ? (state.activeTitle || '') : '');
+    const sumEl = document.getElementById('pv-summary');
+    const actEl = document.getElementById('pv-active-title');
+    if (sumEl) sumEl.textContent = `${pts.toLocaleString()} Prestige Points · Lv ${lvl}`;
+    if (actEl) {
+      const t = TITLES.find(x => x.id === active);
+      actEl.textContent = t ? `[${t.label}]` : 'No Title Equipped';
+      actEl.className = t
+        ? `text-[10px] font-extrabold px-2.5 py-1 rounded-full border uppercase ${t.cls}`
+        : 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-obsidian-800 border border-obsidian-600 text-ink-muted uppercase';
+    }
+    const xpG = document.getElementById('pv-xp-grid');
+    if (xpG) {
+      xpG.innerHTML = XP_PACKS.map(p => `
+        <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 space-y-2 text-center">
+          <div class="text-sm font-black text-sky-300">${p.label}</div>
+          <div class="text-[10px] text-ink-subtle">Instant VIP XP</div>
+          <button type="button" data-pv-xp="${p.id}" class="w-full btn-secondary py-1.5 rounded font-extrabold text-[11px] tabular">$${p.price.toLocaleString()}</button>
+        </div>`).join('');
+      xpG.querySelectorAll('[data-pv-xp]').forEach(b => b.addEventListener('click', async () => {
+        let s;
+        try { s = await window.spadeApi('xpPack', { id: b.dataset.pvXp }); }
+        catch (err) { return toast?.(err?.message || 'Purchase failed.', 'err'); }
+        afterSink(s, 'XP boost applied!');
+      }));
+    }
+    const tG = document.getElementById('pv-title-grid');
+    if (tG) {
+      tG.innerHTML = TITLES.map(t => {
+        const has = owned.includes(t.id);
+        const eq = active === t.id;
+        return `
+        <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 space-y-2 flex flex-col justify-between">
+          <div><span class="inline-block text-[10px] font-black px-2 py-0.5 rounded border ${t.cls}">[${t.label}]</span></div>
+          <button type="button" data-pv-title="${t.id}" class="w-full ${eq ? 'btn-cashout' : (has ? 'btn-secondary' : 'btn-primary')} py-1.5 rounded font-extrabold text-[11px] tabular">${eq ? 'Equipped' : (has ? 'Equip Title' : '$' + t.price.toLocaleString())}</button>
+        </div>`;
+      }).join('');
+      tG.querySelectorAll('[data-pv-title]').forEach(b => b.addEventListener('click', async () => {
+        let s;
+        try { s = await window.spadeApi('chatTitle', { id: b.dataset.pvTitle }); }
+        catch (err) { return toast?.(err?.message || 'Title unavailable.', 'err'); }
+        afterSink(s, 'Title updated!');
+      }));
+    }
+    const bG = document.getElementById('pv-burn-grid');
+    if (bG) {
+      bG.innerHTML = BURNS.map(x => `
+        <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 space-y-2 text-center">
+          <div class="text-sm font-black text-amber-300">+${x.pts.toLocaleString()} pts</div>
+          <div class="text-[10px] text-ink-subtle">Permanent score</div>
+          <button type="button" data-pv-burn="${x.amt}" class="w-full btn-primary py-1.5 rounded font-extrabold text-[11px] tabular">Burn $${x.amt.toLocaleString()}</button>
+        </div>`).join('');
+      bG.querySelectorAll('[data-pv-burn]').forEach(b => b.addEventListener('click', async () => {
+        const amt = Number(b.dataset.pvBurn);
+        if (!confirm(`Permanently burn $${amt.toLocaleString()} for Prestige Points? This cannot be undone.`)) return;
+        let s;
+        try { s = await window.spadeApi('prestigeBurn', { amount: amt }); }
+        catch (err) { return toast?.(err?.message || 'Burn failed.', 'err'); }
+        afterSink(s, `Burned $${amt.toLocaleString()} for Prestige Points!`);
+      }));
+    }
+    if (window.lucide?.createIcons) window.lucide.createIcons();
+  }
+  const modal = document.getElementById('prestige-modal');
+  document.getElementById('side-prestige-btn')?.addEventListener('click', () => {
+    window.closeSpadeDrawer?.();
+    renderPV();
+    modal?.classList.remove('hidden');
+    modal?.classList.add('flex');
+  });
+  document.getElementById('pv-close-btn')?.addEventListener('click', () => { modal?.classList.add('hidden'); modal?.classList.remove('flex'); });
+  modal?.addEventListener('click', e => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
 })();
 </script>
 </body>
