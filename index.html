@@ -1832,7 +1832,20 @@ main section:not(.hidden) {
     color: #fff;
   }
 </style>
-<style>#security-dialog::backdrop{background:#000a}#security-dialog [hidden]{display:none!important}</style></head>
+<style>#security-dialog::backdrop{background:#000a}#security-dialog [hidden]{display:none!important}</style><style>
+#log-sync{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:81;padding:3px 9px;background:#292f38;color:#e4e9ee;border:1px solid #383f48;border-radius:6px;font-size:11px}
+#log-sync[hidden],#review-bets [hidden]{display:none!important}
+#review-bets{min-width:0;font-variant-numeric:tabular-nums}
+#review-bets :is(input,select,button){font-size:12px;min-height:34px;padding:6px 10px;background:#121519;color:#f2f3f4;border-radius:6px;border:1px solid #323741;max-width:100%}
+#review-bets button{font-weight:600;background:#2a303a}
+#review-bets button:hover{background:#343c48}
+#review-list{max-height:380px;overflow:auto}
+#review-list [data-player],#review-list summary{display:grid;width:100%;grid-template-columns:1fr 1.1fr 1fr;text-align:left;align-items:center;gap:5px;padding:10px 6px;border:0;border-radius:0;border-bottom:1px solid #30343b;background:transparent;cursor:pointer}
+#review-list summary:hover{background:#232832}
+#review-list pre,#review-trail{white-space:pre-wrap;overflow-wrap:anywhere;max-height:150px;overflow:auto}
+#review-list pre{padding:10px;background:#13161b;margin-top:8px}
+@media(max-width:650px){#review-list [data-player],#review-list summary{grid-template-columns:1fr}#review-note{flex-basis:100%}}
+</style></head>
 <body class="bg-obsidian-900 text-white min-h-screen flex flex-col">
 <svg id="spade-casino-sprites" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <defs>
@@ -1979,6 +1992,7 @@ main section:not(.hidden) {
 
     </div>
 
+<button type="button" id="log-sync" hidden aria-live="polite"></button>
     <!-- Center Balance Pill -->
     <button type="button" id="wallet-open-btn" aria-label="Open wallet" class="cash-tools flex items-center bg-obsidian-950 rounded-md overflow-hidden border border-obsidian-600">
       <span id="balance-pill-btn" class="flex items-center gap-2 px-3 py-1.5 hover:bg-obsidian-800 transition" title="Open Wallet & Stats">
@@ -2662,6 +2676,30 @@ main section:not(.hidden) {
             <span id="admin-owner-uid" class="font-mono text-xs font-bold px-3 py-1.5 rounded bg-obsidian-950 border border-amber-500/40 text-amber-400"></span>
           </div>
 
+<section id="review-bets" class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-3 text-xs">
+ <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Bet review</h3><button id="review-load">Review players</button></div>
+ <p class="text-ink-muted">Recent solo bets · Staff 2FA required. Flags are leads for review. A matching replay cannot rule out omitted losses or selected seeds.</p>
+ <form id="review-search" class="flex gap-2">
+  <input required maxlength="20" id="review-player" placeholder="Account ID" aria-label="Account ID" class="flex-1 min-w-0">
+  <button>Inspect</button>
+ </form>
+ <p id="review-message" role="status" class="text-ink-subtle"></p>
+ <div id="review-detail" hidden>
+  <div class="flex gap-2 flex-wrap items-center">
+   <select id="review-filter" aria-label="Filter bets"><option value="all">All bets</option><option value="flags">Flags & mismatches</option><option value="fail">Replay problems</option></select>
+   <button id="review-export">Export CSV</button><button id="review-account" type="button">Player controls</button>
+  </div>
+  <div id="review-stats" class="py-2"></div>
+ </div>
+ <div id="review-list"></div>
+ <div id="review-decide" hidden>
+  <div id="review-trail" class="text-ink-muted mb-2"></div>
+  <div class="flex flex-wrap gap-2">
+   <input id="review-note" class="min-w-0 flex-1" placeholder="Private review note" aria-label="Staff note" maxlength="180">
+   <button data-decision="Follow up">Follow up</button><button data-decision="Reviewed">Mark reviewed</button>
+  </div>
+ </div>
+</section>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="bg-obsidian-850 border border-obsidian-600 rounded-lg p-4 space-y-3">
               <h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="coins" class="w-4 h-4 text-win"></i> Adjust Player Balance</h3>
@@ -3193,22 +3231,22 @@ main section:not(.hidden) {
       </div>
       <div id="ftab-seeds" class="p-5 space-y-3 text-xs">
         <p class="text-ink-muted leading-relaxed">
-          Replay Dice, Limbo, Crash, Coinflip and Roulette with the original seeds and nonce. Results are generated locally.
+          Solo games run on this device. Verify replays up to eight saved rounds from the submitted seed and choices. A match checks consistency only. Shared rounds are synchronized separately.
         </p>
         <div>
           <label class="block text-ink-subtle font-semibold mb-1">Active Client Seed</label>
           <input id="fair-client-seed" type="text" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 font-mono text-white focus:outline-none focus:border-crimson" />
         </div>
         <div>
-          <label class="block text-ink-subtle font-semibold mb-1">Server Seed (SHA-256 Hashed)</label>
+          <label class="block text-ink-subtle font-semibold mb-1">Legacy calculator seed hash</label>
           <div id="fair-server-hash" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 font-mono text-[10px] text-ink-muted break-all"></div>
         </div>
         <div>
-          <label class="block text-ink-subtle font-semibold mb-1">Previous Unhashed Server Seed (Audit)</label>
+          <label class="block text-ink-subtle font-semibold mb-1">Previous calculator seed</label>
           <div id="fair-prev-seed" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-1.5 font-mono text-[10px] text-win break-all">Rotate seeds to reveal previous</div>
         </div>
         <div class="flex items-center justify-between bg-obsidian-950 rounded-md px-3 py-2 border border-obsidian-600">
-          <span class="text-ink-subtle font-semibold">Nonce</span>
+          <span class="text-ink-subtle font-semibold">Legacy nonce</span>
           <span id="fair-nonce" class="font-mono font-bold text-win">0</span>
         </div>
         <button id="fair-rotate-btn" class="w-full btn-primary py-2.5 rounded-md font-bold text-xs">Save & Rotate Seeds</button>
@@ -3227,7 +3265,7 @@ main section:not(.hidden) {
           </select>
         </div>
         <div>
-          <label class="block text-ink-subtle font-semibold mb-1">Server Seed</label>
+          <label class="block text-ink-subtle font-semibold mb-1">Legacy calculator seed</label>
           <input id="fv-server" type="text" placeholder="Paste server seed..." class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-1.5 font-mono text-white focus:outline-none" />
         </div>
         <div class="grid grid-cols-3 gap-2">
@@ -4807,7 +4845,7 @@ main section:not(.hidden) {
 
     // GAME 2: TOWER (8-Row Climb)
     // =========================================================================
-    // Keep only display choices locally. The Worker owns every move and payout.
+    // The saved move trace restores a browser hand after refresh.
     function stepGame(game,paint){
       let busy=false,hand=null,meta={};
       const key='spade.stage.'+state.uid+'.'+game;
@@ -5414,7 +5452,7 @@ main section:not(.hidden) {
         desk('pk-risk').disabled=desk('pk-rows').disabled=locked;
         clear.disabled=!queue.length;
         status.textContent=queue.length?queue.length+' queued · $'+fmtMoney(queuedCents/100):
-          sending?'Sending…':balls.length?balls.length+' in play':'0 queued';
+          sending?'Dropping…':balls.length?balls.length+' in play':'0 queued';
       }
       function cancelDrops(){
         clearTimeout(expiry);
@@ -5434,7 +5472,7 @@ main section:not(.hidden) {
           navigator.onLine&&recovery==null&&!window.spadeLastSession?.hand;
       }
       async function drain(){
-        // Only one account write at a time. Each response supplies the next version.
+        // Animate each drop as soon as its local result is available.
         while(queue.length){
           const job=queue[0];
           if(!ready()||job.expires<=performance.now()||job.uid!==state.uid||
@@ -7189,7 +7227,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
     // =========================================================================
     let abActive=false, abBaseBet=0, abRem=0, abSessPnL=0, abTimer=null, seriesNet=0;
     const autoMode=()=>desk('bet-rail').classList.contains('automatic');
-    const hasSpins=()=>false; // Earned spins settle in the same server round.
+    const hasSpins=()=>false; // Earned spins belong to the original round.
     function actionButton(){
       const button=desk('dynamic-controls').querySelector('.btn-primary')||desk('dynamic-controls').querySelector('.btn-cashout:not(#mh-buy-btn)');
       return ['magmahold','slots','olympus','mines'].includes(currentView) ?
@@ -7517,6 +7555,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       endWait();clearTimeout(play.timer);roundUI=null;
       desk('game-stage').removeAttribute('aria-busy');document.body.classList.remove('in-play');
       pendingLabel(recovery!=null?'Checking last play…':'');drawBalance();
+      betJournal.publish();
       if(!success){stopQueuedSpins();stopAutobet();return}
       if(play.auto&&abActive){
         const r=play.answer?.result;
@@ -7598,11 +7637,793 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
         saveState()
       }
     });
+// Browser-only game engine. A trace is evidence supplied by the player, not a proof of honest play.
+const soloEngine=(()=>{
+ const check=(ok,msg)=>{if(!ok)throw Error(msg||'Invalid selection')};
+ const cash=x=>Math.round(x*100)/100;
+ const amount=x=>{check(Number.isFinite(x)&&x>0&&cash(x)===x&&x<=1e7,'Invalid amount');return x};
+ let random;
+ // Reproducible xoshiro128** stream. Each round starts with 128 fresh random bits.
+ function stream(trace){
+  check(/^[0-9a-f]{32}$/.test(trace.seed)&&typeof trace.client==='string'&&trace.client.length<=48);
+  let [a,b,c,d]=trace.seed.match(/.{8}/g).map(s=>parseInt(s,16)),budget=524288;
+  for(const ch of trace.client)a=Math.imul(a^ch.codePointAt(0),16777619);
+  const rot=(x,k)=>(x<<k)|(x>>>(32-k));
+  function next(){
+   check(--budget>0,'Round too large');
+   const x=Math.imul(rot(Math.imul(b,5),7),9),t=b<<9;
+   c^=a;d^=b;b^=c;a^=d;c^=t;d=rot(d,11);
+   return (x>>>0)/4294967296
+  }
+  check(a|b|c|d);for(let i=0;i<12;i++)next();return next
+ }
+ const stepsGames={Mines:24,Tower:8,Pump:10,'Chicken Cross':6};
+function stepProbability(game,choice,i){
+ if(game==='Mines'){
+  const mines=Number(choice);
+  check(Number.isInteger(mines)&&mines>=1&&mines+i<25);
+  return (25-mines-i)/(25-i)
+ }
+ if(game==='Pump')return 1-Math.min(.85,.14+i*.045);
+ const p=(game==='Tower'?{easy:.75,medium:2/3,hard:.5,extreme:1/3}:{easy:.8,medium:.64,hard:.45})[choice];
+ check(typeof choice==='string'&&typeof p==='number');return p
+}
+function advance(u,b,n){
+ if(!u.hand){
+  check(typeof b.choice==='string'||b.game==='Pump');
+  stepProbability(b.game,b.choice,0);
+  const max=b.game==='Mines'?25-Number(b.choice):stepsGames[b.game];
+  u.hand={game:b.game,bet:n,max,choice:b.choice||'normal',step:0,chance:1,mult:0,kind:'steps'};
+  return
+ }
+ const h=u.hand;
+ if(b.move==='Collect'){
+  check(h.step>0);return ['Collected after '+h.step+' steps',h.mult]
+ }
+ check(b.move==='Pick'&&h.step<h.max);
+ const i=h.step,p=stepProbability(h.game,h.choice,i);
+ if(h.game==='Mines'){
+  h.picks ||= [];
+  check(Number.isInteger(b.cell)&&b.cell>=0&&b.cell<25&&!h.picks.includes(b.cell),'Choose an unopened tile');
+  h.picks.push(b.cell)
+ }
+ if(random()>=p)return [h.game==='Mines'?'Mine on tile '+(b.cell+1):'Lost on step '+(i+1),0];
+ h.step++;h.chance*=p;h.mult=.99/h.chance;
+ if(h.step===h.max)return ['Completed '+h.max+' steps',h.mult]
+}
+
+function settle(b,random){
+ const r=random(), choice=b.choice,t=b.target;
+ switch(b.game){
+ case 'Crimson Vault':{
+ let paidLines,grid,winning,freeSpins=0,i=0,sum=0;const replayBoards=[];
+      const SYMS = [
+        { id: '7',   label: '7',   color: '#e23744', w: 5,  pays: { 3: 3.1,  4: 12.4, 5: 62   } },
+        { id: 'D',   label: '◆',   color: '#38bdf8', w: 8,  pays: { 3: 1.89, 4: 7.44, 5: 31   } },
+        { id: 'B',   label: 'BAR', color: '#f59e0b', w: 11, pays: { 3: 1.24, 4: 4.96, 5: 18.6 } },
+        { id: 'C',   label: 'Cherries',   color: '#ec4899', w: 14, pays: { 3: 0.93, 4: 3.1,  5: 9.3  } },
+        { id: 'A',   label: 'A',   color: '#e5e7eb', w: 18, pays: { 3: 0.5,  4: 1.55, 5: 4.96 } },
+        { id: 'K',   label: 'K',   color: '#a4a8b8', w: 20, pays: { 3: 0.37, 4: 1.24, 5: 3.72 } },
+        { id: 'Q',   label: 'Q',   color: '#6d7182', w: 22, pays: { 3: 0.31, 4: 0.93, 5: 3.1  } },
+        { id: 'W',   label: 'W',   color: '#e23744', w: 4,  pays: { 3: 4.96, 4: 21.7, 5: 93   }, wild: true },
+        { id: 'S',   label: '★',   color: '#f59e0b', w: 2,  pays: {}, scatter: true },
+      ];
+      const byId = Object.fromEntries(SYMS.map(s => [s.id, s]));
+      const totalW = SYMS.reduce((a, b) => a + b.w, 0);
+
+      // 20 standard 5×3 paylines (row index per reel 0..4)
+      const LINES = [
+        [1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],
+        [0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0],
+        [2,1,1,1,2],[1,0,1,0,1],[1,2,1,2,1],[0,1,0,1,0],[2,1,2,1,2],
+        [1,1,0,1,1],[1,1,2,1,1],[0,0,2,0,0],[2,2,0,2,2],[0,2,2,2,0],
+      ];
+
+      function pickSym() {
+        let r = random() * totalW;
+        for (const s of SYMS) { r -= s.w; if (r <= 0) return s.id; }
+        return 'Q';
+      }
+      function evaluate(isFS) {
+        paidLines=[];
+        const winSet = new Set();
+        const hitLabels = [];
+        let totalMult = 0;
+
+        LINES.forEach((line, idx) => {
+          const syms = line.map((r, c) => grid[c][r]);
+          if (syms[0] === 'S') return;
+          let target = syms[0];
+          if (target === 'W') {
+            const firstNonWild = syms.find(x => x !== 'W' && x !== 'S');
+            target = firstNonWild || 'W';
+          }
+          let count = 0;
+          for (let c = 0; c < 5; c++) {
+            if (syms[c] === target || syms[c] === 'W') count++;
+            else break;
+          }
+          const pay = byId[target].pays[count];
+          if (pay && pay > 0) {
+            totalMult += pay;
+            hitLabels.push(`L${idx + 1}: ${count}×${byId[target].label} (${pay}×)`);
+            for (let c = 0; c < count; c++) winSet.add(`${c},${line[c]}`);
+            paidLines.push(line.slice(0,count).map((y,x)=>[x,y]));
+          }
+        });
+
+        // Scatters anywhere
+        let scatCount = 0;
+        const scatCoords = [];
+        for (let c = 0; c < 5; c++) for (let r = 0; r < 3; r++) {
+          if (grid[c][r] === 'S') { scatCount++; scatCoords.push(`${c},${r}`); }
+        }
+        let triggeredFS = false;
+        if (scatCount >= 3) {
+          freeSpins += 10;
+          triggeredFS = true;
+          scatCoords.forEach(k => winSet.add(k));
+        }
+
+        if (isFS) totalMult *= 2;
+        return { winSet, hitLabels, totalMult, triggeredFS };
+      }
+
+ do{
+  if(i)freeSpins--;
+  grid=Array.from({length:5},()=>Array.from({length:3},pickSym));
+  const evaluation=evaluate(i>0);winning=evaluation.winSet;
+  if(freeSpins&&replayBoards.length<15)replayBoards.push({grid,left:freeSpins});
+  sum+=evaluation.totalMult;check(++i<1000)
+ }while(freeSpins);
+ return [i===1?'Final reels':i+' spins · Final reels',sum,{columns:5,replayBoards,cells:Array.from({length:15},(_,j)=>grid[j%5][Math.floor(j/5)]),hits:[...winning].map(k=>{const [c,r]=k.split(',').map(Number);return r*5+c})}]
+ }
+ case 'Magma Hold Bonus':
+ case 'Magma Hold':{
+ const buy=b.game==='Magma Hold Bonus';if(buy)check(Math.round(b.amount*100)%40===0,'Use 40x stake');
+      const SYMS = [
+        { k: 'ember', l: 'Ember', v: 0.4, c: '#f97316', bg: '#221410' },
+        { k: 'ruby',  l: 'Ruby',  v: 0.8, c: '#e23744', bg: '#241216' },
+        { k: 'coin',  l: 'Coin',  v: 1.4, c: '#f59e0b', bg: '#241c10' },
+        { k: 'vault', l: 'Crown', v: 3.0, c: '#fde68a', bg: '#261f12' },
+        { k: 'bar',   l: 'Obsid', v: 0.25, c: '#94a3b8', bg: '#16181f' },
+      ];
+      function makeOrb(bet) {
+        const r = random();
+        if (r < 0.002) return { orb: true, label: 'MAJOR', mult: 150, val: bet * 150, jp: true };
+        if (r < 0.009) return { orb: true, label: 'MINOR', mult: 50, val: bet * 50, jp: true };
+        if (r < 0.040) return { orb: true, label: 'MINI', mult: 20, val: bet * 20, jp: true };
+        const pool = [1, 1, 2, 2, 2, 3, 4, 5, 8, 12];
+        const m = pool[Math.floor(random() * pool.length)];
+        return { orb: true, label: m + '×', mult: m, val: bet * m, jp: false };
+      }
+
+ const grid=Array.from({length:15},(_,i)=>(buy?[2,7,12].includes(i):random()<.03871756484)?makeOrb(1):SYMS[Math.floor(random()*SYMS.length)]);
+ const locked=grid.map(c=>c.orb?c:null),steps=[];
+ if(locked.filter(Boolean).length>=3){
+  let respins=3;
+  while(respins&&!locked.every(Boolean)){
+   let hit=false;const added=[];
+   for(let i=0;i<15;i++)if(!locked[i]&&random()<.05671509706){locked[i]=makeOrb(1);hit=true;added.push(i)}
+   steps.push(added)
+   respins=hit?3:respins-1
+  }
+  return [locked.filter(Boolean).length+' orbs',(locked.reduce((s,c)=>s+(c?.val||0),0)+(locked.every(Boolean)?1000:0))/(buy?40:1),{columns:5,steps,initial:grid.map(c=>c.label||c.l),cells:locked.map(c=>c?.label||'–'),hits:locked.flatMap((c,i)=>c?[i]:[])}]
+ }
+ let win=0;
+ for(let i=0;i<15;i+=5)if(!grid[i].orb&&grid[i].k===grid[i+1].k&&grid[i].k===grid[i+2].k)win+=grid[i].v*2;
+ return ['Final reels',win,{columns:5,cells:grid.map(c=>c.label||c.l),hits:[0,5,10].flatMap(j=>!grid[j].orb&&grid[j].k===grid[j+1].k&&grid[j].k===grid[j+2].k?[j,j+1,j+2]:[])}]
+ }
+ case 'Olympus Vault Bonus':
+ case 'Olympus Vault':{
+ const buy=b.game==='Olympus Vault Bonus';if(buy)check(Math.round(b.amount*100)%65===0,'Use 65x stake');
+ const tumbles=[],replayBoards=[];
+      const SYMS = [
+        { id: 'CR', label: '♛', col: '#f59e0b', w: 5,  p8: 0.36,  p10: 0.90,  p12: 1.80 },
+        { id: 'GM', label: '◆', col: '#e23744', w: 8,  p8: 0.144, p10: 0.36,  p12: 0.90 },
+        { id: 'CH', label: '▲', col: '#8b5cf6', w: 11, p8: 0.09,  p10: 0.216, p12: 0.54 },
+        { id: 'RG', label: '●', col: '#38bdf8', w: 14, p8: 0.054, p10: 0.144, p12: 0.36 },
+        { id: 'H1', label: '♣', col: '#22c55e', w: 18, p8: 0.029, p10: 0.065, p12: 0.18 },
+        { id: 'H2', label: '♠', col: '#a4a8b8', w: 20, p8: 0.018, p10: 0.043, p12: 0.108 },
+        { id: 'H3', label: '♥', col: '#ec4899', w: 22, p8: 0.014, p10: 0.036, p12: 0.09 },
+        { id: 'SC', label: '★', col: '#facc15', w: 2,  scatter: true },
+      ];
+      const byId = Object.fromEntries(SYMS.map(x => [x.id, x]));
+      const totalW = SYMS.reduce((a, b) => a + b.w, 0);
+      const COLS = 6, ROWS = 5;
+      const ORBS = [2, 3, 5, 10, 15, 25, 50, 100];
+
+      function randSym(allowOrb = true, bonusOdds = false) {
+        if (allowOrb && random() < (bonusOdds ? 0.056 : 0.012)) {
+          const val = ORBS[Math.floor(Math.pow(random(), 2.6) * ORBS.length)];
+          return { id: 'ORB', label: val + '×', col: '#22c55e', mult: val };
+        }
+        let r = random() * totalW;
+        for (const s of SYMS) { r -= s.w; if (r <= 0) return { ...s }; }
+        return { ...SYMS[6] };
+      }
+
+ let freeSpins=buy?10:0,cumMult=0,board,sum=0,i=0;
+ do{
+ const isFree=i>0,isBuy=buy&&!i;if(isFree)freeSpins--;
+        board = Array.from({ length: COLS }, () => Array.from({ length: ROWS }, () => randSym(true, isFree || isBuy)));
+        if(isBuy)[[0,1],[2,2],[4,1],[5,3]].forEach(([c,r])=>{board[c][r]={...byId.SC}});
+        let spinBaseMult = 0;
+        let spinOrbs = 0;
+        let scattersFound = 0;
+        for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (board[c][r].scatter) scattersFound++;
+        if (!isBuy && scattersFound >= 4) {
+          freeSpins += 10;
+}
+        for (let tumble = 0; tumble < 8; tumble++) {
+          const counts = {};
+          for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+            const id = board[c][r].id;
+            if (id === 'ORB' || id === 'SC') continue;
+            counts[id] = (counts[id] || []);
+            counts[id].push([c, r]);
+          }
+          const winCoords = [];
+          let stepMult = 0;
+          Object.entries(counts).forEach(([id, coords]) => {
+            if (coords.length >= 8) {
+              const sObj = byId[id];
+              const pay = coords.length >= 12 ? sObj.p12 : coords.length >= 10 ? sObj.p10 : sObj.p8;
+              stepMult += pay;
+              winCoords.push(...coords);
+            }
+          });
+          if (!winCoords.length) break;
+          if(tumbles.length<5)tumbles.push({cells:Array.from({length:30},(_,j)=>board[j%6][Math.floor(j/6)].label),hits:winCoords.map(([x,y])=>y*6+x)});
+
+          const winSet = new Set(winCoords.map(([c,r]) => `${c},${r}`));
+          spinBaseMult += stepMult;
+          for (let c = 0; c < COLS; c++) {
+            const kept = [];
+            for (let r = ROWS - 1; r >= 0; r--) {
+              if (!winSet.has(`${c},${r}`)) kept.push(board[c][r]);
+            }
+            while (kept.length < ROWS) kept.push(randSym(true, isFree || isBuy));
+            for (let r = ROWS - 1, k = 0; r >= 0; r--, k++) board[c][r] = kept[k];
+          }
+}
+        // Collect multiplier orbs on grid
+        for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+          if (board[c][r].id === 'ORB') spinOrbs += board[c][r].mult;
+        }
+        let appliedMult = 1;
+        if (spinBaseMult > 0) {
+          if (isFree || isBuy) {
+            cumMult += spinOrbs;
+            appliedMult = Math.max(1, cumMult);
+          } else {
+            appliedMult = Math.max(1, spinOrbs);
+          }
+        }
+        // Separate scales include retriggers and the paid 65x bonus opener.
+        const payScale = isBuy || isFree ? 0.99647003 : 1.16023345;
+        const totalMult = spinBaseMult * appliedMult * payScale;
+
+ if(freeSpins&&replayBoards.length<15)replayBoards.push({cells:Array.from({length:30},(_,j)=>board[j%6][Math.floor(j/6)].label),left:freeSpins});
+ sum+=totalMult;check(++i<1000)
+ }while(freeSpins);
+ return [i===1?'Final grid':i+' spins · Final grid',sum/(buy?65:1),{columns:6,tumbles,replayBoards,cells:Array.from({length:30},(_,j)=>board[j%6][Math.floor(j/6)].label)}]
+ }
+ case 'Cases':
+ case 'Case Battles':{
+      const SPADE_CASES = [
+        { id: 'street', name: 'Street Case', price: 5, items: [
+          { name: 'Canvas Cap', val: 1.06, w: 44, r: 'common', icon: 'shield' },
+          { name: 'Graphic Tee', val: 2.27, w: 28, r: 'common', icon: 'shirt' },
+          { name: 'Retro Runners', val: 6.02, w: 16, r: 'uncommon', icon: 'footprints' },
+          { name: 'Tech Jacket', val: 13.46, w: 8, r: 'rare', icon: 'zap' },
+          { name: 'Limited Hoodie', val: 31.89, w: 3, r: 'epic', icon: 'sparkles' },
+          { name: 'Obsidian Watch', val: 85.03, w: 1, r: 'legendary', icon: 'watch' },
+        ]},
+        { id: 'cyber', name: 'Cyber Case', price: 25, items: [
+          { name: 'Keycap Set', val: 4.61, w: 42, r: 'common', icon: 'keyboard' },
+          { name: 'Wireless Mouse', val: 10.54, w: 28, r: 'common', icon: 'mouse' },
+          { name: 'DAC Amp', val: 25.03, w: 17, r: 'uncommon', icon: 'headphones' },
+          { name: 'OLED Monitor', val: 62.57, w: 8, r: 'rare', icon: 'monitor' },
+          { name: 'Custom GPU', val: 158.06, w: 4, r: 'epic', icon: 'cpu' },
+          { name: 'Full Rig Bundle', val: 428.09, w: 1, r: 'legendary', icon: 'laptop' },
+        ]},
+        { id: 'vault', name: 'Gold Vault', price: 100, items: [
+          { name: 'Silver Bar', val: 18.85, w: 44, r: 'common', icon: 'box' },
+          { name: 'Signet Ring', val: 43.75, w: 27, r: 'uncommon', icon: 'circle' },
+          { name: 'Chronograph', val: 104.34, w: 16, r: 'rare', icon: 'clock' },
+          { name: 'Bullion Coin', val: 255.80, w: 8, r: 'epic', icon: 'coins' },
+          { name: 'Diamond Chain', val: 639.49, w: 4, r: 'epic', icon: 'gem' },
+          { name: 'Royal Crown', val: 1615.56, w: 1, r: 'legendary', icon: 'crown' },
+        ]},
+        { id: 'roller', name: 'High Roller', price: 250, items: [
+          { name: 'Carbon Case', val: 47.29, w: 45, r: 'common', icon: 'briefcase' },
+          { name: 'Pro Camera', val: 107.19, w: 26, r: 'uncommon', icon: 'camera' },
+          { name: 'Swiss Diver', val: 264.81, w: 16, r: 'rare', icon: 'compass' },
+          { name: 'Gold Reserve', val: 617.88, w: 8, r: 'epic', icon: 'award' },
+          { name: 'Hypercar Key', val: 1639.28, w: 4, r: 'legendary', icon: 'key' },
+          { name: 'Apex Trophy', val: 4098.20, w: 1, r: 'legendary', icon: 'trophy' },
+        ]},
+      ];
+
+ const format=b.game==='Case Battles'&&typeof choice==='string'&&/^(street|cyber|vault):(2|3|4|2v2):([123]):([01]):([01])$/.exec(choice);
+ const box=b.custom||SPADE_CASES.find(c=>c.id===(format?format[1]:choice));
+ check(box&&b.amount===box.price*(format?Number(format[3]):1),'Match the case price');
+ function pick(){
+ let x=random()*box.items.reduce((a,c)=>a+c.w,0);
+ return box.items.find(c=>(x-=c.w)<0)
+ }
+ if(format){
+  const team=format[2]==='2v2',seats=team?4:Number(format[2]),rounds=Number(format[3]);
+  const crazy=format[4]==='1',terminal=format[5]==='1';
+  const hands=Array.from({length:seats},()=>[]);
+  for(let j=0;j<rounds;j++)for(const hand of hands)hand.push(pick());
+  const totals=hands.map(h=>h.reduce((sum,x)=>sum+Math.round(x.val*100),0));
+  const values=terminal?hands.map(h=>Math.round(h[rounds-1].val*100)):totals;
+  const scores=team?[values[0]+values[1],values[2]+values[3]]:values;
+  const best=crazy?Math.min(...scores):Math.max(...scores);
+  const ties=scores.flatMap((v,i)=>v===best?[i]:[]);
+  const winner=ties[Math.floor(r*ties.length)]*(team?2:1);
+  const pot=totals.reduce((a,b)=>a+b,0)/100;
+  return [format[2]+' · '+rounds+' round(s) · '+(team?'Team '+(winner?'B':'A'):'Seat '+(winner+1))+' wins',winner===0?pot/(team?2:1)/b.amount:0,{hands:hands.map(h=>h.map(x=>x.name)),winner,pot}]
+ }
+ const a=pick();
+ if(b.game==='Cases')return [a.name,a.val/box.price];
+ const bot=pick(),won=a.val>bot.val||(a.val===bot.val&&r<.5);
+ return [a.name+' vs computer · '+bot.name,won?(a.val+bot.val)/box.price:0]
+ }
+ case 'Upgrader':{
+ check(Number.isFinite(t)&&t>=1.01&&t<=1000);
+ return r<.99/t?['Upgraded',t]:['Miss',0]
+ }
+ case 'Trade-Up':return ['Cash exchange',.4+Math.pow(r,2.8/.59-1)*2.8];
+ case 'Jackpot':{
+ const stakes=Array.from({length:3},()=>cash(b.amount*(.4+random()*1.4)));
+ const pot=b.amount+stakes.reduce((a,b)=>a+b,0);
+ return ['3 computer opponents · Pot $'+cash(pot),r*pot<b.amount?.99*pot/b.amount:0,{stakes,ticket:r}]
+ }
+
+ case 'Coinflip':{
+  check(['heads','tails'].includes(choice));const face=r<.5?'heads':'tails';
+  return [face,choice===face?1.98:0]
+ }
+ case 'Roulette':{
+  check(['red','black','green'].includes(choice));const n=Math.floor(15*r),color=n===0?'green':n%2?'red':'black';
+  return [n+' '+color,color===choice?(n===0?14.85:2.121):0]
+ }
+ case 'Dice':{
+  check(['over','under'].includes(choice)&&amount(t)>=1&&t<=99);
+  const roll=Math.floor(r*10001)/100,over=choice==='over';
+  return [roll,(over?roll>t:roll<t)?99/((over?100-t:t)*10000/10001):0,{threshold:t,over}]
+ }
+ case 'Limbo':{
+  check(amount(t)>=1.01&&t<=1000);
+  const draw=Math.max(1,Math.min(10000,Math.floor(99/(1-r))/100));
+  return [draw,draw>=t?t:0]
+ }
+
+ case 'Plinko':{
+      const M = {
+        8:  { low:[5.62,2.1,1.1,1,0.5,1,1.1,2.1,5.62], medium:[13.12,3,1.3,0.7,0.4,0.7,1.3,3,13.12], high:[28.92,4,1.5,0.3,0.2,0.3,1.5,4,28.92] },
+        12: { low:[10.42,3,1.6,1.4,1.1,1,0.5,1,1.1,1.4,1.6,3,10.42], medium:[33.22,11,4,2,1.1,0.6,0.3,0.6,1.1,2,4,11,33.22], high:[168.64,23.97,8.09,2,0.7,0.2,0.2,0.2,0.7,2,8.09,23.97,168.64] },
+        16: { low:[16.42,9,2,1.4,1.4,1.2,1.1,1,0.5,1,1.1,1.2,1.4,1.4,2,9,16.42], medium:[113.82,41,10,5,3,1.5,1,0.5,0.3,0.5,1,1.5,3,5,10,41,113.82], high:[1006.04,130.03,26.01,9,4,2,0.2,0.2,0.2,0.2,0.2,2,4,9,26.01,130.03,1006.04] },
+      };
+  check([8,12,16].includes(t)&&['low','medium','high'].includes(choice))
+  const path=Array.from({length:t},()=>random()<.5?0:1),slot=path.reduce((a,b)=>a+b);
+  return ['Slot '+slot,M[t][choice][slot],{path}]
+ }
+ case 'Keno':{
+  const picks=Array.isArray(b.target)?b.target:null;
+  const t=picks?picks.length:b.target;
+  const chosen=new Set(picks||[]);
+  if(picks)check(chosen.size===t&&picks.every(k=>Number.isInteger(k)&&k>=1&&k<=40),'Choose unique numbers from 1 to 40');
+  else if(Number.isInteger(t)&&t>=1&&t<=10)for(let i=1;i<=t;i++)chosen.add(i);
+      const PT = {
+        low: {1:[0.7,1.86],2:[0,2,3.83],3:[0,1.1,1.38,26.11],4:[0,0,2.2,7.91,90.17],5:[0,0,1.5,4.2,13.01,302.28],6:[0,0,1.1,2,6.2,99.99,698.83],7:[0,0,1.1,1.6,3.5,15.01,226.63,700.43],8:[0,0,1.1,1.5,2,5.5,39,100,728.57],9:[0,0,1.1,1.3,1.7,2.5,7.49,46.56,249.83,999.3],10:[0,0,1.1,1.2,1.3,1.8,3.85,13.03,50.12,250.61,1002.43]},
+        medium: {1:[0.4,2.76],2:[0,1.81,5.09],3:[0,0,2.8,50.01],4:[0,0,1.7,10.02,100.6],5:[0,0,1.4,4,14.01,391.21],6:[0,0,0,3.01,9.02,180.3,697.52],7:[0,0,0,2,7,30.01,400.15,842.36],8:[0,0,0,2,4,11.01,67.05,412.19,900.69],9:[0,0,0,2,2.5,5,15.01,102.87,500.29,1000.59],10:[0,0,0,1.6,2,4,7,26.45,100.03,500.13,1000.26]},
+        high: {1:[0,3.96],2:[0,0,17.16],3:[0,0,0,81.51],4:[0,0,0,10.01,259.24],5:[0,0,0,4.51,48.05,449.57],6:[0,0,0,0,11,350,710.22],7:[0,0,0,0,7,90.03,400.15,824.09],8:[0,0,0,0,5,20.01,270.12,603.27,900.39],9:[0,0,0,0,4,11,56.02,500.18,852.4,1000.36],10:[0,0,0,0,3.5,8,13,62.99,496.65,799.93,999.92]},
+      };
+  check(Number.isInteger(t)&&t>=1&&t<=10&&['low','medium','high'].includes(choice));
+  const keys=new Set();while(keys.size<10)keys.add(1+Math.floor(random()*40));
+  const hits=[...keys].filter(k=>chosen.has(k)).length;
+  return [[...keys].join(' ')+' · '+hits+' matches',PT[choice][t][hits]]
+ }
+ case 'Wheel':{
+      const tbl = (n, r) => r === 'low' ? Array.from({ length: n }, (_, i) => [1.5,1.5,1.2,1.2,1.2,1.1,1.1,1.1,0,0][i % 10]) : r === 'high' ? Array.from({ length: n }, (_, i) => i === 0 ? Math.min(49.5, n * 0.99) : 0) : Array.from({ length: n }, (_, i) => [0,1.5,0,1.7,0,2,0,1.5,0,3.2][i % 10]);
+  check([10,20,30,40].includes(t)&&['low','medium','high'].includes(choice));
+  const i=Math.floor(t*r);return ['Segment '+(i+1),tbl(t,choice)[i],{count:t}]
+ }
+ case 'Baccarat':{
+  const side=choice;check(['banker','player','tie'].includes(side))
+      const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+      const SUITS = [{s:'♠',r:false},{s:'♥',r:true},{s:'♦',r:true},{s:'♣',r:false}];      const draw = () => {
+        const rank = RANKS[Math.floor(random() * 13)];
+        const val = rank === 'A' ? 1 : (['10','J','Q','K'].includes(rank) ? 0 : +rank);
+        return { rank, suit: SUITS[Math.floor(random() * 4)], val };
+      };
+      const score = h => h.reduce((a, c) => a + c.val, 0) % 10;        const pH = [draw(), draw()], bH = [draw(), draw()];
+        let ps = score(pH), bs = score(bH);
+        if (ps < 8 && bs < 8) {
+          let p3 = null;
+          if (ps <= 5) { p3 = draw(); pH.push(p3); ps = score(pH); }
+          if (p3 === null) { if (bs <= 5) { bH.push(draw()); bs = score(bH); } }
+          else {
+            const v = p3.val;
+            if (bs <= 2 || (bs === 3 && v !== 8) || (bs === 4 && v >= 2 && v <= 7) || (bs === 5 && v >= 4 && v <= 7) || (bs === 6 && (v === 6 || v === 7))) {
+              bH.push(draw()); bs = score(bH);
+            }
+          }
+        }        const outcome = ps > bs ? 'player' : bs > ps ? 'banker' : 'tie';        let mult = 0;
+        if (outcome === side) mult = side === 'player' ? 2.005 : side === 'banker' ? 1.951 : 10.375;
+        else if (outcome === 'tie') mult = 1; // push on tie
+  return ['Player '+ps+' · Banker '+bs,mult,{rows:[pH,bH].map(h=>h.map(c=>c.rank+c.suit.s))}]
+ }
+ case 'Dragon Tiger':{
+  const pick=choice;check(['dragon','tiger','tie'].includes(pick))
+        const dVal = Math.floor(random() * 13);
+        const tVal = Math.floor(random() * 13);        const winner = dVal > tVal ? 'dragon' : tVal > dVal ? 'tiger' : 'tie';
+        let mult = 0;
+        if (pick === winner) mult = winner === 'tie' ? 12.87 : 2.062;
+        else if (winner === 'tie' && pick !== 'tie') mult = 0.5;
+  return ['Dragon '+(dVal+1)+' · Tiger '+(tVal+1),mult]
+ }
+ case 'Diamonds':{
+      const GEMS = [
+        { n: 'Ruby', c: '#e23744' }, { n: 'Emerald', c: '#22c55e' }, { n: 'Sapphire', c: '#38bdf8' },
+        { n: 'Amber', c: '#f59e0b' }, { n: 'Amethyst', c: '#8b5cf6' }, { n: 'Pink', c: '#ec4899' }, { n: 'Silver', c: '#e5e7eb' },
+      ];        const roll = Array.from({ length: 5 }, () => GEMS[Math.floor(random() * GEMS.length)]);
+        const cnt = {}; roll.forEach(g => cnt[g.n] = (cnt[g.n] || 0) + 1);
+        const freqs = Object.values(cnt).sort((a,b) => b - a);
+        let label = 'No Match', mult = 0;
+        if (freqs[0] === 5) { label = '5 of a Kind'; mult = 67; }
+        else if (freqs[0] === 4) { label = '4 of a Kind'; mult = 5; }
+        else if (freqs[0] === 3 && freqs[1] === 2) { label = 'Full House'; mult = 4; }
+        else if (freqs[0] === 3) { label = '3 of a Kind'; mult = 3; }
+        else if (freqs[0] === 2 && freqs[1] === 2) { label = 'Two Pair'; mult = 2; }
+        else if (freqs[0] === 2) { label = 'One Pair'; mult = 0.1; }
+  return [roll.map(g=>g.n).join(' ')+' · '+label,mult]
+ }
+ case 'Crash':case 'Slide':{
+  check(amount(t)>=1.01&&t<=100);
+  const draw=Math.min(b.game==='Slide'?200:100,Math.max(1,Math.floor(99/(1-r))/100));
+  return [draw,draw>=t?t:0]
+ }
+ case 'Mines':case 'Tower':case 'Chicken Cross':case 'Pump':{
+  check(Number.isInteger(t)&&t>=1&&t<=({Mines:24,Tower:8,'Chicken Cross':6,Pump:10})[b.game]);
+  let chance=1;
+  for(let i=0;i<t;i++){
+    const p=stepProbability(b.game,choice,i);chance*=p;
+    if(random()>=p)return ['Lost on step '+(i+1),0]
+  }
+  return ['Collected after '+t+' steps',.99/chance]
+ }
+ default:check(false,'Game unavailable')
+ }
+}
+      const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+      const SUITS = [{s:'♠',r:false},{s:'♥',r:true},{s:'♦',r:true},{s:'♣',r:false}];
+      function makeDeck() {
+        const d = [];
+        for (const r of RANKS) for (const s of SUITS) d.push({ r, s, v: RANKS.indexOf(r) + 2 });
+        for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+        return d;
+      }
+      function evalHand(h) {
+        const vs = h.map(c => c.v).sort((a,b) => a - b);
+        const suits = new Set(h.map(c => c.s.s));
+        const isFlush = suits.size === 1;
+        const isStraight = vs.every((v, i) => i === 0 || v === vs[i-1] + 1) || JSON.stringify(vs) === '[2,3,4,5,14]';
+        const cnt = {};
+        vs.forEach(v => cnt[v] = (cnt[v] || 0) + 1);
+        const freqs = Object.values(cnt).sort((a,b) => b - a);
+        if (isFlush && isStraight && vs[0] === 10) return ['Royal Flush', 800];
+        if (isFlush && isStraight) return ['Straight Flush', 50];
+        if (freqs[0] === 4) return ['4 of a Kind', 22.7];
+        if (freqs[0] === 3 && freqs[1] === 2) return ['Full House', 9];
+        if (isFlush) return ['Flush', 6];
+        if (isStraight) return ['Straight', 4];
+        if (freqs[0] === 3) return ['3 of a Kind', 3];
+        if (freqs[0] === 2 && freqs[1] === 2) return ['Two Pair', 2];
+        const highPair = Object.entries(cnt).some(([v, c]) => c === 2 && +v >= 11);
+        if (highPair) return ['Jacks or Better', 1];
+        return ['No Hand', 0];
+      }
+
+function showHand(h){
+ if(h?.kind==='steps')return {kind:'steps',game:h.game,bet:h.bet,step:h.step,max:h.max,mult:h.mult,picks:h.picks||[]};
+ if(!h)return null;
+ return {game:h.game,bet:h.bet,cards:h.cards.map(face),dealer:h.dealer&&face(h.dealer[0]),mult:h.mult}
+}
+const face=c=>c.r+c.s.s;
+function cards(u,b,bet){
+ const draw=()=>{const v=1+Math.floor(random()*13);return {v,r:v===1?'A':v>10?'JQK'[v-11]:String(v),s:SUITS[Math.floor(random()*4)]}};
+ const start=!u.hand;
+ if(start){
+  if(b.game==='Video Poker'){
+   const deck=makeDeck();u.hand={game:b.game,bet,cards:deck.splice(0,5),deck};return
+  }
+  if(b.game==='HiLo'){u.hand={game:b.game,bet,cards:[draw()],mult:1};return}
+  u.hand={game:b.game,bet,cards:[draw(),draw()],dealer:[draw(),draw()]}
+ }
+ const h=u.hand,p=h.cards,d=h.dealer,m=b.move;
+ if(h.game==='Video Poker'){
+  check(m==='Draw'&&Array.isArray(b.hold)&&b.hold.length<=5&&b.hold.every(i=>Number.isInteger(i)&&i>=0&&i<5));
+  const final=p.map((c,i)=>b.hold.includes(i)?c:h.deck.pop());
+  const [label,mult]=evalHand(final);return [label,mult,{rows:[final.map(face)]}]
+ }
+ if(h.game==='HiLo'){
+  if(m==='Skip'){p[0]=draw();return}
+  if(m==='Collect'){check(h.mult>1);return [face(p[0]),h.mult]}
+  check(['Higher','Lower'].includes(m)&&h.mult<100000);
+  const v=p[0].v,c=draw(),hi=m==='Higher',prob=(hi?(v===1?12:14-v):(v===13?12:v))/13;
+  if(!(hi?(v===1?c.v>v:c.v>=v):(v===13?c.v<v:c.v<=v)))return [face(p[0])+' → '+face(c),0];
+  h.mult*=(h.mult===1?.99:1)/prob;p[0]=c;return
+ }
+ function score(cs){const n=cs.reduce((a,c)=>a+Math.min(c.v,10),0);return n<=11&&cs.some(c=>c.v===1)?n+10:n}
+ const end=mult=>['You '+score(p)+' · Dealer '+score(d)+(score(p)>21?' · Bust':''),mult,{rows:[p.map(face),d.map(face)]}];
+ if(start){
+  if(score(d)===21)return end(score(p)===21?1:0);
+  if(score(p)===21)return end(2.5);
+  return
+ }
+ check(m==='Hit'||m==='Stand'||(m==='Double'&&p.length===2));
+ if(m!=='Stand')p.push(draw());
+ if(score(p)>21)return end(0);
+ if(m==='Hit'&&score(p)<21)return;
+ while(score(d)<17)d.push(draw());
+ return end(score(d)>21||score(p)>score(d)?2:score(p)===score(d)?1:0)
+}
+
+
+
+ function run(trace){
+  const u={},g=trace.game;
+  random=stream(trace);
+  const steps=Object.hasOwn(stepsGames,g)&&trace.manual;
+  const interactive=steps||['Blackjack','HiLo','Video Poker'].includes(g);
+  let bet=amount(trace.amount);
+  const step=b=>steps?advance(u,b,bet):cards(u,b,bet);
+  let outcome=interactive?step({game:g,choice:trace.choice}):settle(trace,random);
+  for(const m of trace.moves){
+   check(!outcome&&interactive,'Hand already closed');
+   if(m.move==='Double')bet=cash(bet*2);
+   outcome=step(m)
+  }
+  if(!outcome)return {hand:{...showHand(u.hand),choice:u.hand.choice,trace:JSON.stringify(trace)}};
+  const [draw,mult,board]=outcome;
+  check(Number.isFinite(mult)&&mult>=0,'Invalid result');
+  return {result:{bet,draw,mult,board,game:g.replace(/ Bonus$/,'')}}
+ }
+ function verify(row){
+  try{
+   const trace=JSON.parse(row.trace),r=run(trace).result;
+   if(!r||r.bet!==row.bet||r.game!==row.game||r.draw!==row.draw||Math.abs(r.mult-row.mult)>1e-8)return 'Replay mismatch';
+   if(Math.abs(row.payout-r.mult*r.bet)>.010001)return 'Check payout';
+   return 'Match'
+  }catch{return 'Cannot replay'}
+ }
+ function restore(s){
+  if(s?.hand?.trace&&!s.hand.cards&&!s.hand.kind){
+    const h=run(JSON.parse(s.hand.trace)).hand;
+    check(h,'Invalid saved hand');s.hand=h
+  }
+  return s
+ }
+ function play(base,action,data){
+  const moving=action==='move',prior=base.hand;
+  check(moving===!!prior,'Finish your current hand first.');
+  const trace=moving?JSON.parse(prior.trace):{
+   game:data.game,amount:data.amount,choice:data.choice,target:data.target,manual:!!data.manual,
+   client:String(state.clientSeed||'spade').slice(0,48),
+   seed:Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''),moves:[]
+  };
+  if(moving)trace.moves.push({move:data.move,cell:data.cell,hold:data.hold});
+  check(JSON.stringify(trace).length<=6000,'Collect this hand before continuing.');
+  if(trace.game==='Cases'&&String(trace.choice).startsWith('custom_'))trace.custom=base.custom?.find(x=>x.id===trace.choice);
+  const fromItems=!!data.slots?.length,stake=fromItems?0:moving?data.move==='Double'?prior.bet:0:amount(data.amount);
+  check(base.balance>=stake,'Insufficient balance');
+  if(!moving||stake){
+   const cost=stake+(moving?prior.bet:0);
+   check(!roomSettings.maintenance&&!(base.cooldownUntil>Date.now()),'Play is paused');
+   for(const cap of [base.personalMaxBet,roomSettings.maxBet])check(!cap||cost<=cap,'Over the bet limit')
+  }
+  const {hand,result}=run(trace);
+  const s={...base,balance:cash(base.balance-stake),hand:hand||null,result,preview:true};
+  const local={seed:trace.seed,client:trace.client,open:!!hand};
+  if(result){
+   const {bet,mult,draw}=result,raw=bet*mult*100+(base.localCarry||0),payout=mult?Math.round(raw)/100:0;
+   const kept=!!payout&&(fromItems||data.game==='Cases'&&data.keep===true);
+   const gain=Math.round(payout*100)-Math.round(bet*100);
+   const skim=!kept&&gain>=500?Math.round(gain*(base.vaultSkimPct||0)/100)/100:0;
+   s.localCarry=raw-payout*100;
+   s.balance=cash(s.balance+(kept?0:payout)-skim);s.vault=cash((base.vault||0)+skim);
+   s.profit=cash((s.profit||0)+payout-bet);s.wagered=cash((s.wagered||0)+bet);
+   s.count=(s.count||0)+1;s.wins=(s.wins||0)+Number(payout>bet);s.biggestWin=Math.max(s.biggestWin||0,payout);
+   Object.assign(result,{roundId:data.opId,payout,kept,skim,ts:Date.now()});
+   if(fromItems||kept){
+    s.bag=(base.bag||[]).filter((x,i)=>!data.slots?.includes(i));
+    if(kept){
+     check(s.bag.length<200&&payout<=1e7,'Inventory limit');
+     s.bag.unshift({uid:data.opId,name:data.game==='Cases'?String(draw):data.game+' '+mult.toFixed(2)+'×',val:payout,r:'rare'})
+    }
+   }
+   const {board,...record}=result;
+   s.lastRound=record;s.history=[record,...(base.history||[])].slice(0,20);
+   s.receiptsLocal=[{...record,trace:JSON.stringify(trace)},...(base.receiptsLocal||[])].slice(0,8);
+   Object.assign(local,{mult,draw,estimate:payout})
+  }
+  return {s,packet:{...data,action,local}}
+ }
+ return {play,verify,restore,run}
+})();
+
+// Keep unacknowledged reports in this tab through refresh. Only a confirmed batch advances the wallet version.
+const betJournal=(()=>{
+ let queue=[],owner='',base=0,timer,task,confirmed,paused=false,failures=0,restoring=false;
+ const key=()=> 'spade.rounds.v1.'+owner;
+ function save(){
+   if(queue.length)sessionStorage.setItem(key(),JSON.stringify({base,queue}));
+   else sessionStorage.removeItem(key())
+ }
+ function status(){
+  const el=document.getElementById('log-sync');
+  el.hidden=!queue.length;el.textContent=paused?'Retry sync':queue.length+' saving';
+  el.title=paused?'Reconnect to save outstanding plays':'Balance includes unsaved plays'
+ }
+ function schedule(ms=180){
+   if(!timer&&queue.length)timer=setTimeout(()=>{timer=null;flush().catch(()=>{})},ms)
+ }
+ function publish(){
+   if(roundUI||queue.length||!confirmed||owner!==state.uid)return;
+   const s=confirmed;confirmed=null;applyWorkerState(s)
+ }
+ function accept(s){
+   if(s.uid!==owner||!Number.isSafeInteger(s.version))throw Error('Account changed');
+   const ids=new Set(s.loggedIds||[]);
+   while(queue.length&&ids.has(queue[0].opId))queue.shift();
+   base=s.version;workerVersion=Math.max(workerVersion,base);
+   confirmed=s;paused=false;failures=0;save();status();publish()
+ }
+ async function send(){
+   if(owner!==state.uid||!navigator.onLine)throw Error('Reconnect to save bets');
+   const first=queue[0],group=[first];
+   if(first.action==='bet'&&!first.local.open)for(const x of queue.slice(1,8)){
+     if(x.action!=='bet'||x.local.open)break;
+     group.push(x)
+   }
+   const request={...first,more:group.slice(1)};
+   try{
+     const s=await oneRequest(first.action,request,12000,base);
+     if(!s.loggedIds?.includes(first.opId))throw Error('Unconfirmed report');
+     accept(s)
+   }catch(err){
+     if(!err.status||err.status>=500||[401,408,429].includes(err.status))throw err;
+     const s=await oneRequest('me',{});
+     if(s.loggedIds?.includes(first.opId)){accept(s);return}
+     if(s.version===base&&err.status===409&&failures<2)throw err;
+     // Never rebase wagers onto a different account state or different inventory.
+     stopAutobet();stopQueuedSpins();queue=[];accept(s);
+     toast('Unsaved plays cleared. '+err.message+' Check My Bets.','err');
+     setTimeout(()=>location.reload(),2400)
+   }
+ }
+ function flush(){
+   clearTimeout(timer);timer=null;
+   if(task)return task;
+   if(!queue.length)return Promise.resolve();
+   task=send().catch(err=>{
+     paused=true;failures++;status();
+     if(err.status===401){storeTab('');setTimeout(()=>location.reload(),1200)}
+     if(failures===1)toast(err.status===401?'Sign in again to resume saving.':'Saving paused. Your bets are queued in this tab.','info');
+     throw err
+   }).finally(()=>{
+     task=null;
+     if(!queue.length&&restoring){
+       restoring=false;
+       const game={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo','Mines':'mines','Tower':'tower','Pump':'pump','Chicken Cross':'chicken'}[window.spadeLastSession?.hand?.game];
+       if(game)navigate(game);
+       else if(['videopoker','blackjack','hilo','mines','tower','pump','chicken'].includes(currentView))navigate(currentView);
+     }
+     schedule(paused?Math.min(30000,900*2**Math.min(5,failures)):10)
+   });
+   return task
+ }
+ function play(action,data){
+   if(paused||restoring||queue.length>=48)throw Error('Wait for your plays to sync.');
+   const {s,packet}=soloEngine.play(window.spadeLastSession,action,data);
+   if(!queue.length){owner=state.uid;base=workerVersion}
+   queue.push(packet);
+   try{save()}catch{queue.pop();throw Error('Allow browser storage before playing.')}
+   status();schedule();return s
+ }
+ async function drain(){
+   while(queue.length)await flush();
+   publish()
+ }
+ window.addEventListener('spade-login',()=>queueMicrotask(()=>{
+   owner=state.uid;
+   try{
+     const old=JSON.parse(sessionStorage.getItem(key()));
+     if(old?.queue?.length&&window.spadeLastSession?.journal){
+       queue=old.queue;base=old.base;restoring=true;
+       status();drain().catch(()=>{})
+     }
+   }catch{toast('Check your recent plays before continuing.','info')}
+ }));
+ window.addEventListener('online',()=>schedule(0));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&queue.length)flush().catch(()=>{})});
+ window.addEventListener('beforeunload',e=>{if(queue.length){e.preventDefault();e.returnValue=''}});
+ document.getElementById('log-sync').onclick=()=>flush().catch(()=>{});
+ return {play,drain,publish,get busy(){return !!queue.length||!!confirmed},get restoring(){return restoring}}
+})();
+
+(()=>{
+ const el=k=>document.getElementById('review-'+k);
+ let report,rows=[],serial=0;
+ const usd=n=>'$'+fmtMoney(n),date=t=>new Date(t).toLocaleString();
+ const esc=s=>escapeHTML(String(s));
+ function render(){
+   const mode=el('filter').value;
+   const visible=rows.filter(x=>mode==='all'||x.replay!=='Match'||mode==='flags'&&x.flags);
+   el('stats').textContent=report.player+' · '+visible.length+' shown · '+rows.filter(r=>r.replay!=='Match').length+' replay problems';
+   el('list').innerHTML=visible.map(x=>`<details><summary>
+   <span>${esc(x.game)} · ${esc(date(x.ts))}</span>
+   <b>${usd(x.bet)} → ${usd(x.payout)} · ${Number(x.mult.toFixed(4))}×</b>
+   <span class="${x.flags||x.replay!=='Match'?'text-amber-400':'text-ink-muted'}">${esc([x.flags,x.replay].filter(Boolean).join(' · '))}</span>
+   </summary><div class="text-ink-muted py-2">Draw · ${esc(x.draw)}${x.kept?' · Kept in inventory':''}<br>Balance ${usd(x.balance)} · Vault ${usd(x.vault)} · Skim ${usd(x.skim)}<br>Round ${esc(x.roundId)}<pre>${esc(x.trace)}</pre></div></details>`).join('')||'No matching rounds.';
+ }
+ async function load(params){
+  const request=++serial;
+  el('message').textContent='Loading…';el('detail').hidden=el('decide').hidden=true;el('list').replaceChildren();
+  try{
+   const data=await workerCall('inspectBets',params);
+   if(request!==serial)return;
+   if(data.summaries){
+    el('message').textContent='Totals cover up to 48 bets per player. Auto-check covers eight bets each for the 12 most recent players.';
+    for(const x of data.summaries){
+     const sample=data.samples?.[x.uid];
+     if(sample)x.problems=sample.filter(r=>soloEngine.verify(r)!=='Match').length;
+    }
+    data.summaries.sort((a,b)=>(b.problems||0)-(a.problems||0)||b.flags-a.flags||Number(b.review?.decision==='Follow up')-Number(a.review?.decision==='Follow up')||b.ts-a.ts);
+    el('list').innerHTML=data.summaries.map(x=>`<button data-player="${esc(x.uid)}"><b>${esc(x.uid)}</b><span>${x.n} bets · Net ${fmtPnL(x.profit)} · ${usd(x.wager)} wagered</span><span class="${x.flags||x.problems||x.review?.decision==='Follow up'?'text-amber-400':'text-ink-muted'}">${x.problems==null?'Not scanned':x.problems?x.problems+' replay problems':'Replay OK'} · ${x.flags} open flags · ${esc(x.review?.decision||'Unreviewed')}</span></button>`).join('')||'No logged bets.';
+    return
+   }
+   report=data;
+   rows=[...new Map([...data.rows,...data.alerts].map(x=>[x.roundId,x])).values()].map(x=>({...x,replay:soloEngine.verify(x)}));
+   el('player').value=data.player;el('note').value='';
+   el('message').textContent='Latest 48 rounds plus up to 12 recent alerts. Select a bet for the full record.';
+   el('trail').textContent=data.reviews.map(x=>date(x.ts)+' · '+x.by+' · '+x.decision+' '+x.note).join('\n');
+   el('detail').hidden=false;el('decide').hidden=!rows.length;render()
+  }catch(e){if(request===serial)el('message').textContent=e.message}
+ }
+ el('load').onclick=()=>load({});
+ el('search').onsubmit=e=>{e.preventDefault();load({player:el('player').value.trim().toLowerCase()})};
+ el('account').onclick=()=>{
+  const field=document.getElementById('adm-target-sel');
+  field.value=report.player;field.scrollIntoView({block:'center'});field.focus()
+ };
+ el('list').onclick=e=>{const b=e.target.closest('[data-player]');if(b)load({player:b.dataset.player})};
+ el('filter').onchange=render;
+ el('decide').onclick=e=>{if(e.target.dataset.decision)load({player:report.player,decision:e.target.dataset.decision,note:el('note').value.trim(),latest:rows[0].roundId})};
+ el('export').onclick=()=>{
+  const keys=['roundId','game','bet','payout','mult','balance','vault','skim','flags','replay','trace'];
+  const csv=['UTC,'+keys.join(','),...rows.map(x=>[new Date(x.ts).toISOString(),...keys.map(k=>'"'+String(x[k]).replaceAll('"','""')+'"')].join(','))];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv.join('\r\n')],{type:'text/csv'}));
+  a.download='review-'+report.player+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ };
+})();
+
     async function workerCall(action,data={},timeout=18000){
       const auth=['login','register','transfer'].includes(action);
       const readOnly=['session','me','community','roomPass','clock','directory'].includes(action);
       const game=action==='bet'||action==='move';
       const live=action==='live'&&['enter','collect'].includes(data.op);
+      const localGame=game&&window.spadeLastSession?.journal===1&&(action==='bet'||window.spadeLastSession?.hand?.trace);
+      if(!localGame&&betJournal.busy&&!['clock','roomPass','community','directory'].includes(action)){
+        if(roundUI&&action!=='me')throw Error('Finish the current round first.');
+        if(action==='me')return window.spadeLastSession;
+        await betJournal.drain()
+      }
       const baseVersion=workerVersion,started=performance.now();
       if(!navigator.onLine)throw Object.assign(Error('Offline. Reconnect to continue.'),{status:0});
       if(!readOnly&&!auth&&recovery!=null)throw Error('Confirming your previous play. Please wait.');
@@ -7615,7 +8436,13 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
         }
         let s;
         if(game||live){pendingId=crypto.randomUUID();data={...data,opId:pendingId}}
-        if(game){
+        if(localGame){
+          beginPlay(action,data);
+          s=betJournal.play(action,data);
+          measurePlay(s,started,'browser');remember(null);endWait();pendingLabel('');
+          roundUI.answer=s;
+          roundUI.timer=setTimeout(()=>{if(roundUI?.answer===s){stopAutobet();window.spadeApplyServer(s)}},9000)
+        }else if(game){
           beginPlay(action,data);
           const base=window.spadeLastSession;
           const compact=base?.version===workerVersion?1:0;
@@ -7642,10 +8469,12 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
           storeTab('');throw Error('Session changed. Sign in again.')
         }
         if(signedIn&&!auth&&s.uid&&s.uid!==state.uid)throw Error('Session changed. Reload to sign in.');
+        if(!s.preview&&s.hand?.trace)soloEngine.restore(s);
         if(s.uid&&Number.isSafeInteger(s.version))workerVersion=Math.max(workerVersion,s.version);
-        if(s.uid&&signedIn&&Number.isSafeInteger(s.version)&&s.version>=workerVersion&&s.version>=appliedVersion)window.spadeLastSession=s;
+        if(s.preview||s.uid&&signedIn&&Number.isSafeInteger(s.version)&&s.version>=workerVersion&&s.version>=appliedVersion)window.spadeLastSession=s;
         return s
       }catch(e){
+        if(localGame&&roundUI){remember(null);finishPlay(false);throw e}
         if(game&&roundUI){
           const uncertain=!e.status||e.status===408||e.status>=500||e.status===409;
           if(uncertain)recovery=roundUI.base;else remember(null);
@@ -7706,7 +8535,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       while(communityReads.length&&now-communityReads[0]>=60500)communityReads.shift();
       return communityReads.length>=8?Math.max(1,Math.ceil(60500+communityReads[0]-now)):0
     }
-    async function oneRequest(action, data = {}, timeout = 12000) {
+    async function oneRequest(action, data = {}, timeout = 12000,version=workerVersion) {
       if(action==='community'){
         const wait=roomDelay();
         if(wait)throw Object.assign(Error('Room refresh scheduled.'),{status:429,wait});
@@ -7720,7 +8549,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
           credentials: 'include',
           redirect: 'error',
           headers: { 'Content-Type': 'application/json',...(tabKey?{Authorization:'Bearer '+tabKey}:{}) },
-          body: JSON.stringify({ ...data, action, version: workerVersion }),
+          body: JSON.stringify({ ...data, action, version }),
           signal: controller.signal
         });
         let s = {};
@@ -7856,6 +8685,8 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       return {day:q.day,week:q.week,daily:period(q.daily,'hit5x'),weekly:period(q.weekly,'hit20x')}
     }
     function applyWorkerState(s) {
+      if(s?.preview){s.version=workerVersion;if(roundUI)roundUI.stake=0}
+      else if(s?.hand?.trace)soloEngine.restore(s);
       if (!s || !s.uid||!Number.isSafeInteger(s.version)||(signedIn&&s.uid!==state.uid)||s.version<workerVersion||s.version<appliedVersion) return;
       workerVersion=Math.max(workerVersion,s.version);
       appliedVersion=s.version;
@@ -7991,7 +8822,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       const snapshot = profileSnapshot();
       const changed = profileFields.filter(key => previousProfile[key] !== snapshot[key]);
       if (!changed.length) return true;
-      // Server-authoritative Worker mode: balances & rounds are persisted server-side.
+      // The wallet and submitted bet log persist separately from profile settings.
       previousProfile = snapshot;
       fbLastPush = Date.now();
       pushFailed = false;
@@ -8234,14 +9065,23 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
     }
     function fillRounds(){
       const picker=desk('fv-round'); replayRows=state.history.slice();
-      picker.replaceChildren(new Option('Enter manually',''));
+      picker.replaceChildren(new Option('Legacy seed calculator',''));
       replayRows.forEach((h,i)=>{
-        if(h.draw) picker.add(new Option(h.game+' · '+new Date(h.ts).toLocaleTimeString()+' · #'+h.nonce,i));
+        if(window.spadeLastSession?.receiptsLocal?.some(x=>x.roundId===h.roundId))picker.add(new Option(h.game+' · '+new Date(h.ts).toLocaleTimeString(),i));
+        else if(h.draw) picker.add(new Option(h.game+' · '+new Date(h.ts).toLocaleTimeString()+' · #'+h.nonce,i));
       });
     }
     function selectRound(i){
       desk('fv-round').value=i;
+      for(const el of desk('ftab-verify').children)if(el.id!=='fv-output'&&!el.contains(desk('fv-round')))el.hidden=i!==''&&!replayRows[i]?.draw;
       if(i==='') return;
+      const report=window.spadeLastSession?.receiptsLocal?.find(x=>x.roundId===replayRows[i]?.roundId);
+      if(report){
+        const out=desk('fv-output');
+        out.style.overflowWrap='anywhere';
+        out.textContent=soloEngine.verify(report)+' · '+report.draw+' · '+fmtMult(report.mult)+' · $'+fmtMoney(report.payout)+' · Seed '+JSON.parse(report.trace).seed;
+        return
+      }
       const d=replayRows[i]?.draw;
       if(!d) return;
       for(const key of ['game','server','client','nonce']) desk('fv-'+key).value=d[key];
@@ -8641,6 +9481,11 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
     function fillReceipt(entry){
       const id=++receiptSerial,draw=entry.draw;
       desk('fr-grid').insertAdjacentHTML('beforeend',`<div class="recap-span">${new Date(entry.ts).toLocaleString()} · Net <b class="${netClass(entry)}">${fmtPnL(entry.payout-entry.bet)}</b></div>`);
+      const row=window.spadeLastSession?.receiptsLocal?.find(x=>x.roundId===entry.roundId);
+      if(row){
+       desk('fr-cseed').parentElement.hidden=true;desk('fr-verify-btn').hidden=true;
+       desk('fr-verify-out').textContent='Browser replay · '+soloEngine.verify(row)+' · '+row.draw;return
+      }
       desk('fr-cseed').parentElement.hidden=!draw;
       desk('fr-verify-btn').hidden=!draw;
       desk('fr-verify-out').textContent=draw?'Replay uses the seeds saved with this round.':'No replay data is available for this round.';
@@ -8806,10 +9651,10 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       document.getElementById('footer-fair-btn').addEventListener('click', openFair);
       document.getElementById('fair-rotate-btn').addEventListener('click', () => {
         if(abActive) return toast('Stop autobet before rotating seeds.');
-        if (pendingRounds) return toast('Finish your round before changing seeds.', 'info');
+        if (pendingRounds||roundUI||window.spadeLastSession?.hand) return toast('Finish your round before changing seeds.', 'info');
         state.seedId = Date.now();
         state.prevServerSeed = state.serverSeed;
-        state.clientSeed = document.getElementById('fair-client-seed').value.trim() || 'spade';
+        state.clientSeed = document.getElementById('fair-client-seed').value.trim().slice(0,48) || 'spade';
         state.serverSeed = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
         state.nonce = 0; saveState(); openFair(); toast('Seeds rotated', 'win');
       });
@@ -8966,7 +9811,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
         document.getElementById('ftab-verify').classList.toggle('hidden', t !== 'verify');
         document.querySelectorAll('.ftab-btn').forEach(x => x.className = `ftab-btn px-2 py-0.5 rounded ${x.dataset.ftab === t ? 'bg-obsidian-700 text-white' : 'text-ink-muted hover:text-white'}`);
         if (t === 'verify') {
-          desk('fv-round').value=''; desk('fv-output').textContent='Choose a saved round or enter the seeds and nonce.';
+          selectRound(''); desk('fv-output').textContent='Choose a saved round or enter the seeds and nonce.';
           desk('fv-output').classList.remove('mismatch');
           document.getElementById('fv-server').value = state.serverSeed;
           document.getElementById('fv-client').value = state.clientSeed;
@@ -9190,6 +10035,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
           const id = tr.dataset.admPick;
           const inp = document.getElementById('adm-target-sel');
           if (inp && id) {
+            desk('review-player').value=id;
             inp.value = id;
             runAdmTask({ task: 'review' }, `Loaded ${id}`);
           }
