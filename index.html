@@ -1322,6 +1322,38 @@ section[id^="view-"]:not(.hidden){animation-duration:.16s;animation-fill-mode:ba
 [id$="-modal"].z-50{z-index:80}
 #quickjump-modal,#rewards-modal{z-index:90}
 #livehub-modal{z-index:92}
+
+#room-line{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-variant-numeric:tabular-nums}
+#room-line[hidden]{display:none}
+#room-line button{background:#1c1f25;border:1px solid #30343c;border-radius:7px;display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;gap:2px 5px;padding:10px 13px;min-width:0}
+#room-line button:hover{border-color:#666b77}
+#room-line span,#room-line b{font-weight:750;font-size:14px;color:#f6f7fa}
+#room-line small{color:#a9afbd;font-size:12px;grid-column:1/-1}
+#room-line b{color:#53d89c}
+#room-line b[data-bust=true]{color:#ff6879}
+#lh-panel-rounds .p-4{min-width:0}
+#lh-panel-rounds input{min-height:40px;font-size:16px}
+#sr-crash-btn{min-width:0;overflow-wrap:anywhere}
+#livehub-modal .round-track{height:3px;overflow:hidden;background:#353943;border-radius:3px}
+.round-track i{display:block;transform-origin:left;background:#52c697;height:100%}
+#sr-wheel-history{display:flex;gap:5px;overflow:hidden;min-height:20px}
+#sr-wheel-history span{font-weight:700;color:white;text-align:center;line-height:21px;min-width:25px;border-radius:4px}
+@media(max-width:480px){#room-line{gap:6px}#room-line button{padding:9px 7px}#room-line span,#room-line b{font-size:12px}#room-line small{font-size:11px}}
+
+#livehub-modal .lh-tab{flex:1 1 0;min-width:0}
+#livehub-modal .overflow-x-auto{flex-wrap:nowrap}
+#lh-panel-rounds .shared-strip:empty,#sr-wheel-history:empty{display:none}
+#livehub-modal .shared-roulette-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#sr-roul-bet{grid-column:1/-1;width:100%}
+#livehub-modal .shared-roulette-controls button{padding:6px 2px;min-height:40px;font-size:11px}
+#lh-panel-rounds .shared-strip{max-width:100%;overflow:hidden}
+@media(max-width:540px){
+ #livehub-modal h3+p{display:none}
+ #livehub-modal>div>div:first-child{padding:10px 14px}
+ #livehub-modal .overflow-y-auto{padding:10px}
+ #lh-panel-rounds .p-4{padding:12px}
+ #livehub-modal .lh-tab{min-height:36px}
+}
 #game-info-modal,#recap-modal,#worker-tools-modal{z-index:95}
 #store-modal{z-index:108}
 #quick-tip-modal{z-index:115}
@@ -2037,14 +2069,7 @@ main section:not(.hidden) {
     <main tabindex="-1" class="flex-1 min-w-0 p-3 sm:p-5 overflow-y-auto">
       <div class="max-w-6xl mx-auto space-y-5">
 
-        <!-- LIVE WINS TICKER -->
-        <div class="bg-obsidian-850 border border-obsidian-600 rounded-md px-3 py-1.5 flex items-center gap-3 overflow-hidden">
-          <span class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-crimson shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
-            Live
-          </span>
-          <div id="live-ticker" class="flex items-center gap-3 overflow-x-auto no-select text-[11px] whitespace-nowrap flex-1"></div>
-        </div>
+
 
         <!-- VIEW: LOBBY -->
         <section id="view-lobby" class="space-y-5">
@@ -2069,11 +2094,15 @@ main section:not(.hidden) {
             <svg class="hero-art" aria-hidden="true" viewBox="-290 -112 580 224"><use href="#art-hero"/></svg>
           </article>
 
+          <section id="room-line" aria-label="Live tables">
+            <button type="button" data-room="crash"><span>Live Crash</span><b id="room-flight">—</b><small id="room-state">Connecting…</small></button>
+            <button type="button" data-room="roulette"><span>Live Roulette</span><b id="room-wheel">—</b><small id="room-spin">Connecting…</small></button>
+          </section>
           <!-- Category Filter Tabs -->
           <div class="catalog-bar">
             <div id="lobby-cats" class="flex items-center gap-1.5 flex-wrap">
               <button data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-bold bg-crimson text-white transition">All Games</button>
-              <button data-cat="mp" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-win hover:text-white transition">Multiplayer</button>
+              <button data-cat="mp" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-win hover:text-white transition">Live</button>
               <button data-cat="slots" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Slots</button>
               <button data-cat="originals" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Originals</button>
               <button data-cat="tables" class="cat-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-obsidian-850 border border-obsidian-600 text-ink-muted hover:text-white transition">Tables</button>
@@ -2114,7 +2143,7 @@ main section:not(.hidden) {
               <div id="lb-tabs" class="flex flex-wrap bg-obsidian-950 border border-obsidian-600 rounded-md p-0.5 gap-0.5">
                 <button type="button" data-lbtab="wagered" class="lb-tab-btn active">All-Time Wagered</button>
                 <button type="button" data-lbtab="profit" class="lb-tab-btn">Top Profit</button>
-                <button type="button" data-lbtab="mult" class="lb-tab-btn">Biggest Mult</button>
+                <button type="button" data-lbtab="mult" class="lb-tab-btn">Biggest Win</button>
                 <button type="button" data-lbtab="level" class="lb-tab-btn">Highest Level</button>
               </div>
             </div>
@@ -2140,7 +2169,7 @@ main section:not(.hidden) {
                 <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Weekly Competition
               </div>
               <h2 class="text-xl sm:text-2xl font-black tracking-tight">Wager Race Leaderboard</h2>
-              <p class="text-xs sm:text-sm text-ink-muted">Every $1 wagered earns 1 XP toward your rank tier.</p>
+              <p class="text-xs sm:text-sm text-ink-muted">Weekly standings use qualifying wagers. Winners claim their prizes in Rewards.</p>
             </div>
             <div class="bg-obsidian-900 border border-obsidian-600 rounded-lg px-4 py-3 flex items-center gap-5 shrink-0">
               <div>
@@ -2195,10 +2224,7 @@ main section:not(.hidden) {
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <button id="fb-sync-btn" type="button" class="btn-secondary px-3 py-1.5 rounded text-[11px] font-bold">Sync</button>
-              <label class="flex items-center gap-2 bg-obsidian-950 border border-obsidian-600 rounded-md px-2.5 py-1.5 cursor-pointer text-[11px]">
-                <span class="font-bold text-white">Real-Only</span>
-                <input id="real-only-chk" type="checkbox" class="accent-[#22c55e] w-3.5 h-3.5 cursor-pointer" />
-              </label>
+
               <span id="fr-my-uid" class="hidden"></span>
               <input id="fb-room-input" type="hidden" value="YOUR23578" />
               <button id="fb-connect-btn" type="button" class="hidden">Connect</button>
@@ -2668,7 +2694,7 @@ main section:not(.hidden) {
                 <input id="adm-maxbet-input" type="number" min="0" placeholder="0 = unlimited" class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 font-bold text-white tabular" />
                 <button id="adm-settings-save-btn" class="btn-primary px-3 py-1.5 rounded font-bold shrink-0">Save</button>
               </div>
-              <button id="adm-race-payout-btn" class="w-full btn-cashout py-2 rounded font-extrabold text-xs">End Weekly Race &amp; Pay Top 3 ($1000 / $500 / $250)</button>
+              <button id="adm-race-payout-btn" class="w-full btn-cashout py-2 rounded font-extrabold text-xs">Finalize weekly winners · Owner + 2FA</button>
               <div class="pt-2 border-t border-obsidian-700 space-y-2">
                 <div class="flex items-center gap-1.5">
                   <input id="adm-pinmsg-input" type="text" maxlength="120" placeholder="Pinned chat message..." class="flex-1 bg-obsidian-950 border border-obsidian-600 rounded px-2.5 py-1.5 text-white" />
@@ -2683,7 +2709,7 @@ main section:not(.hidden) {
                     <option value="60">60m</option>
                     <option value="0">Unmute</option>
                   </select>
-                  <button id="adm-mute-btn" type="button" class="bg-obsidian-700 hover:bg-crimson hover:text-white px-2.5 py-1.5 rounded font-bold text-ink-muted shrink-0 transition">Apply</button>
+                  <button id="adm-mute-apply" type="button" class="bg-obsidian-700 hover:bg-crimson hover:text-white px-2.5 py-1.5 rounded font-bold text-ink-muted shrink-0 transition">Apply</button>
                 </div>
                 <div class="pt-2 border-t border-obsidian-700 space-y-1.5">
                   <div class="text-[10px] font-extrabold uppercase tracking-wider text-ink-subtle">Create Server Drop Code</div>
@@ -3290,11 +3316,11 @@ main section:not(.hidden) {
       { id: 'olympus',   name: 'Olympus Vault', cat: 'slots',     icon: 'zap',         edge: '4.50%', tag: 'TUMBLE' },
       { id: 'slots',     name: 'Crimson Vault', cat: 'slots',     icon: 'cherry',      edge: '4.50%', tag: '5×3' },
       { id: 'magmahold', name: 'Magma Hold',    cat: 'slots',     icon: 'flame',       edge: '4.80%', tag: 'HOLD&WIN' },
-      { id: 'battles',   name: 'Case Battles',  cat: 'cases',     icon: 'swords',      edge: '5.00%', tag: 'LIVE PVP', mp: true },
+      { id: 'battles',   name: 'Case Battles',  cat: 'cases',     icon: 'swords',      edge: '5.00%', tag: 'BATTLES', mp: true },
       { id: 'cases',     name: 'Cases',         cat: 'cases',     icon: 'package',     edge: '5.00%', tag: 'OPEN' },
       { id: 'upgrader',  name: 'Upgrader',      cat: 'cases',     icon: 'arrow-up-circle', edge: '4.00%', tag: 'DIAL' },
       { id: 'tradeup',   name: 'Trade-Up',      cat: 'cases',     icon: 'repeat',      edge: '5.00%', tag: 'CONTRACT' },
-      { id: 'jackpot',   name: 'Jackpot',       cat: 'originals', icon: 'pie-chart',   edge: '4.00%', tag: 'LIVE POT', mp: true },
+      { id: 'jackpot',   name: 'Jackpot',       cat: 'originals', icon: 'pie-chart',   edge: '4.00%', tag: 'VS COMPUTER' },
       { id: 'tower',     name: 'Tower',         cat: 'originals', icon: 'layers-3',    edge: '4.00%', tag: 'CLIMB' },
       { id: 'crash',     name: 'Crash',         cat: 'originals', icon: 'trending-up', edge: '4.00%', tag: 'MULTIPLAYER', mp: true },
       { id: 'mines',     name: 'Mines',         cat: 'originals', icon: 'bomb',        edge: '4.00%', tag: 'HOT' },
@@ -3309,7 +3335,7 @@ main section:not(.hidden) {
       { id: 'videopoker', name: 'Video Poker',  cat: 'tables',    icon: 'club',        edge: '2.50%', tag: 'DRAW' },
       { id: 'baccarat',   name: 'Baccarat',     cat: 'tables',    icon: 'crown',       edge: '2.50%', tag: 'TABLE' },
       { id: 'diamonds',   name: 'Diamonds',     cat: 'originals', icon: 'gem',         edge: '4.00%', tag: '5-GEM' },
-      { id: 'slide',      name: 'Slide',        cat: 'originals', icon: 'fast-forward',edge: '4.00%', tag: 'LIVE', mp: true },
+      { id: 'slide',      name: 'Slide',        cat: 'originals', icon: 'fast-forward',edge: '4.00%', tag: 'MULTIPLIER' },
       { id: 'hilo',       name: 'HiLo',         cat: 'tables',    icon: 'layers',      edge: '4.00%', tag: 'CARDS' },
       { id: 'chicken',    name: 'Chicken Cross',cat: 'originals', icon: 'footprints',  edge: '4.00%', tag: 'CROSS' },
       { id: 'pump',       name: 'Pump',         cat: 'originals', icon: 'wind',        edge: '4.00%', tag: 'POP' },
@@ -3715,7 +3741,7 @@ main section:not(.hidden) {
 
     let roomSettings = { maintenance: false, maxBet: 0 };
     function lockSettings(locked) {
-      const selectors = '#pk-risk,#pk-rows,#lb-t,#kn-risk,#wh-risk,#wh-segs,#sl-target,.rc-btn,.cs-btn,#cb-case,#cb-rounds,#cb-crazy,#cb-term,#crash-auto';
+      const selectors = '#pk-risk,#pk-rows,#lb-t,#kn-risk,#wh-risk,#wh-segs,#sl-target,.rc-btn,.cs-btn,#cb-case,#crash-auto';
       document.querySelectorAll(selectors).forEach(el=>el.disabled=locked);
     }
     let pendingRounds = 0, stopQueuedSpins = () => {};
@@ -3947,18 +3973,7 @@ main section:not(.hidden) {
     // =========================================================================
     // RACE & DAILY MISSIONS
     // =========================================================================
-    const RIVAL_PLAYERS = [
-      { name: 'kairo_',    lvl: 42, wagered: 18420 },
-      { name: 'vortex99',  lvl: 38, wagered: 14190 },
-      { name: 'nova.gg',   lvl: 31, wagered: 11250 },
-      { name: 'zenith7',   lvl: 29, wagered: 8940 },
-      { name: 'pixelhawk', lvl: 24, wagered: 6810 },
-      { name: 'mori_',     lvl: 21, wagered: 4920 },
-      { name: 'driftx',    lvl: 19, wagered: 3450 },
-      { name: 'lumen',     lvl: 15, wagered: 2180 },
-      { name: 'sable_cs',  lvl: 12, wagered: 1320 },
-      { name: 'echo44',    lvl: 9,  wagered: 640 },
-    ];
+
     const MISSIONS = [
       { id: 'wager250', title: 'Volume Builder', desc: 'Wager $250 total',         goal: 250, reward: 75,  xp: 120, get: () => state.wagered },
       { id: 'win5',     title: 'Momentum',       desc: 'Win 5 rounds',             goal: 5,   reward: 50,  xp: 100, get: () => state.winsCount },
@@ -4033,14 +4048,12 @@ main section:not(.hidden) {
       }
     }
     function renderRaceView(){
-      const entries = state.realOnlyMode
-        ? (window.roomPlayers || []).map(f => ({ name: (f.crewTag ? '[' + f.crewTag + '] ' : '') + f.name, lvl: f.lvl || 1, wagered: f.wagered || 0, isYou: false }))
-        : RIVAL_PLAYERS.map(p => ({ ...p, isYou: false }));
-      entries.push({ name: (state.crewTag ? '[' + state.crewTag + '] ' : '') + state.username, lvl: state.level, wagered: state.wagered, isYou: true });
+      const entries=(window.roomPlayers||[]).filter(p=>Number(p.weekly)>0)
+        .map(p=>({name:p.name,lvl:Number(p.lvl)||1,wagered:Number(p.weekly),isYou:p.uid===state.uid}));
       entries.sort((a, b) => b.wagered - a.wagered);
       const yourIdx = entries.findIndex(e => e.isYou);
       const prizes = ['$1,000', '$500', '$250'];
-      document.getElementById('race-rank').textContent = `#${yourIdx + 1}`;
+      document.getElementById('race-rank').textContent = yourIdx<0?"—":String("#"+(yourIdx+1));
       document.getElementById('race-lvl').textContent = `LVL ${state.level}`;
       document.getElementById('leaderboard-body').innerHTML = entries.map((e, i) => `
         <tr class="${e.isYou ? 'bg-crimson/10 border-l-2 border-crimson' : 'hover:bg-obsidian-800/50'} transition">
@@ -4053,41 +4066,10 @@ main section:not(.hidden) {
           <td class="px-4 py-2 text-right font-bold tabular ${i < prizes.length ? 'text-win' : 'text-ink-subtle'}">${prizes[i] || '-'}</td>
         </tr>
       `).join('');
+      if(!entries.length)desk('leaderboard-body').innerHTML='<tr><td colspan="4" class="p-4 text-center text-ink-muted">No qualifying wagers recorded yet.</td></tr>';
     }
 
-    // Live ticker feed + race tick
-    const TICKER_ITEMS = [
-      { user: 'kairo_', game: 'Crimson Vault', mult: 18.4, win: 920 },
-      { user: 'vortex99', game: 'Crash', mult: 6.20, win: 620 },
-      { user: 'nova.gg', game: 'Cases', mult: 9.60, win: 240 },
-      { user: 'zenith7', game: 'Tower', mult: 14.2, win: 355 },
-      { user: 'mori_', game: 'Plinko', mult: 41.0, win: 410 },
-      { user: 'lumen', game: 'Roulette', mult: 14.0, win: 280 },
-    ];
-    function renderTicker() {
-      document.getElementById('live-ticker').parentElement.classList.toggle('hidden', state.realOnlyMode);
-      const el = document.getElementById('live-ticker');
-      el.innerHTML = TICKER_ITEMS.slice(0, 7).map(t => `
-        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-obsidian-800 border border-obsidian-600/80">
-          <span class="text-ink-muted font-semibold">${t.user}</span>
-          <span class="text-ink-subtle">${t.game}</span>
-          <span class="text-win font-bold tabular">${t.mult.toFixed(2)}×</span>
-          <span class="text-white font-bold tabular">$${t.win}</span>
-        </span>
-      `).join('');
-    }
-    setInterval(() => {
-      if (state.realOnlyMode) return;
-      const idx = Math.floor(Math.random() * RIVAL_PLAYERS.length);
-      const bump = Math.floor(15 + Math.random() * 80);
-      RIVAL_PLAYERS[idx].wagered += bump;
-      if (currentView === 'race') renderRaceView();
-      const g = GAMES[Math.floor(Math.random() * GAMES.length)];
-      const m = Number((1.8 + Math.random() * 24).toFixed(2));
-      TICKER_ITEMS.unshift({ user: RIVAL_PLAYERS[idx].name, game: g.name, mult: m, win: Math.round(bump * m * 0.4) });
-      if (TICKER_ITEMS.length > 8) TICKER_ITEMS.pop();
-      renderTicker();
-    }, 3800);
+
 
     // =========================================================================
     // NAVIGATION & LOBBY
@@ -4136,6 +4118,7 @@ main section:not(.hidden) {
       const q = document.getElementById('find-game').value.trim().toLowerCase();
       const filtered = GAMES.filter(g=>(currentCat==='all' || (currentCat==='mp' && g.mp) || g.cat===currentCat || (currentCat==='saved' && state.favGames.includes(g.id))) &&
         (!q || g.name.toLowerCase().includes(q) || g.cat.includes(q)));
+      const line=desk('room-line');if(line)line.hidden=!!q||!['all','mp'].includes(currentCat);
       const pinned = g=>currentCat==='all' && !q && state.favGames.includes(g.id);
       const favs = filtered.filter(pinned);
       const rest = filtered.filter(g=>!pinned(g));
@@ -4186,7 +4169,7 @@ main section:not(.hidden) {
     function navigate(viewId) {
       if((roundUI||writeBusy)&&signedIn){toast('Finishing your request…','info');return}
       if(signedIn&&window.spadeLastSession?.version>appliedVersion)applyWorkerState(window.spadeLastSession);
-      const openGame={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo'}[window.spadeLastSession?.hand?.game];
+      const openGame={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo','Mines':'mines','Tower':'tower','Pump':'pump','Chicken Cross':'chicken'}[window.spadeLastSession?.hand?.game];
       if(openGame&&viewId!==openGame&&GAMES.some(g=>g.id===viewId)){toast('Finish your current hand first.','info');if(currentView!==openGame)navigate(openGame);return}
       if (pendingRounds) {
         stopAutobet();
@@ -4281,6 +4264,7 @@ main section:not(.hidden) {
       };
       if (builders[viewId]) builders[viewId](ctrl, stage);
       restoreControls(ctrl);
+      syncHandControls();
       mountDesk();
       lucide.createIcons();
     }
@@ -4676,6 +4660,66 @@ main section:not(.hidden) {
 
     // GAME 2: TOWER (8-Row Climb)
     // =========================================================================
+    // Keep only display choices locally. The Worker owns every move and payout.
+    function stepGame(game,paint){
+      let busy=false,hand=null,meta={};
+      const key='spade.stage.'+state.uid+'.'+game;
+      function store(){
+        try{localStorage.setItem(key,JSON.stringify(meta))}catch{}
+      }
+      function sync(s,move,cell){
+        const h=s.hand?.game===game?s.hand:null;
+        if(h&&game==='Tower'&&move==='Pick')meta.path[h.step-1]=cell;
+        if(h){
+          if(h.choice)meta.choice=h.choice;
+          if(h.step&&['Tower','Chicken Cross'].includes(game)){
+            const odds=game==='Tower'?{easy:.75,medium:2/3,hard:.5,extreme:1/3}:{easy:.8,medium:.64,hard:.45};
+            meta.choice=Object.keys(odds).find(k=>Math.abs(.99/odds[k]**h.step-h.mult)<.00001)||meta.choice;
+          }
+          store()
+        }
+        const prev=hand;hand=h;
+        paint(h,h?null:s.result,meta,move,cell,prev);
+        if(move==='Pick'&&h)sfx.gem(h.step);
+        if(!h&&s.result)s.result.mult?sfx.win():sfx.bomb();
+      }
+      async function act(move,cell,choice){
+        if(busy||roundUI||recovery!=null||!!hand===(move==='Start'))return;
+        if(move==='Collect'&&!hand?.step)return;
+        busy=true;
+        try{
+          const start=move==='Start';
+          if(start){
+            if(!(getBet()>0))throw Error('Enter a valid bet amount.');
+            meta={choice,path:[]};store()
+          }
+          const s=await window.spadeApi(start?'bet':'move',start?{game,amount:getBet(),choice,manual:true}:{move,cell});
+          try{sync(s,move,cell)}finally{window.spadeApplyServer(s)}
+        }catch(e){toast(e.message||'Could not complete that move.','err')}
+        finally{busy=false}
+      }
+      const saved=window.spadeLastSession?.hand;
+      if(saved?.game===game){
+        try{meta=JSON.parse(localStorage.getItem(key))||{}}catch{}
+        if(!Array.isArray(meta.path))meta.path=[];
+        sync({hand:saved},'Restore')
+      }
+      return act
+    }
+    function cashButton(btn,h,idle,hint){
+      const cash=!!h?.step;
+      if(idle!=='Cash Out'){btn.classList.toggle('btn-primary',!cash);btn.classList.toggle('btn-cashout',cash);}
+      btn.disabled=!!h&&!cash;
+      btn.textContent=cash?'Cash Out ($'+fmtMoney(h.bet*h.mult)+')':h?hint:idle;
+    }
+    function syncHandControls(){
+      const hand=window.spadeLastSession?.hand,wrap=desk('shared-bet-wrap');
+      if(!wrap)return;
+      wrap.inert=!!hand||abActive;
+      if(hand)desk('bet-input').value=Number(hand.bet).toFixed(2);
+      desk('mode-auto-btn').disabled=!!hand;
+      syncQuote()
+    }
     function initTower(ctrl, stage) {
       const MODES = {
         easy:    { cols: 4, bombs: 1 },
@@ -4737,7 +4781,7 @@ main section:not(.hidden) {
             else if (revealAll && isBomb) { cls += 'bg-obsidian-950 border border-crimson/40 text-crimson/70'; content = '✕'; }
             else if (isCur) { cls += 'flat-tile border-crimson/70 hover:border-crimson cursor-pointer'; content = ''; }
             else { cls += 'bg-obsidian-800 border border-obsidian-700 opacity-60'; }
-            html += `<button data-tr="${r}" data-tc="${c}" ${isCur ? '' : 'disabled'} class="${cls}">${content}</button>`;
+            html += `<button aria-label="Row ${r+1}, tile ${c+1}" data-tr="${r}" data-tc="${c}" ${isCur ? '' : 'disabled'} class="${cls}">${content}</button>`;
           }
           html += '</div></div>';
         }
@@ -4748,62 +4792,35 @@ main section:not(.hidden) {
         document.getElementById('tower-next-mult').textContent = fmtMult(rowMult(Math.min(ROWS, curRow + 1)));
       }
 
-      function endTower(won, mult) {
-        active = false;
-        document.getElementById('tower-mode').disabled = false;
-        const payout = won ? betAmount * mult : 0;
-        const b = document.getElementById('tower-banner');
-        b.classList.remove('hidden');
-        b.className = `mt-3 text-xs font-extrabold px-4 py-2 rounded-md border pop-in ${won ? 'bg-win/15 border-win text-win' : 'bg-crimson/15 border-crimson text-crimson'}`;
-        b.textContent = won ? `Cashed out ${fmtMult(mult)} — $${fmtMoney(payout)}` : 'Hit a trap! Climb ended';
-        const btn = document.getElementById('tower-action-btn');
-        btn.className = 'w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto';
-        btn.textContent = 'Bet';
-        btn.disabled = false;
-        won ? sfx.win() : sfx.bomb();
-        finishRound('Tower', betAmount, mult, payout);
-        renderBoard(true);
-      }
-
-      function pick(r, c) {
-        if (!active || r !== curRow) return;
-        pickedCols[r] = c;
-        if (bombMap[r].has(c)) {
-          endTower(false, 0);
-        } else {
-          sfx.gem(curRow);
-          curRow++;
-          const btn = document.getElementById('tower-action-btn');
-          btn.className = 'w-full btn-cashout py-3 rounded-md font-extrabold text-sm mt-auto';
-          btn.textContent = `Cash Out ($${fmtMoney(betAmount * rowMult(curRow))})`;
-          btn.disabled = false;
-          if (curRow >= ROWS) endTower(true, rowMult(ROWS));
-          else renderBoard(false);
+      const btn=desk('tower-action-btn'),select=desk('tower-mode'),banner=desk('tower-banner');
+      select.onchange=()=>{mode=select.value;curRow=0;bombMap=[];pickedCols=[];banner.classList.add('hidden');renderBoard()};
+      renderBoard();
+      const play=stepGame('Tower',(h,res,info,move,col,prior)=>{
+        active=!!h;select.disabled=active;
+        if(MODES[info.choice])mode=info.choice;
+        select.value=mode;
+        curRow=h?.step??(prior?.step||0);
+        pickedCols=info.path.slice(0,curRow);bombMap=[];
+        if(res&&move==='Pick'){
+          pickedCols[curRow]=col;
+          if(!res.mult)bombMap[curRow]=new Set([col]);else curRow++
         }
-      }
-
-      document.getElementById('tower-mode').addEventListener('change', e => { if (!active) { mode = e.target.value; renderBoard(false); } });
-      let twBusy = false;
-      document.getElementById('tower-action-btn').addEventListener('click', async () => {
-        if (twBusy) return;
-        const bet = getBet(); if (!(bet > 0)) { stopAutobet(); return toast('Enter a valid bet amount.', 'err'); }
-        const goalEl = document.getElementById('ab-tiles');
-        const target = Math.max(1, Math.min(8, parseInt(goalEl?.value || '2', 10) || 2));
-        twBusy = true;
-        try {
-          const s = await window.spadeApi('bet', { game: 'Tower', amount: bet, choice: mode, target });
-          const rObj = s.result || {};
-          const won = Number(rObj.mult || 0) > 0;
-          const b = document.getElementById('tower-banner');
-          b.classList.remove('hidden');
-          b.className = `mt-3 text-xs font-extrabold px-4 py-2 rounded-md border pop-in ${won ? 'bg-win/15 border-win text-win' : 'bg-crimson/15 border-crimson text-crimson'}`;
-          b.textContent = won ? `Cashed out ${fmtMult(rObj.mult)} — $${fmtMoney(rObj.payout)} (${rObj.draw})` : (rObj.draw || 'Hit a trap!');
-          won ? sfx.win() : sfx.bomb();
-          window.spadeApplyServer(s);
-        } catch (err) { stopAutobet(); toast(err?.message || 'Bet failed.', 'err'); }
-        finally { twBusy = false; }
+        renderBoard();
+        if(h&&!info.choice){
+          select.closest('div').hidden=true;
+          desk('tower-next-mult').textContent='—';
+          desk('tower-board').querySelectorAll('span').forEach(el=>el.textContent='—')
+        }else select.closest('div').hidden=false;
+        cashButton(btn,h,'Bet','Pick a tile');
+        banner.classList.toggle('hidden',!!h);
+        if(res){
+          desk('tower-next-mult').textContent='—';
+          banner.className='mt-3 text-xs font-extrabold text-center py-2 '+(res.mult?'text-win':'text-crimson');
+          banner.textContent=res.mult?res.draw+' · '+fmtMult(res.mult)+' · $'+fmtMoney(res.payout):'Trap on row '+(curRow+1)
+        }
       });
-      renderBoard(false);
+      function pick(r,c){if(active&&r===curRow)play('Pick',c)}
+      btn.onclick=()=>play(active?'Collect':'Start',undefined,select.value);
     }
 
     // =========================================================================
@@ -5134,7 +5151,7 @@ main section:not(.hidden) {
       }
 
       renderPills();
-      desk('crash-shared').onclick=()=>desk('side-livehub-btn').click();
+      desk('crash-shared').onclick=()=>window.openSharedTable('crash');
       const btn=desk('crash-btn'),label=desk('crash-mult'),status=desk('crash-sub');
       btn.onclick=async()=>{
         const target=Number(desk('crash-auto').value),amount=getBet();
@@ -5164,11 +5181,7 @@ main section:not(.hidden) {
     // =========================================================================
     function initMines(ctrl, stage) {
       let active = false, betAmount = 0, mineCount = 3, minesSet = new Set(), revealed = new Set();
-      const calcMult = (picks, m) => {
-        if (!picks) return 1;
-        let p = 1; for (let i = 0; i < picks; i++) p *= (25 - m - i) / (25 - i);
-        return Math.max(1.01, 0.99 / p);
-      };
+
       ctrl.innerHTML = `
         <div>
           <label for="mines-count" class="block text-xs font-semibold text-ink-muted mb-1">Mines</label>
@@ -5194,65 +5207,54 @@ main section:not(.hidden) {
           const m = minesSet.has(i), r = revealed.has(i);
           if (r && !m) { b.className = 'aspect-square rounded-md bg-win/15 border border-win text-win text-xl flex items-center justify-center pop-in'; b.textContent = '◆'; b.disabled = true; }
           else if (r && m) { b.className = 'aspect-square rounded-md bg-crimson/20 border border-crimson text-crimson text-xl flex items-center justify-center pop-in'; b.textContent = '✕'; b.disabled = true; }
-          else if (revAll) { b.className = 'aspect-square rounded-md bg-obsidian-950 border border-obsidian-700 opacity-45 flex items-center justify-center text-sm'; b.textContent = m ? '✕' : '◆'; b.style.color = m ? '#e23744' : '#22c55e'; b.disabled = true; }
           else { b.className = 'flat-tile aspect-square rounded-md flex items-center justify-center'; b.disabled = !active; b.addEventListener('click', () => pick(i)); }
+          b.disabled=!active||r;b.setAttribute('aria-label','Tile '+(i+1)+(r?m?', mine':', gem':''));
           g.appendChild(b);
         }
       }
-      function end(won, mult) {
-        active = false; document.getElementById('mines-count').disabled = false; document.getElementById('mines-live').classList.add('hidden');
-        const payout = won ? betAmount * mult : 0;
-        const msg = document.getElementById('mines-msg'); msg.classList.remove('hidden');
-        msg.className = `mt-3 text-center text-xs font-extrabold py-2 rounded border ${won ? 'bg-win/15 border-win text-win' : 'bg-crimson/15 border-crimson text-crimson'}`;
-        msg.textContent = won ? `Cashed out ${fmtMult(mult)} — $${fmtMoney(payout)}` : 'Hit a mine';
-        const btn = document.getElementById('mines-btn'); btn.className = 'w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto'; btn.textContent = 'Bet'; btn.disabled = false;
-        won ? sfx.win() : sfx.bomb();
-        finishRound('Mines', betAmount, mult, payout);
-        render(true);
+      const btn=desk('mines-btn'),select=desk('mines-count'),msg=desk('mines-msg');
+      function paint(h,res,info,move,i,prev){
+        active=!!h;select.disabled=active;
+        if(h)mineCount=25-h.max;
+        select.value=String(mineCount);
+        minesSet.clear();revealed=new Set(h?.picks||prev?.picks||[]);
+        if(res&&move==='Pick'){revealed.add(i);if(!res.mult)minesSet.add(i)}
+        desk('mines-live').classList.toggle('hidden',!h);
+        desk('mines-left').textContent=25-mineCount-revealed.size;
+        desk('mines-mult').textContent=fmtMult(h?.step?h.mult:1);
+        cashButton(btn,h,'Bet','Pick a tile');
+        msg.classList.toggle('hidden',!res);
+        if(res){
+          msg.className='mt-3 text-xs text-center font-bold py-2 '+(res.mult?'text-win':'text-crimson');
+          msg.textContent=res.mult?res.draw+' · '+fmtMult(res.mult)+' · $'+fmtMoney(res.payout):res.draw
+        }
+        render()
       }
-      function pick(i) {
-        if (!active || revealed.has(i)) return;
-        revealed.add(i);
-        if (minesSet.has(i)) { end(false, 0); return; }
-        sfx.gem(revealed.size);
-        const mult = calcMult(revealed.size, mineCount);
-        document.getElementById('mines-left').textContent = 25 - mineCount - revealed.size;
-        document.getElementById('mines-mult').textContent = fmtMult(mult);
-        const btn = document.getElementById('mines-btn');
-        btn.className = 'w-full btn-cashout py-3 rounded-md font-extrabold text-sm mt-auto';
-        btn.textContent = `Cash Out ($${fmtMoney(betAmount * mult)})`; btn.disabled = false;
-        if(active && !quietMotion.matches){ const hit=desk('mines-grid').children[i];hit?.animate([{transform:'scale(.84)'},{transform:'scale(1.05)'},{transform:'none'}],{duration:225}); }
-        if (revealed.size === 25 - mineCount) end(true, mult); else render(false);
-      }
-      let mnBusy = false;
-      document.getElementById('mines-btn').addEventListener('click', async () => {
-        if (mnBusy) return;
-        const bet = getBet(); if (!(bet > 0)) { stopAutobet(); return toast('Enter a valid bet amount.', 'err'); }
-        mineCount = parseInt(document.getElementById('mines-count').value, 10);
-        const goalEl = document.getElementById('ab-tiles');
-        const target = Math.max(1, Math.min(25 - mineCount, parseInt(goalEl?.value || '2', 10) || 2));
-        mnBusy = true; betAmount = bet;
-        try {
-          const s = await window.spadeApi('bet', { game: 'Mines', amount: bet, choice: mineCount, target });
-          const rObj = s.result || {};
-          const won = Number(rObj.mult || 0) > 0;
-          const msg = document.getElementById('mines-msg');
-          msg.classList.remove('hidden');
-          msg.className = `mt-3 text-xs font-extrabold px-4 py-2 rounded-md border pop-in ${won ? 'bg-win/15 border-win text-win' : 'bg-crimson/15 border-crimson text-crimson'}`;
-          msg.textContent = won ? `Cashed out ${fmtMult(rObj.mult)} — $${fmtMoney(rObj.payout)} (${rObj.draw})` : `${rObj.draw || 'Hit a mine!'}`;
-          document.getElementById('mines-live').classList.add('hidden');
-          document.getElementById('mines-mult').textContent = fmtMult(Number(rObj.mult || 0));
-          won ? sfx.win() : sfx.bomb();
-          window.spadeApplyServer(s);
-        } catch (err) { stopAutobet(); toast(err?.message || 'Bet failed.', 'err'); }
-        finally { mnBusy = false; }
-      });
-      document.getElementById('mines-rand').addEventListener('click', () => {
-        if (!active) return;
-        const pool = []; for (let i = 0; i < 25; i++) if (!revealed.has(i)) pool.push(i);
-        if (pool.length) pick(pool[Math.floor(nextRand() * pool.length)]);
-      });
-      render(false);
+      render();
+      const play=stepGame('Mines',paint);
+      function pick(i){if(active&&!revealed.has(i))play('Pick',i)}
+      desk('mines-rand').onclick=()=>{
+        const pool=Array.from({length:25},(_,i)=>i).filter(i=>!revealed.has(i));
+        if(pool.length)pick(pool[Math.floor(Math.random()*pool.length)])
+      };
+      select.onchange=()=>{revealed.clear();minesSet.clear();msg.classList.add('hidden');render()};
+      btn.onclick=async()=>{
+        if(active)return play('Collect');
+        mineCount=Number(select.value);
+        if(!abActive)return play('Start',undefined,select.value);
+        const target=Number(desk('ab-tiles').value);
+        if(!Number.isInteger(target)||target<1||target>25-mineCount)return stopAutobet('Check random tiles');
+        const order=Array.from({length:25},(_,i)=>i);
+        for(let j=24;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[k],order[j]]=[order[j],order[k]]}
+        try{
+          const s=await window.spadeApi('bet',{game:'Mines',amount:getBet(),choice:mineCount,target});
+          try{
+            const n=s.result.mult?target:Number(s.result.draw.match(/\d+/)?.[0]||1);
+            paint(null,s.result,{},'Pick',order[n-1],{picks:order.slice(0,n-1)});
+            s.result.mult?sfx.win():sfx.bomb()
+          }finally{window.spadeApplyServer(s)}
+        }catch(e){stopAutobet();toast(e.message,'err')}
+      };
     }
 
     // =========================================================================
@@ -5357,6 +5359,7 @@ main section:not(.hidden) {
           </div>
         </div>
         <button id="rl-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Spin</button>
+        <button type="button" class="btn-secondary rounded-md py-2.5 text-xs font-bold" data-room="roulette">Live Roulette</button>
       `;
       stage.innerHTML = `
         <div class="w-full max-w-xl space-y-5">
@@ -5439,13 +5442,13 @@ main section:not(.hidden) {
           <div class="w-full"><div class="text-xs font-bold text-ink-subtle mb-2 text-center">You <span id="bj-pv" class="text-white tabular"></span></div><div id="bj-p" class="flex justify-center gap-2 min-h-[100px]"></div></div>
         </div>
       `;
-      let seenCards=new Set(), hole;
+      let seenCards=new Set();
       function render(){
         const row=(cards,dealer)=>cards.length?cards.map((c,i)=>{
           const down=dealer && hide && i===1;
-          const animate=!seenCards.has(c)||(!down&&c===hole);
-          if(down)hole=c;else if(hole===c)hole=null;
-          seenCards.add(c);
+          const key=[dealer,i,c.rank,c.suit.s,down].join('/');
+          const animate=!seenCards.has(key);
+          seenCards.add(key);
           return playingCard(c.rank,c.suit.s,down,animate&&i<2?i*2+Number(dealer):0,animate);
         }).join(''):playingCard('','',true,0,false);
         desk('bj-d').innerHTML=row(dHand,true);desk('bj-p').innerHTML=row(pHand,false);
@@ -5454,7 +5457,7 @@ main section:not(.hidden) {
         document.getElementById('bj-pv').textContent = pHand.length ? `(${val(pHand)})` : '';
         document.getElementById('bj-acts').classList.toggle('hidden', !active);
         document.getElementById('bj-deal').disabled = active;
-        document.getElementById('bj-dbl').disabled = pHand.length !== 2 || betAmount > state.balance;
+        document.getElementById('bj-dbl').disabled = !active || pHand.length !== 2 || betAmount > (window.spadeLastSession?.balance??state.balance);
       }
       function finish(msg, cls, mult) {
         active = false; hide = false;
@@ -5480,9 +5483,9 @@ main section:not(.hidden) {
           pHand = (s.hand.cards || []).map(bjMapCard);
           dHand = [bjMapCard(s.hand.dealer),bjMapCard('??')];
           hide = true; active = true;
-          document.getElementById('bj-st').textContent = 'Hit, Stand, or Double';
-          document.getElementById('bj-st').className = 'text-xs font-bold text-ink-muted';
           render();
+          document.getElementById('bj-st').className = 'text-xs font-bold text-ink-muted';
+          document.getElementById('bj-st').textContent = desk('bj-dbl').disabled?'Hit or Stand':'Hit, Stand, or Double';
         } else if (s.result) {
           const rows = s.result.board?.rows || [[], []];
           pHand = (rows[0] || []).map(bjMapCard);
@@ -5507,7 +5510,7 @@ main section:not(.hidden) {
       document.getElementById('bj-deal').addEventListener('click', () => {
         if (active) return;
         const bet = getBet(); if (!(bet > 0)) return toast('Enter a valid bet amount.', 'err');
-        betAmount = bet; bjAct('bet', { game: 'Blackjack', amount: bet });
+        seenCards.clear(); betAmount = bet; bjAct('bet', { game: 'Blackjack', amount: bet });
       });
       document.getElementById('bj-hit').addEventListener('click', () => { if (active) bjAct('move', { move: 'Hit' }); });
       document.getElementById('bj-stand').addEventListener('click', () => { if (active) bjAct('move', { move: 'Stand' }); });
@@ -5793,9 +5796,7 @@ main section:not(.hidden) {
 
     function initHiLo(ctrl, stage) {
       const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-      const SUITS = [{s:'♠',r:false},{s:'♥',r:true},{s:'♦',r:true},{s:'♣',r:false}];
-      const draw = () => ({ v: 1 + Math.floor(nextRand() * 13), s: SUITS[Math.floor(nextRand() * 4)] });
-      let cur = draw(), active = false, betAmount = 0, mult = 1, hist = [cur];
+      let cur={v:1,s:{s:'♠',r:false}},active=false,betAmount=0,mult=1,hist=[];
       const probs = v => {
         const hiP = v === 1 ? 12/13 : (14 - v)/13, loP = v === 13 ? 12/13 : v/13;
         return { hiM: Math.max(1.01, (active && mult > 1 ? 1 : 0.99) / hiP), loM: Math.max(1.01, (active && mult > 1 ? 1 : 0.99) / loP), hiL: v === 1 ? 'Higher' : 'Higher / Same', loL: v === 13 ? 'Lower' : 'Lower / Same' };
@@ -5804,7 +5805,6 @@ main section:not(.hidden) {
         <div id="hl-ch" class="hidden space-y-2">
           <button id="hl-hi" class="w-full py-2.5 px-3 rounded-md bg-amber-500 text-obsidian-950 font-bold text-xs flex justify-between"><span id="hl-hil">Higher</span><span id="hl-him" class="tabular"></span></button>
           <button id="hl-lo" class="w-full py-2.5 px-3 rounded-md bg-violet-600 text-white font-bold text-xs flex justify-between"><span id="hl-lol">Lower</span><span id="hl-lom" class="tabular"></span></button>
-          <button id="hl-sk" class="btn-secondary w-full py-2 rounded text-xs font-bold">Skip Card</button>
           <div class="bg-obsidian-950 border border-obsidian-600 rounded px-3 py-1.5 flex justify-between text-xs font-bold"><span class="text-ink-subtle">Total</span><span id="hl-tot" class="text-win tabular">1.00×</span></div>
         </div>
         <button id="hl-btn" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Bet</button>
@@ -5812,7 +5812,7 @@ main section:not(.hidden) {
       stage.innerHTML = `<div class="flex flex-col items-center gap-5"><div id="hl-card" class="w-36 h-52 rounded-lg bg-white p-4 flex flex-col justify-between shadow-xl"></div><div id="hl-st" class="text-xs font-bold text-ink-muted">Guess next card</div><div id="hl-strip" class="flex gap-1.5"></div></div>`;
       const render = () => {
         const c = document.getElementById('hl-card'), col = cur.s.r ? 'text-crimson' : 'text-obsidian-950', r = RANKS[cur.v - 1];
-        c.innerHTML=playingCard(r,cur.s.s);
+        c.innerHTML=playingCard(r,cur.s.s,!hist.length);
         const p = probs(cur.v);
         document.getElementById('hl-hil').textContent = p.hiL; document.getElementById('hl-him').textContent = p.hiM.toFixed(2) + '×';
         document.getElementById('hl-lol').textContent = p.loL; document.getElementById('hl-lom').textContent = p.loM.toFixed(2) + '×';
@@ -5837,6 +5837,9 @@ main section:not(.hidden) {
             document.getElementById('hl-st').className = 'text-xs font-extrabold text-win';
           } else {
             active = false;
+            const next=String(s.result?.draw||'').split(' → ')[1];
+            if(next){cur=hlMap(next);hist.push(cur)}
+            mult=0;
             document.getElementById('hl-st').textContent = s.result?.draw || 'Wrong guess';
             document.getElementById('hl-st').className = 'text-xs font-extrabold text-crimson';
             sfx.loss();
@@ -5860,6 +5863,7 @@ main section:not(.hidden) {
           const bet = getBet(); if (!(bet > 0)) return toast('Enter a valid bet amount.', 'err');
           const s = await window.spadeApi('bet', { game: 'HiLo', amount: bet });
           betAmount = bet; mult = 1; active = true;
+          desk('hl-st').textContent='Guess next card';desk('hl-st').className='text-xs font-bold text-ink-muted';
           cur = s.hand?.cards?.[0] ? hlMap(s.hand.cards[0]) : cur;
           hist = [cur]; sfx.click(); window.spadeApplyServer(s); render();
         } catch (err) { toast(err?.message || 'HiLo action failed.', 'err'); }
@@ -5867,7 +5871,6 @@ main section:not(.hidden) {
       });
       document.getElementById('hl-hi').addEventListener('click', () => guess(true));
       document.getElementById('hl-lo').addEventListener('click', () => guess(false));
-      document.getElementById('hl-sk').addEventListener('click', () => toast('Skip is disabled on server-authoritative HiLo.', 'info'));
       const savedHand=window.spadeLastSession?.hand;
       if(savedHand?.game==='HiLo'){betAmount=savedHand.bet;mult=savedHand.mult;active=true;cur=hlMap(savedHand.cards[0]);hist=[cur]}
       render();
@@ -6004,24 +6007,10 @@ main section:not(.hidden) {
         name:c.name, price:c.price, items:c.items.map(t=>({n:t.name,v:t.val,w:t.w,c:colors[t.r]}))
       }]));
 
-      const BOTS = ['kairo_', 'vortex99', 'nova.gg'];
-      let seats = 2, isTeam = false, caseKey = 'cyber', rounds = 1, crazy = false, terminal = false, running = false;
-
-      const pick = items => {
-        let r = nextRand() * items.reduce((a, b) => a + b.w, 0);
-        for (const it of items) { r -= it.w; if (r <= 0) return it; }
-        return items[0];
-      };
-
+      const BOTS=['Computer'], seats=2, rounds=1;
+      let caseKey='cyber', running=false;
       ctrl.innerHTML = `
-        <div><label class="block text-xs font-semibold text-ink-muted mb-1">Format</label>
-          <div class="grid grid-cols-3 gap-1.5" id="cb-seats">
-            <button data-seats="2" class="cb-s py-2 rounded border text-xs font-bold border-crimson bg-crimson text-white">1v1</button>
-            <button data-seats="3" class="cb-s py-2 rounded border text-xs font-bold border-obsidian-600 bg-obsidian-950 text-ink-muted">3-Way</button>
-            <button data-seats="4" class="cb-s py-2 rounded border text-xs font-bold border-obsidian-600 bg-obsidian-950 text-ink-muted">4-Way</button>
-            <button data-seats="2v2" class="cb-s col-span-3 py-1.5 rounded border text-xs font-bold border-obsidian-600 bg-obsidian-950 text-ink-muted">2v2 Team Battle</button>
-          </div>
-        </div>
+        <div class="text-xs font-bold text-ink-muted">1 vs 1 · Computer</div>
         <div><label class="block text-xs font-semibold text-ink-muted mb-1">Case</label>
           <select id="cb-case" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 text-xs font-bold text-white">
             <option value="street">Street ($5)</option>
@@ -6029,28 +6018,13 @@ main section:not(.hidden) {
             <option value="vault">Gold Vault ($100)</option>
           </select>
         </div>
-        <div><label class="block text-xs font-semibold text-ink-muted mb-1">Rounds</label>
-          <select id="cb-rounds" class="w-full bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 text-xs font-bold text-white">
-            <option value="1" selected>1 Round</option>
-            <option value="2">2 Rounds</option>
-            <option value="3">3 Rounds</option>
-          </select>
-        </div>
-        <div class="space-y-1.5">
-          <label class="flex items-center justify-between bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-1.5 text-[11px] cursor-pointer">
-            <span class="font-bold text-amber-400">Crazy Mode (Lowest Wins)</span>
-            <input id="cb-crazy" type="checkbox" class="accent-crimson" />
-          </label>
-          <label class="flex items-center justify-between bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-1.5 text-[11px] cursor-pointer">
-            <span class="font-bold text-sky-400">Terminal Mode (Last Round)</span>
-            <input id="cb-term" type="checkbox" class="accent-crimson" />
-          </label>
-        </div>
+
         <div class="bg-obsidian-950 border border-obsidian-600 rounded-md px-3 py-2 flex justify-between text-xs font-bold">
           <span class="text-ink-subtle">Entry Cost</span>
           <span id="cb-cost" class="text-white tabular">$25.00</span>
         </div>
         <button id="cb-start" class="w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto">Start Battle</button>
+        <button type="button" class="btn-secondary rounded-md py-2.5 text-xs font-bold" data-room="battles">Player vs player</button>
       `;
 
       stage.innerHTML = `
@@ -6096,80 +6070,29 @@ main section:not(.hidden) {
         }).join('');
       }
 
-      ctrl.querySelectorAll('.cb-s').forEach(b => b.addEventListener('click', () => {
-        if (running) return;
-        const v = b.dataset.seats;
-        isTeam = v === '2v2';
-        seats = isTeam ? 4 : +v;
-        sfx.click();
-        ctrl.querySelectorAll('.cb-s').forEach(x => {
-          const act = x.dataset.seats === v;
-          x.className = `cb-s ${x.dataset.seats === '2v2' ? 'col-span-3 py-1.5' : 'py-2'} rounded border text-xs font-bold ${act ? 'border-crimson bg-crimson text-white' : 'border-obsidian-600 bg-obsidian-950 text-ink-muted'}`;
-        });
-        renderArena();
-      }));
-      document.getElementById('cb-case').addEventListener('change', e => { caseKey = e.target.value; syncCost(); });
-      document.getElementById('cb-rounds').addEventListener('change', e => { rounds = +e.target.value; syncCost(); });
-      document.getElementById('cb-crazy').addEventListener('change', e => { crazy = e.target.checked; });
-      document.getElementById('cb-term').addEventListener('change', e => { terminal = e.target.checked; });
-
-      document.getElementById('cb-start').addEventListener('click', async () => {
-        if (running) return;
-        const c = CASES[caseKey];
-        const entry = c.price * rounds;
-        let cbServerState = null;
-        try {
-          cbServerState = await window.spadeApi('bet', { game: 'Case Battles', amount: entry, choice: caseKey });
-        } catch (err) { return toast(err?.message || 'Battle failed.', 'err'); }
-        running = true;
-        document.getElementById('cb-start').disabled = true;
-        document.getElementById('cb-status').textContent = 'Unboxing rounds...';
-        const results = Array.from({ length: seats }, () => ({ items: [], total: 0 }));
-        renderArena(results);
-
-        for (let rd = 0; rd < rounds; rd++) {
-          await new Promise(res => setTimeout(res, 650));
-          for (let i = 0; i < seats; i++) {
-            const it = pick(c.items);
-            results[i].items.push(it);
-            results[i].total = Math.round((results[i].total + it.v) * 100) / 100;
-          }
-          sfx.gem(rd);
-          renderArena(results);
-        }
-
-        const scoreOf = r => terminal ? (r.items[r.items.length - 1]?.v || 0) : r.total;
-        const pot = Math.round(results.reduce((a, b) => a + b.total, 0) * 100) / 100;
-        let youWon = false, winIdx = 0, payout = 0, label = '';
-        if (isTeam) {
-          const teamA = scoreOf(results[0]) + scoreOf(results[1]);
-          const teamB = scoreOf(results[2]) + scoreOf(results[3]);
-          const teamAWon = Math.abs(teamA - teamB) < 1e-8 ? nextRand() < .5 : crazy ? teamA < teamB : teamA > teamB;
-          youWon = teamAWon;
-          winIdx = teamAWon ? 0 : 2;
-          payout = youWon ? pot / 2 : 0;
-          label = teamAWon ? `Team A Wins! Your split: $${fmtMoney(payout)}` : `Team B Wins (Pot: $${fmtMoney(pot)})`;
-        } else {
-          const scores = results.map(r=>scoreOf(r));
-          const best = crazy ? Math.min(...scores) : Math.max(...scores);
-          const tied = scores.map((v,i)=>v===best ? i : -1).filter(i=>i>=0);
-          winIdx = tied.length===1 ? tied[0] : tied[Math.floor(nextRand()*tied.length)];
-
-          youWon = winIdx === 0;
-          payout = youWon ? pot : 0;
-          label = youWon ? `Victory! Won $${fmtMoney(pot)}` : `${BOTS[winIdx - 1]} won $${fmtMoney(pot)}`;
-        }
-        const svRes = cbServerState?.result || {};
-        const svWon = Number(svRes.mult || 0) > 0;
-        const svPay = Number(svRes.payout || 0);
-        renderArena(results, svWon ? 0 : Math.max(1, winIdx));
-        document.getElementById('cb-status').textContent = svWon ? `Victory! Won $${fmtMoney(svPay)}` : `Battle lost (target pot $${fmtMoney(pot)})`;
-        document.getElementById('cb-status').className = `text-xs font-extrabold ${svWon ? 'text-win' : 'text-crimson'}`;
-        svWon ? sfx.bigWin() : sfx.loss();
-        if (cbServerState) window.spadeApplyServer(cbServerState);
-        running = false;
-        document.getElementById('cb-start').disabled = false;
-      });
+      const select=desk('cb-case'), start=desk('cb-start'), status=desk('cb-status');
+      select.onchange=()=>{
+        caseKey=select.value;syncCost();renderArena();status.textContent='Winner takes full pot';
+      };
+      start.onclick=async()=>{
+        if(running)return;
+        const box=CASES[caseKey];
+        running=start.disabled=select.disabled=true;
+        status.textContent='Opening…'; renderArena();
+        try{
+          const s=await window.spadeApi('bet',{game:'Case Battles',amount:box.price,choice:caseKey});
+          const r=s.result, won=r.mult>0;
+          const items=String(r.draw).split(' vs computer · ').map(name=>box.items.find(it=>it.n===name));
+          window.spadeApplyServer(s);
+          if(!stage.isConnected)return;
+          if(items.length===2 && items.every(Boolean)){
+            renderArena(items.map(it=>({items:[it],total:it.v})),won?0:1);
+            status.textContent=won?'Won $'+fmtMoney(r.payout):'Computer wins';
+          }else status.textContent=r.draw+' · Paid $'+fmtMoney(r.payout);
+          won?sfx.win():sfx.loss();
+        }catch(e){status.textContent='Battle unavailable';toast(e.message,'err')}
+        finally{running=start.disabled=select.disabled=false}
+      };
 
       syncCost();
       renderArena();
@@ -6311,7 +6234,7 @@ main section:not(.hidden) {
       let mult = 2, over = true, spinning = false, angle = 0, animId = null;
       let upMode = 'cash'; // 'cash' | 'items'
       const selItems = new Set();
-      const getChance = () => Math.max(1, Math.min(85, 99 / mult));
+      const getChance = () => 99 / mult;
       const tierForVal = v => v >= 500 ? 'legendary' : v >= 180 ? 'epic' : v >= 60 ? 'rare' : v >= 20 ? 'uncommon' : 'common';
       const getSelectedEntries = () => {
         const inv = state.inventory || [];
@@ -6509,7 +6432,7 @@ main section:not(.hidden) {
           const targetA = Math.PI * 2 * 5 + roll * Math.PI * 2;
           const startA = angle % (Math.PI * 2), t0 = performance.now();
           const step = now => {
-            const p = quietMotion.matches ? 1 : Math.min(1, (now - t0) / 1650);
+            const p = quietMotion.matches ? 1 : Math.min(1, (now - t0) / fastTime(1650));
             const eased = 1 - Math.pow(1 - p, 4);
             angle = startA + (targetA - startA) * eased;
             drawDial();
@@ -6519,7 +6442,7 @@ main section:not(.hidden) {
               ringGlow = win ? 'win' : 'loss';
               drawDial();
               const res = document.getElementById('up-res');
-              res.textContent = win ? `UPGRADED! +$${fmtMoney(targetVal)}` : 'Missed Upgrade';
+              res.textContent = win && rObj.kept ? "Item worth $"+fmtMoney(targetVal)+" added to inventory" : win ? `UPGRADED! +$${fmtMoney(targetVal)}` : 'Missed Upgrade';
               res.className = `text-xs font-extrabold mt-1 ${win ? 'text-win' : 'text-crimson'} text-center px-3`;
               win ? sfx.bigWin() : sfx.loss();
               if (usedItems) selItems.clear();
@@ -6610,7 +6533,7 @@ main section:not(.hidden) {
           selected.clear();
           const res = document.getElementById('tu-result');
           res.classList.remove('hidden');
-          res.textContent = `Contract Complete! Received $${fmtMoney(outVal)} (${fmtMult(mult)})`;
+          res.textContent = rObj.kept ? "Item worth $"+fmtMoney(outVal)+" added to inventory" : `Contract Complete! Received $${fmtMoney(outVal)} (${fmtMult(mult)})`;
           res.className = `bg-obsidian-850 border rounded-lg p-3.5 text-center text-sm font-extrabold pop-in ${outVal >= sum ? 'border-win text-win' : 'border-crimson text-crimson'}`;
           outVal >= sum ? sfx.bigWin() : sfx.loss();
           window.spadeApplyServer(s);
@@ -6648,7 +6571,7 @@ main section:not(.hidden) {
         </div>
       `;
       const canvas = document.getElementById('jp-canvas'), ctx = canvas.getContext('2d');
-      let displayed=[];
+      let displayed=[],painted=null;
       function drawPot(players) {
         displayed=players;
         const dpr = Math.min(window.devicePixelRatio || 1, 2), s = canvas.getBoundingClientRect().width || 240;
@@ -6662,7 +6585,10 @@ main section:not(.hidden) {
           ctx.fillStyle = COLORS[i % COLORS.length]; ctx.fill(); ctx.strokeStyle = '#0e0f13'; ctx.lineWidth = 2; ctx.stroke();
           a += slice;
         });
-        document.getElementById('jp-pot').textContent = '$' + fmtMoney(.99*total);
+        if(!players.length){ctx.fillStyle='#252934';ctx.beginPath();ctx.arc(s/2,s/2,Math.max(0,s/2-6),0,Math.PI*2);ctx.fill()}
+        if(painted===players)return;
+        painted=players;
+        desk('jp-pot').textContent=players.length?'$'+fmtMoney(players.prize??.99*total):'—';
         document.getElementById('jp-list').innerHTML = players.map((p, i) => `
           <div class="bg-obsidian-850 border border-obsidian-600 rounded px-2.5 py-1.5 flex items-center justify-between">
             <span class="flex items-center gap-2 font-bold truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${COLORS[i%COLORS.length]}"></span>${escapeHTML(p.name)}</span>
@@ -6670,7 +6596,7 @@ main section:not(.hidden) {
           </div>
         `).join('');
       }
-      const idle = [{ name: 'kairo_', bet: 25 }, { name: 'vortex99', bet: 40 }, { name: 'nova.gg', bet: 15 }];
+      const idle=[];
       drawPot(idle);
 
       document.getElementById('jp-btn').addEventListener('click', async () => {
@@ -6681,18 +6607,18 @@ main section:not(.hidden) {
           const s = await window.spadeApi('bet', { game: 'Jackpot', amount: bet });
           const rObj = s.result || {};
           const youWon = Number(rObj.mult || 0) > 0;
-          const prize = youWon ? Number(rObj.payout || 0) : Number((bet * 3.1).toFixed(2));
-          const players = [
-            { name: state.username, bet },
-            { name: 'kairo_', bet: Math.round(bet * 0.8 * 100) / 100 },
-            { name: 'vortex99', bet: Math.round(bet * 0.7 * 100) / 100 },
-            { name: 'nova.gg', bet: Math.round(bet * 0.6 * 100) / 100 },
-          ];
-          const winFrac = youWon ? 0.12 : 0.62;
+          const pot=Number(String(rObj.draw).split('Pot $')[1]), prize=Number(rObj.payout);
+          if(!Number.isFinite(pot)||pot<bet){
+            drawPot([]);desk('jp-list').textContent=rObj.draw+' · Paid $'+fmtMoney(prize);
+            spinning=false;window.spadeApplyServer(s);return;
+          }
+          const players=[{name:state.username,bet},{name:'3 opponents',bet:pot-bet}];
+          if(youWon)players.prize=prize;
+          const winFrac=(bet/pot+(youWon?0:1))/2;
           const targetA = Math.PI * 2 * 5 + ((1 - winFrac) * Math.PI * 2);
           const sa = angle % (Math.PI * 2), t0 = performance.now();
           const step = now => {
-            const p = quietMotion.matches ? 1 : Math.min(1, (now - t0) / 2600);
+            const p = quietMotion.matches ? 1 : Math.min(1, (now - t0) / fastTime(2600));
             angle = sa + (targetA - sa) * (1 - Math.pow(1 - p, 3));
             drawPot(players);
             if (p < 1) animId = requestAnimationFrame(step);
@@ -6804,6 +6730,7 @@ main section:not(.hidden) {
 
         document.querySelectorAll('[data-vpi]').forEach(b => b.addEventListener('click', () => {
           const i = +b.dataset.vpi;
+          if(vpBusy||phase!=='hold')return;
           held.has(i) ? held.delete(i) : held.add(i);
           sfx.click(); render();
         }));
@@ -6834,12 +6761,12 @@ main section:not(.hidden) {
             phase = 'idle';
             const rObj = s.result || {};
             const finalRows = rObj.board?.rows?.[0];
-            if (Array.isArray(finalRows) && finalRows.length === 5) hand = finalRows.map(vpMap);
+            if (Array.isArray(finalRows) && finalRows.length === 5) hand = finalRows.map((c,i)=>held.has(i)?hand[i]:vpMap(c));
             const mult = Number(rObj.mult || 0), payout = Number(rObj.payout || 0);
-            document.getElementById('vp-msg').textContent = mult > 0 ? `${rObj.draw}! Won $${fmtMoney(payout)} (${mult}×)` : 'No winning hand';
+            document.getElementById('vp-msg').textContent = mult===1?rObj.draw+" · Stake returned":mult > 0 ? `${rObj.draw}! Won $${fmtMoney(payout)} (${mult}×)` : 'No winning hand';
             document.getElementById('vp-msg').className = `text-sm font-extrabold ${mult > 0 ? 'text-win' : 'text-crimson'}`;
             btn.textContent = 'Deal'; btn.className = 'w-full btn-primary py-3 rounded-md font-extrabold text-sm mt-auto';
-            mult >= 9 ? sfx.bigWin() : mult > 0 ? sfx.win() : sfx.loss();
+            mult >= 9 ? sfx.bigWin() : mult===1?sfx.click():mult > 0 ? sfx.win() : sfx.loss();
             window.spadeApplyServer(s); render();
           }
         } catch (err) { toast(err?.message || 'Video Poker action failed.', 'err'); }
@@ -6931,7 +6858,7 @@ main section:not(.hidden) {
           const msg = document.getElementById('bc-msg');
           msg.textContent = outcome === 'tie' ? (side === 'tie' ? `TIE! Won $${fmtMoney(payout)}` : 'Tie — Push') : `${outcome.toUpperCase()} wins ${ps}–${bs}${win ? ` (+$${fmtMoney(payout)})` : ''}`;
           msg.className = `text-center text-sm font-extrabold ${win ? 'text-win' : outcome === 'tie' ? 'text-ink-muted' : 'text-crimson'}`;
-          win ? sfx.win() : sfx.loss();
+          mult===1?sfx.click():win ? sfx.win() : sfx.loss();
           window.spadeApplyServer(s);
         } catch (err) { stopAutobet(); toast(err?.message || 'Bet failed.', 'err'); }
         finally { bcBusy = false; }
@@ -7078,6 +7005,7 @@ main section:not(.hidden) {
       if(typeof reason==='string') toast(reason,'info');
     }
     function setAutoMode(on){
+      if(roundUI||window.spadeLastSession?.hand)return toast('Finish your round first.','info');
       if(pendingRounds && !abActive) return toast('Finish the current round first.');
       if(abActive && on) return;
       stopAutobet(); stopQueuedSpins();
@@ -7156,30 +7084,14 @@ main section:not(.hidden) {
     // =========================================================================
     // COMMUNITY CHAT
     // =========================================================================
-    const CHAT_BOTS = ['kairo_', 'vortex99', 'nova.gg', 'mori_', 'lumen', 'driftx'];
-    const CHAT_LINES = [
-      'anyone else hitting on olympus today?',
-      'just hit 14x green on roulette lol',
-      'case battles 2v2 crazy mode is wild',
-      'tower extreme nearly ended me',
-      'gl everyone in the race',
-      'nice pull!',
-      'crimson vault bonus buy paid 140x',
-      'video poker royal when',
-    ];
+
     const chatMsgs = [];
     let activeChatTab = 'room';
 
     let paintMessages=()=>{};
     function renderChat(){paintMessages()}
 
-    setInterval(() => {
-      if (state.realOnlyMode) return;
-      const rail = document.getElementById('chat-rail');
-      if (!rail || rail.classList.contains('hidden')) return;
-      chatMsgs.push({ user: CHAT_BOTS[Math.floor(Math.random() * CHAT_BOTS.length)], text: CHAT_LINES[Math.floor(Math.random() * CHAT_LINES.length)], sys: false });
-      renderChat();
-    }, 6500);
+
 
     // =========================================================================
     // GAME: CHICKEN CROSS (Lane-by-Lane Risk Climb)
@@ -7216,7 +7128,7 @@ main section:not(.hidden) {
         lEl.innerHTML = Array.from({ length: 6 }, (_, i) => {
           const step = i + 1;
           const m = laneMult(step);
-          const done = step <= lane && !crashed;
+          const done = step <= lane && (!crashed || step < lane);
           const boom = crashed && step === lane;
           return `<div class="h-24 rounded-md border flex flex-col items-center justify-center gap-1 ${boom ? 'bg-crimson/20 border-crimson text-crimson' : done ? 'bg-win/15 border-win text-win' : 'bg-obsidian-900 border-obsidian-700 text-ink-muted'}">
             <span class="text-xs font-black tabular">${fmtMult(m)}</span>
@@ -7224,48 +7136,23 @@ main section:not(.hidden) {
           </div>`;
         }).join('');
       }
-      function end(won) {
-        active = false;
-        const go = document.getElementById('ck-go-btn');
-        const ca = document.getElementById('ck-cash-btn');
-        go.textContent = 'Start Cross'; go.disabled = false;
-        ca.disabled = true; ca.classList.add('opacity-50');
-        document.getElementById('ck-diff').disabled = false;
-        if (won) {
-          const m = curMult(), p = betAmt * m;
-          document.getElementById('ck-status').textContent = `Cashed out @ ${fmtMult(m)} (+$${fmtMoney(p)})`;
-          finishRound('Chicken Cross', betAmt, m, p);
-          sfx.win();
-        } else {
-          document.getElementById('ck-status').textContent = `Hit on Lane ${lane}! Better luck next run.`;
-          finishRound('Chicken Cross', betAmt, 0, 0);
-          sfx.bomb();
-        }
-      }
-      let ckBusy = false;
-      document.getElementById('ck-go-btn').addEventListener('click', async () => {
-        if (ckBusy) return;
-        diff = document.getElementById('ck-diff').value;
-        const choice = diff === 'med' ? 'medium' : diff;
-        const bet = getBet(); if (!(bet > 0)) { stopAutobet(); return toast('Enter a valid bet amount.', 'err'); }
-        ckBusy = true;
-        try {
-          const s = await window.spadeApi('bet', { game: 'Chicken Cross', amount: bet, choice, target: 2 });
-          const rObj = s.result || {};
-          const won = Number(rObj.mult || 0) > 0;
-          const stepMatch = String(rObj.draw || '').match(/(\d+)/);
-          lane = stepMatch ? Math.min(6, Number(stepMatch[1])) : (won ? 2 : 1);
-          render(!won);
-          document.getElementById('ck-mult').textContent = fmtMult(Number(rObj.mult || 0));
-          document.getElementById('ck-status').textContent = won ? `Cashed out ${fmtMult(rObj.mult)} (+$${fmtMoney(rObj.payout)})` : (rObj.draw || 'Hit on lane!');
-          won ? sfx.win() : sfx.bomb();
-          window.spadeApplyServer(s);
-        } catch (err) { stopAutobet(); toast(err?.message || 'Bet failed.', 'err'); }
-        finally { ckBusy = false; }
+      const go=desk('ck-go-btn'),cash=desk('ck-cash-btn'),select=desk('ck-diff');
+      select.onchange=()=>{diff=select.value;lane=0;render()};
+      render();
+      const play=stepGame('Chicken Cross',(h,res,info,move,cell,prev)=>{
+        active=!!h;select.disabled=active;
+        diff=info.choice==='medium'?'med':info.choice||diff;select.value=diff;
+        lane=h?.step??((prev?.step||0)+Number(move==='Pick'));
+        render(!!res&&!res.mult);
+        select.closest('div').hidden=active&&!info.choice;
+        if(active&&!info.choice)desk('ck-lanes').querySelectorAll('div>span:first-child').forEach(x=>x.textContent='—');
+        desk('ck-mult').textContent=fmtMult(h?(h.step?h.mult:1):res.mult);
+        go.textContent=h?'Cross lane '+(lane+1):'Start Cross';
+        cashButton(cash,h,'Cash Out','Cash Out');cash.disabled=!h?.step;cash.classList.toggle('opacity-50',cash.disabled);
+        desk('ck-status').textContent=h?(lane?'Lane '+lane+' safe':'Ready to cross'):res.mult?res.draw+' · $'+fmtMoney(res.payout):'Hit on lane '+lane
       });
-      document.getElementById('ck-cash-btn').addEventListener('click', () => { if (active && lane > 0) end(true); });
-      document.getElementById('ck-diff').addEventListener('change', e => { diff = e.target.value; if (!active) render(false); });
-      render(false);
+      go.onclick=()=>play(active?'Pick':'Start',undefined,select.value==='med'?'medium':select.value);
+      cash.onclick=()=>play('Collect');
     }
 
     // =========================================================================
@@ -7296,42 +7183,19 @@ main section:not(.hidden) {
         b.textContent = popped ? 'POP!' : fmtMult(multAt(pumps));
         document.getElementById('pm-risk').textContent = `Next pump pop risk: ${+(popRisk(pumps) * 100).toFixed(1)}%`;
       }
-      function end(won) {
-        active = false;
-        document.getElementById('pm-cash-btn').disabled = true;
-        document.getElementById('pm-cash-btn').classList.add('opacity-50');
-        if (won) {
-          const m = multAt(pumps), p = betAmt * m;
-          finishRound('Pump', betAmt, m, p);
-          document.getElementById('pm-status').textContent = `Cashed out @ ${fmtMult(m)} (+$${fmtMoney(p)})`;
-          sfx.win();
-        } else {
-          finishRound('Pump', betAmt, 0, 0);
-          document.getElementById('pm-status').textContent = `Popped after ${pumps} pumps!`;
-          sfx.bomb();
-        }
-        pumps = 0;
-      }
-      let pmBusy = false;
-      document.getElementById('pm-go-btn').addEventListener('click', async () => {
-        if (pmBusy) return;
-        const bet = getBet(); if (!(bet > 0)) { stopAutobet(); return toast('Enter a valid bet amount.', 'err'); }
-        pmBusy = true;
-        try {
-          const s = await window.spadeApi('bet', { game: 'Pump', amount: bet, target: 2 });
-          const rObj = s.result || {};
-          const won = Number(rObj.mult || 0) > 0;
-          const stepMatch = String(rObj.draw || '').match(/(\d+)/);
-          pumps = stepMatch ? Math.min(10, Number(stepMatch[1])) : (won ? 2 : 1);
-          render(!won);
-          document.getElementById('pm-status').textContent = won ? `Cashed out ${fmtMult(rObj.mult)} (+$${fmtMoney(rObj.payout)})` : (rObj.draw || 'Balloon popped!');
-          won ? sfx.win() : sfx.bomb();
-          window.spadeApplyServer(s);
-        } catch (err) { stopAutobet(); toast(err?.message || 'Bet failed.', 'err'); }
-        finally { pmBusy = false; }
+      const go=desk('pm-go-btn'),cash=desk('pm-cash-btn');
+      render();
+      go.textContent='Start Pump';
+      const play=stepGame('Pump',(h,res,info,move,cell,prev)=>{
+        active=!!h;pumps=h?.step??((prev?.step||0)+Number(move==='Pick'));
+        render(!!res&&!res.mult);
+        if(!h)desk('pm-risk').textContent=res.mult?fmtMult(res.mult):'0.00×';
+        go.textContent=h?'Pump '+(pumps+1)+' of 10':'Start Pump';
+        cashButton(cash,h,'Cash Out','Cash Out');cash.disabled=!h?.step;cash.classList.toggle('opacity-50',cash.disabled);
+        desk('pm-status').textContent=h?(pumps?'Pump again or cash out':'Pump to begin'):res.mult?res.draw+' · $'+fmtMoney(res.payout):'Popped on pump '+pumps
       });
-      document.getElementById('pm-cash-btn').addEventListener('click', () => { if (active && pumps > 0) end(true); });
-      render(false);
+      go.onclick=()=>play(active?'Pick':'Start');
+      cash.onclick=()=>play('Collect');
     }
 
     // =========================================================================
@@ -7386,7 +7250,7 @@ main section:not(.hidden) {
           desk('dt-d-card').innerHTML = playingCard(RANKS[dVal], '♠');
           desk('dt-t-card').innerHTML = playingCard(RANKS[tVal], '♥', false, 1);
           const winner = dVal > tVal ? 'dragon' : tVal > dVal ? 'tiger' : 'tie';
-          document.getElementById('dt-status').textContent = winner === 'tie' ? 'TIE!' : `${winner.toUpperCase()} WINS!`;
+          document.getElementById('dt-status').textContent = winner === 'tie' ? (mult>1?'Tie · Won $':'Tie · Returned $')+fmtMoney(rObj.payout) : `${winner.toUpperCase()} WINS!`;
           mult >= 2 ? sfx.win() : (mult > 0 ? sfx.click() : sfx.loss());
           window.spadeApplyServer(s);
         } catch (err) { stopAutobet(); toast(err?.message || 'Bet failed.', 'err'); }
@@ -7489,9 +7353,9 @@ main section:not(.hidden) {
         if(s.uid!==state.uid||!Number.isSafeInteger(s.version)||s.version<=base)throw Error('Waiting for confirmation');
         recovery=null;remember(null);pendingLabel('');
         workerVersion=Math.max(workerVersion,s.version);applyWorkerState(s);
-        const game={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo'}[s.hand?.game];
+        const game={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo','Mines':'mines','Tower':'tower','Pump':'pump','Chicken Cross':'chicken'}[s.hand?.game];
         if(game&&GAMES.some(g=>g.id===currentView))navigate(game);
-        else if(['videopoker','blackjack','hilo'].includes(currentView))navigate(currentView);
+        else if(['videopoker','blackjack','hilo','tower','mines','pump','chicken'].includes(currentView))navigate(currentView);
         toast(game?'Hand restored.':s.confirmed?'Last play confirmed. Balance updated.':'Balance refreshed. Check My Bets for the last result.','info');
       }catch(e){
         if(e.status===401){workerStopWS();location.reload();return}
@@ -7730,6 +7594,7 @@ main section:not(.hidden) {
       state.dailyStreak=s.streak||0;
       if (typeof updateBalanceUI === 'function') updateBalanceUI();
       if (changedHistory) renderHistory();
+      if(signedIn&&GAMES.some(g=>g.id===currentView))syncHandControls();
       if (typeof syncDailyUI === 'function') syncDailyUI();
       if(changedHistory&&document.getElementById('livehub-modal')?.classList.contains('hidden')===false)paintShared();
     }
@@ -7949,8 +7814,7 @@ main section:not(.hidden) {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(() => {});
     }
     function renderFriendsView() {
-      const roChk = document.getElementById('real-only-chk');
-      if (roChk) roChk.checked = !!state.realOnlyMode;
+
       const tagIn = document.getElementById('fr-crew-tag');
       if (tagIn && document.activeElement !== tagIn) tagIn.value = state.crewTag || '';
       const nmIn = document.getElementById('fr-crew-name');
@@ -8091,7 +7955,7 @@ main section:not(.hidden) {
         for(const p of window.roomPlayers||[]){
           if(!Array.isArray(p?.recentBets)||typeof p.name!=='string'||p.uid===state.uid||p.name===state.username) continue;
           for(const r of p.recentBets.slice(0,10)){
-            if(!r || (!GAMES.some(g=>g.name===r.game)&&!['Shared Crash','Shared Roulette','Live Case Battle'].includes(r.game))||![r.payout,r.mult,r.bet,r.ts].every(v=>Number.isFinite(v)&&v>=0)||r.ts>Date.now()+60000||Date.now()-r.ts>86400000) continue;
+            if(!r || (!GAMES.some(g=>g.name===r.game)&&!['Shared Crash','Shared Roulette','Live Case Battle','Live battle','Prop'].includes(r.game))||![r.payout,r.mult,r.bet,r.ts].every(v=>Number.isFinite(v)&&v>=0)||r.ts>Date.now()+60000||Date.now()-r.ts>86400000) continue;
             const {game,ts,bet,mult,payout}=r;
             items.push({game,user:p.name.slice(0,30),ts,bet,mult,payout});
           }
@@ -8172,6 +8036,8 @@ main section:not(.hidden) {
       quote.hidden=['dice','limbo','cases','battles','tradeup'].includes(v);
       if(quote.hidden)return;
       let label='Profit on win',m={coinflip:1.98,crash:+desk('crash-auto')?.value,slide:+desk('sl-target')?.value}[v];
+      const h=window.spadeLastSession?.hand;
+      if(h?.kind==='steps'){quote.innerHTML='Cash out now<b>'+(h.step?'$'+fmtMoney(h.bet*h.mult):'—')+'</b>';return}
       if(v==='mines'){
         const count=+desk('mines-count').value, tiles=desk('ab-tiles'); tiles.max=25-count;
         if(+tiles.value>25-count) tiles.value=25-count;
@@ -8212,7 +8078,7 @@ main section:not(.hidden) {
       const recent=state.history.filter(h=>h.game===g.name).slice(0,12);
       strip.classList.toggle('felt',cards);
       if(cards){
-        const bust=currentView==='blackjack' && /^bust/i.test(desk('bj-st').textContent);
+        const bust=currentView==='blackjack' && /\bbust\b/i.test(desk('bj-st').textContent);
         strip.innerHTML=r?`<strong><i></i>$${fmtMoney(r.bet)}</strong><span class="badge ${netClass(r)}">${bust?'Bust':r.payout===r.bet?'Push':r.payout>r.bet?'Win':'Loss'}${r.payout===r.bet?'':' · '+(r.payout>r.bet?'+':'−')+'$'+fmtMoney(Math.abs(r.payout-r.bet))}</span>`:'';
       }else{
         strip.innerHTML=recent.length?recent.map(h=>`<span class="${netClass(h)}" title="Bet $${fmtMoney(h.bet)} · Paid $${fmtMoney(h.payout)}">${fmtMult(h.mult)}</span>`).join(''):'<small>Recent bets</small>';
@@ -8534,7 +8400,6 @@ main section:not(.hidden) {
       });
       updateBalanceUI();
       renderHistory();
-      renderTicker();
 
       updateSoundIcon();
       document.getElementById('dynamic-controls').addEventListener('click', e=>{
@@ -8543,7 +8408,9 @@ main section:not(.hidden) {
 
       document.body.addEventListener('click', e => {
         const nav = e.target.closest('[data-nav]');
-        if (nav) { navigate(nav.dataset.nav); return; }
+        if (nav) { const game=nav.dataset.nav;
+          if(['crash','roulette','battles'].includes(game)&&(nav.closest('#sidebar-multiplayer')||(currentCat==='mp'&&nav.closest('#lobby-grid'))))window.openSharedTable(game);
+          else navigate(game); return; }
         const close = e.target.closest('[data-close-modal]');
         if (close) { const m = document.getElementById(close.dataset.closeModal); m.classList.add('hidden'); m.classList.remove('flex'); return; }
         /* Refill disabled: balance adjustments are Admin-only */
@@ -8908,9 +8775,8 @@ main section:not(.hidden) {
       function getAdmTarget() {
         return (document.getElementById('adm-target-sel')?.value || '').trim().toLowerCase();
       }
-      async function runAdmTask(payload, okMsg) {
+      async function runAdmTask(payload, okMsg, targetId=getAdmTarget()) {
         if (!staffAccess()) return null;
-        const targetId = getAdmTarget();
         if (!targetId) { toast('Enter a target player UID or username.', 'err'); return null; }
         const OWNER_SELF_SAFE = new Set(['review', 'adjust', 'set', 'level', 'rename', 'rank']);
         if (targetId === OWNER_USERNAME && !(String(state.uid || '').toLowerCase() === OWNER_USERNAME && OWNER_SELF_SAFE.has(payload.task))) {
@@ -8996,6 +8862,7 @@ main section:not(.hidden) {
 
       window.renderAdminPanel = async function() {
         if (!staffAccess()) return;
+        desk('adm-race-payout-btn').hidden=state.uid!==OWNER_USERNAME;
         let loaded = [];
         try {
           if (String(state.uid || '').toLowerCase() === OWNER_USERNAME) {
@@ -9053,6 +8920,14 @@ main section:not(.hidden) {
       document.getElementById('adm-unban-btn')?.addEventListener('click', () => runAdmTask({ task: 'unban' }, 'Unbanned account.'));
       document.getElementById('adm-mute-btn')?.addEventListener('click', () => runAdmTask({ task: 'mute', delta: 60 }, 'Muted for 60 minutes.'));
       document.getElementById('adm-unmute-btn')?.addEventListener('click', () => runAdmTask({ task: 'unmute' }, 'Unmuted account.'));
+      desk('adm-mute-apply')?.addEventListener('click', async e=>{
+        const who=desk('adm-mute-user').value.trim().toLowerCase();
+        const delta=Number(desk('adm-mute-mins').value);
+        const btn=e.currentTarget;
+        btn.disabled=true;
+        try{await runAdmTask(delta?{task:'mute',delta}:{task:'unmute'},delta?'Muted '+who+' for '+delta+' minutes.':'Unmuted '+who+'.',who)}
+        finally{btn.disabled=false}
+      });
       document.getElementById('adm-announce-btn')?.addEventListener('click', () => {
         if (!staffAccess()) return;
         const msg = document.getElementById('adm-announce-input').value.trim();
@@ -9171,7 +9046,7 @@ main section:not(.hidden) {
           el.classList.toggle('border-white',active);
           el.classList.toggle('border-transparent',!active);
         });
-        syncDailyUI(); syncPartyUI(); renderHistory(); renderLobbyGrid(); renderTicker(); updateSoundIcon();
+        syncDailyUI(); syncPartyUI(); renderHistory(); renderLobbyGrid();  updateSoundIcon();
         window.dispatchEvent(new Event('spade-login'));
         syncVaultControls();
 
@@ -9183,7 +9058,7 @@ main section:not(.hidden) {
         fbPollTimer = setInterval(fbSync, 15000);
         workerStartWS();
         fbSync();
-        const resume={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo'}[u.hand?.game];
+        const resume={'Video Poker':'videopoker','Blackjack':'blackjack','HiLo':'hilo','Mines':'mines','Tower':'tower','Pump':'pump','Chicken Cross':'chicken'}[u.hand?.game];
         if(resume)navigate(resume);
       }
 
@@ -9468,40 +9343,19 @@ main section:not(.hidden) {
         } catch (_) {}
       }, 6000);
 
-      // Weekly Race Auto-Payout (Staff / Owner)
-      document.getElementById('adm-race-payout-btn')?.addEventListener('click', async () => {
-        if (!staffAccess() || !fbConnected) return;
-        if (!await window.spadeConfirm({title:'End Weekly Race',message:'End the race now and pay the top three ranked players?',confirmText:'End & Pay Out'})) return;
-        try {
-          const res = await fbFetch(`${fbBase()}/users.json`);
-          const data = await res.json();
-          const users = data ? Object.values(data).filter(u=>u?.uid && u.wagered > 0).sort((a, b) => (b.wagered || 0) - (a.wagered || 0)) : [];
-          const prizes = [1000, 500, 250];
-          const winners = [];
-          if (!users.length) return toast('There are no wagers to rank yet.', 'info');
-          for (let i = 0; i < Math.min(3, users.length); i++) {
-            const u = users[i];
-            const nb = Math.round(((u.balance || 0) + prizes[i]) * 100) / 100;
-            await fbFetch(`${fbBase()}/users/${encodeURIComponent(u.uid)}.json`, {
-              method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ balance: nb, wagered: 0 })
-            });
-            winners.push(`#${i + 1} ${u.username} (+$${prizes[i]})`);
-          }
-          const summary = `Weekly Race ended! Paid: ${winners.join(', ')}`;
-          fbSendChat('SYSTEM', summary, true);
-          if (window.logStaffAction) window.logStaffAction(summary);
-          toast('Weekly Race paid out!', 'win');
-          window.renderAdminPanel();
-        } catch (_) { toast('Race payout failed', 'err'); }
-      });
+      desk('adm-race-payout-btn').onclick=async e=>{
+        if(!staffAccess()||state.uid!==OWNER_USERNAME)return;
+        const btn=e.currentTarget;
+        if(!await window.spadeConfirm({title:'Finalize weekly race?',message:'This locks the top three for this week. Winners can claim in Rewards. This cannot be repeated.',confirmText:'Finalize'}))return;
+        btn.disabled=true;
+        try{
+          applyWorkerState(await workerCall('race',{close:true}));
+          toast('Winners recorded. Prizes can be claimed in Rewards.','win')
+        }catch(e){toast(e.message,'err')}finally{btn.disabled=false}
+      };
 
-      // Friends Hub controls
-      document.getElementById('real-only-chk')?.addEventListener('change', e => {
-        state.realOnlyMode = e.target.checked; saveState(); renderTicker();
-        toast(state.realOnlyMode ? 'Real-Only Mode ON (bots hidden)' : 'Real-Only Mode OFF', 'info');
-        if (currentView === 'race') renderRaceView();
-      });
+
+
       document.getElementById('fr-crew-tag')?.addEventListener('change', e => { state.crewTag = e.target.value.trim().toUpperCase().slice(0, 6); saveState(); renderFriendsView(); });
       document.getElementById('fr-crew-name')?.addEventListener('change', e => { state.crewName = e.target.value.trim().slice(0, 24); saveState(); });
       document.getElementById('fr-copy-out-btn')?.addEventListener('click', () => {
@@ -9713,7 +9567,7 @@ main section:not(.hidden) {
             <div id="daily-pills" class="grid grid-cols-7 gap-1 text-center text-[9px] font-extrabold tabular"></div>
             <button id="daily-claim-btn" class="w-full btn-cashout py-2 rounded text-[11px] font-extrabold">Claim Daily</button>
           </div>
-
+        <div id="race-awards" class="space-y-2" hidden></div>
         <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-3.5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -10015,6 +9869,30 @@ main section:not(.hidden) {
         desk('rewards-modal').querySelector('.overflow-y-auto').scrollTop=0;
       }
       tabs.forEach((t,i)=>t.onclick=()=>selectReward(i));
+      let raceWeeks=[];
+      const paidWeeks=new Set();
+      function renderRaceClaims(){
+        const area=desk('race-awards');area.replaceChildren();area.hidden=!raceWeeks.length;
+        for(const week of raceWeeks){
+          const claim=document.createElement('button');
+          claim.className='btn-cashout w-full rounded-md py-2 font-bold';claim.type='button';
+          claim.textContent='Claim weekly race prize · '+week;
+          claim.onclick=async()=>{
+            claim.disabled=true;
+            try{
+              const s=await workerCall('race',{week});applyWorkerState(s);
+              paidWeeks.add(week);raceWeeks=raceWeeks.filter(w=>w!==week);
+              renderRaceClaims();rewardStatus();toast('Weekly prize credited.','win')
+            }catch(e){claim.disabled=false;toast(e.message,'err')}
+          };
+          area.append(claim)
+        }
+      }
+      window.addEventListener('room-presence',()=>{
+        const weeks=(previousRoom?.races||[]).filter(w=>!paidWeeks.has(w));
+        if(weeks.join()===raceWeeks.join())return;
+        raceWeeks=weeks;renderRaceClaims();rewardStatus()
+      });
       function rewardStatus(){
         if(!signedIn)return;
         const now=Date.now(),q=ensureQuests();
@@ -10023,7 +9901,7 @@ main section:not(.hidden) {
         const count=[[
           now-(state.lastDailyAt||0)>=86400000,
           state.lastBoostWeek!==weekKey(),calcPendingRakeback()>=1,rb8Ready,rbwReady,rescueReady(),dropReady()
-        ].filter(Boolean).length,
+        ].filter(Boolean).length+raceWeeks.length,
         MISSIONS.filter(m=>!state.claimedMissions?.[m.id]&&m.get()>=m.goal).length+
         QUEST_DEFS.filter(d=>{const s=d.period==='Daily'?q.daily:q.weekly;return !s.claimed?.[d.id]&&s[d.key]>=d.goal}).length,
         ACHIEVEMENTS.filter(a=>!state.achievements?.[a.id]&&a.get()>=a.goal).length+(window.countTrophies?.()||0),0,0];
@@ -10205,12 +10083,12 @@ main section:not(.hidden) {
       const HOW_TO = {
         olympus: 'Spin the 6×5 grid. Match 8+ identical symbols anywhere to tumble and score chain wins. Random multiplier orbs stack together on winning tumbles. Four stars on the opening grid give 10 free spins. A bonus buy costs 65 times your bet.',
         slots: 'Spin the 5×3 Crimson Vault reels. Line up matching symbols from left to right across paylines. Three stars award 10 free spins with double payouts.',
-        magmahold: 'Land three or more orbs to trigger Hold & Win. New orbs reset the counter to three respins. Buying the bonus costs 40 times your bet.',
-        battles: 'Choose a case, seat count and number of rounds. Play against bots. Crazy mode favors the lowest total and Terminal counts only the final round.',
+        magmahold: 'Land three or more orbs to trigger Hold & Win. New orbs reset the counter to three respins.',
+        battles: 'Choose one case. You and the computer each open one. The higher value wins both items’ combined value.',
         cases: 'Open one or more cases. Item value counts toward the result. Sell unlocked items to add their value to your balance or combine them in Trade-Up.',
         upgrader: 'Select a cash multiplier and choose Roll Under or Roll Over. Land in the winning part of the dial to receive the displayed payout.',
         tradeup: 'Choose 3–10 unlocked items. Signing a contract exchanges them for a single item worth 0.4 to 3.2 times their combined value.',
-        jackpot: 'Enter a cash stake against three bots. Each slice reflects its share of the pot. The winner collects the pot after a 1% fee.',
+        jackpot: 'Enter a cash stake against three bots. The wheel shows your share and the bots’ combined share. The winner collects the pot after a 1% fee.',
         tower: 'Pick a difficulty and climb level by level by choosing one safe tile per row. Cash out anytime to lock in your multiplier, or hit a trap and lose the bet.',
         crash: 'Set an auto cashout before betting. For shared rounds and manual cashout, choose Open Live Crash.',
         mines: 'Choose how many mines to hide on the 5×5 grid. Click safe tiles to grow your multiplier and cash out whenever you want. Hitting a mine ends the round.',
@@ -10245,7 +10123,7 @@ main section:not(.hidden) {
           videopoker: 'About 99% with optimal holds. Four of a kind returns 22.7×.',
           olympus: 'Simulation estimate including free spins and retriggers. Finish the bonus at the original stake.',
           cases: 'Return is based on item value. Custom case prices round to cents.',
-          battles: 'Ties are decided at random. In team play the winning pair splits the pot.'
+          battles: 'Equal values are settled by a random draw.'
         };
         document.getElementById('gi-terms').textContent = (note[gid] || 'Long-run estimate before rewards. Individual sessions vary.') + ' Fractional cents carry forward on cash payouts.';
         document.getElementById('gi-play-btn').textContent = gid===currentView ? 'Back to game' : 'Play now';
@@ -10304,22 +10182,7 @@ main section:not(.hidden) {
           toast('Pinned notice cleared', 'info');
         } catch (_) {}
       });
-      document.getElementById('adm-mute-btn')?.addEventListener('click', async () => {
-        if(!staffAccess())return;
-        const u = (document.getElementById('adm-mute-user')?.value || '').trim().toLowerCase();
-        const mins = parseInt(document.getElementById('adm-mute-mins')?.value || '0', 10);
-        if (!u || typeof fbBase !== 'function') return;
-        if(u===OWNER_USERNAME)return;
-        try {
-          if (mins <= 0) {
-            await fbFetch(`${fbBase()}/meta/mutes/${encodeURIComponent(u)}.json`, { method: 'DELETE' });
-            toast(`Unmuted ${u}`, 'win');
-          } else {
-            await fbFetch(`${fbBase()}/meta/mutes/${encodeURIComponent(u)}.json`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(Date.now() + mins * 60000) });
-            toast(`Muted ${u} for ${mins}m`, 'win');
-          }
-        } catch (_) { toast('Mute update failed', 'err'); }
-      });
+
 
       // Enforce mute SYNCHRONOUSLY before chat-form submits (cached from live poll)
       let myMuteUntil = 0;
@@ -10350,14 +10213,14 @@ main section:not(.hidden) {
       <div class="px-5 py-3.5 border-b border-obsidian-600 flex items-center justify-between">
         <div>
           <h3 class="text-base font-black text-white tracking-tight">Live Room Hub</h3>
-          <p class="text-[11px] text-ink-subtle">Shared rounds, case battles and prediction markets</p>
+          <p class="text-[11px] text-ink-subtle">Shared rounds, head-to-head matches and prediction markets</p>
         </div>
         <button id="lh-close-btn" type="button" class="text-ink-subtle hover:text-white text-xl font-bold px-2">&times;</button>
       </div>
       <div class="px-5 pt-3 flex items-center gap-1.5 border-b border-obsidian-700 text-xs font-bold overflow-x-auto">
-        <button type="button" data-lh-tab="rounds" class="lh-tab px-3 py-2 border-b-2 border-crimson text-white shrink-0">Shared Rounds</button>
-        <button type="button" data-lh-tab="battles" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">Case Battles</button>
-        <button type="button" data-lh-tab="props" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">Sportsbook / Props</button>
+        <button type="button" data-lh-tab="rounds" class="lh-tab px-3 py-2 border-b-2 border-crimson text-white shrink-0">Rounds</button>
+        <button type="button" data-lh-tab="battles" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">1 vs 1</button>
+        <button type="button" data-lh-tab="props" class="lh-tab px-3 py-2 border-b-2 border-transparent text-ink-muted hover:text-white shrink-0">Markets</button>
 
       </div>
       <div class="p-5 overflow-y-auto flex-1 text-xs space-y-4">
@@ -10370,10 +10233,11 @@ main section:not(.hidden) {
                 <span id="sr-crash-phase" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-obsidian-800 text-win tabular">Next 15s</span>
               </div>
               <div id="sr-crash-mult" class="text-3xl font-black text-white tabular">1.00×</div>
+              <div class="round-track"><i id="flight-progress"></i></div>
               <div class="text-[10px] text-ink-subtle font-mono">Round #<span id="sr-crash-id">—</span> · Last: <span id="sr-crash-last" class="text-ink-muted">—</span></div>
               <div class="flex gap-1.5">
-                <input id="sr-crash-bet" type="number" min="1" value="10" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
-                <button id="sr-crash-btn" type="button" class="flex-1 btn-primary py-1.5 rounded font-bold">Bet Next</button>
+                <input id="sr-crash-bet" aria-label="Live Crash stake" step="0.01" type="number" min="1" value="10" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
+                <button id="sr-crash-btn" type="button" class="flex-1 btn-primary py-1.5 rounded font-bold">Syncing…</button>
               </div>
             </div>
             <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-4 space-y-2.5">
@@ -10383,10 +10247,11 @@ main section:not(.hidden) {
               </div>
               <div class="flex items-center gap-2">
                 <div id="sr-roul-num" class="w-12 h-12 rounded-lg bg-obsidian-900 border border-obsidian-600 flex items-center justify-center text-xl font-black text-white tabular">—</div>
-                <div class="text-[11px] text-ink-muted">37 pockets · Red or black pays 2.035×. Zero pays 36.63×.</div>
+                <div class="text-[11px] text-ink-muted">Last spin · 37 pockets · Red or black pays 2.035×. Zero pays 36.63×.</div>
               </div>
+              <div id="sr-wheel-history" aria-label="Previous spins, newest first"></div><div class="round-track"><i id="wheel-progress"></i></div>
               <div class="shared-roulette-controls">
-                <input id="sr-roul-bet" type="number" min="1" value="10" class="w-20 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
+                <input id="sr-roul-bet" aria-label="Live Roulette stake" step="0.01" type="number" min="1" value="10" class="w-20 bg-obsidian-900 border border-obsidian-600 rounded px-2 py-1.5 font-bold text-white tabular" />
                 <button type="button" data-sr-roul="red" class="flex-1 py-1.5 rounded font-bold bg-crimson/20 text-crimson border border-crimson/40 hover:bg-crimson hover:text-white transition">Red 2.035×</button>
                 <button type="button" data-sr-roul="black" class="flex-1 py-1.5 rounded font-bold bg-obsidian-800 text-white border border-obsidian-600 hover:bg-obsidian-700 transition">Black 2.035×</button>
                 <button type="button" data-sr-roul="green" class="px-2.5 py-1.5 rounded font-bold bg-win/20 text-win border border-win/40 hover:bg-win hover:text-black transition">0 · 36.63×</button>
@@ -10394,17 +10259,19 @@ main section:not(.hidden) {
             </div>
           </div>
           <div id="sr-bets-status" class="bg-obsidian-950 border border-obsidian-700 rounded px-3 py-2 text-[11px] text-ink-muted">No active shared bets. Place a bet above to join the current room round.</div>
+          <div class="flex gap-2"><button type="button" data-solo="crash" class="btn-secondary rounded-md flex-1 py-2">Solo Crash</button><button type="button" data-solo="roulette" class="btn-secondary rounded-md flex-1 py-2">Solo Roulette</button></div>
         </div>
 
         <!-- TAB: CASE BATTLES -->
         <div id="lh-panel-battles" class="hidden space-y-3">
-          <p class="text-xs text-ink-muted">Each player has a 50% chance to win 1.98× their entry. Unfilled entries are refunded after 30 minutes.</p>
+          <p class="text-xs text-ink-muted">Each player has a 50% chance to win 1.98× their entry. Listings expire after 30 minutes. Cancel any unmatched entry to return your stake.</p>
           <div class="flex flex-wrap items-center gap-2 bg-obsidian-950 border border-obsidian-600 rounded-lg p-3">
             <input id="lb-name" type="text" maxlength="24" placeholder="Battle name (e.g. Friday 1v1)" class="flex-1 min-w-[140px] bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 text-white" />
             <input id="lb-amt" type="number" min="5" value="25" class="w-24 bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 font-bold text-white tabular" />
             <button id="lb-create-btn" type="button" class="btn-primary px-4 py-1.5 rounded font-bold">Create Room</button>
           </div>
           <div id="lb-list" class="space-y-2"></div>
+          <button type="button" data-solo="battles" class="btn-secondary w-full rounded-md py-2">Open cases against the computer</button>
         </div>
 
         <!-- TAB: SPORTSBOOK / PROPS -->
@@ -10480,11 +10347,23 @@ main section:not(.hidden) {
         if (name === 'props') loadProps();
       }
       document.querySelectorAll('.lh-tab').forEach(b => b.addEventListener('click', () => switchLhTab(b.dataset.lhTab)));
-      document.getElementById('side-livehub-btn')?.addEventListener('click', () => {
+      window.openSharedTable=(game='crash')=>{
         window.closeSpadeDrawer();
-        lhModal.classList.remove('hidden'); lhModal.classList.add('flex');
-        paintShared();
-        switchLhTab('rounds');tickSharedRounds();
+        lhModal.classList.remove('hidden');lhModal.classList.add('flex');
+        paintShared();switchLhTab(game==='battles'?'battles':'rounds');
+        const first=desk(game==='roulette'?'sr-roul-num':'sr-crash-mult').closest('.p-4');
+        first.parentElement.prepend(first);
+        lhModal.querySelector('.overflow-y-auto').scrollTop=0;
+        tickSharedRounds();
+      };
+      desk('side-livehub-btn').onclick=()=>window.openSharedTable();
+      document.addEventListener('click',e=>{
+        const a=e.target.closest('[data-room]'),solo=e.target.closest('[data-solo]');
+        if(a)window.openSharedTable(a.dataset.room);
+        if(solo){
+          if(sharedInPlay())return toast('Finish your live round first.','info');
+          desk('lh-close-btn').click();navigate(solo.dataset.solo)
+        }
       });
       document.getElementById('lh-close-btn')?.addEventListener('click', () => {
         lhModal.classList.add('hidden'); lhModal.classList.remove('flex');
@@ -10494,12 +10373,42 @@ main section:not(.hidden) {
       const rounds=()=>window.spadeLastSession?.live?.rounds||{};
       sharedInPlay=()=>liveBusy||!!Object.keys(rounds()).length;
       liveStake=()=>Object.values(rounds()).reduce((v,x)=>v+x.amount,0);
-      function clockUpdate(x){
-        if(!x||!Number.isFinite(x.now)||x.now<(liveClock?.now||0))return;
-        offset=x.now-Date.now()+Math.round(window.spadeLag||0);liveClock=x;
+      let sampleAt=0,lastNumber=null,lastWheel=-1,epoch=0,checking=false,lastPoll=0;
+      const wheelColor=n=>!n?'#127e56':[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(n)?'#c92d45':'#323944';
+      function clockUpdate(x,lag=window.spadeLag||0){
+        if(!x||!Number.isFinite(x.now)||!Number.isFinite(x.last)||!Number.isInteger(x.wheel)||x.now<(liveClock?.now||0))return;
+        sampleAt=performance.now();offset=Math.min(450,lag);liveClock=x;
+        const w=Math.floor(x.now/20000),history=desk('sr-wheel-history');
+        if(w!==lastWheel){
+          if(lastWheel!==w-1)history.replaceChildren();
+          if(lastWheel===w-1&&lastNumber!==null){
+          const dot=document.createElement('span');dot.textContent=lastNumber;dot.style.background=wheelColor(lastNumber);history.prepend(dot)}lastNumber=x.wheel;lastWheel=w;
+          while(history.children.length>7)history.lastElementChild.remove()
+        }
       }
       window.addEventListener('spade-room-clock',e=>clockUpdate(e.detail));
-      const liveNow=()=>Date.now()+offset;
+      const liveNow=()=>liveClock?liveClock.now+offset+(performance.now()-sampleAt):Date.now();
+      async function checkEnded(kind,end){
+        checking=true;refreshDue=Date.now()+5000;
+        const who=state.uid;
+        try{
+          const s=await workerCall('me');
+          if(!signedIn||who!==state.uid||s.uid!==who)return;
+          applyWorkerState(s);
+          // A room alarm normally settles these. Only claim a confirmed overdue bet at its original account version.
+          if(s.live?.serverTime>=end+1400&&s.live.rounds?.[kind]?.end===end&&s.version===workerVersion&&
+             !liveBusy&&!writeBusy&&!roundUI&&recovery==null&&!abActive&&!(kind==='roulette'&&rounds().crash?.end>liveNow())){
+            await liveRequest('collect',{kind})
+          }
+        }catch{}finally{checking=false}
+      }
+      function syncClock(){
+        const start=performance.now(),generation=epoch;
+        lastAttempt=Date.now();clockPending=true;
+        workerCall('clock',{},4500).then(x=>{
+          if(generation===epoch&&signedIn)clockUpdate(x,(performance.now()-start)/2)
+        }).catch(()=>{}).finally(()=>{if(generation===epoch)clockPending=false})
+      }
       async function liveRequest(op,fields={}){
         if(liveBusy)throw Error('Please wait for the current request.');
         liveBusy=true;
@@ -10513,41 +10422,75 @@ main section:not(.hidden) {
       }
       function tickSharedRounds(){
         if(!signedIn||document.hidden)return;
-        if(lhModal.classList.contains('hidden')&&!Object.keys(rounds()).length)return;
-        const now=liveNow(),r=rounds(),n=Math.floor(now/15000),age=now%15000;
-        if(Object.values(r).some(x=>x.end+1100<now)&&!writeBusy&&Date.now()>refreshDue){
-          refreshDue=Date.now()+6000;workerCall('me').then(applyWorkerState).catch(()=>{});
+        const visible=!lhModal.classList.contains('hidden'),lobby=currentView==='lobby'&&!desk('room-line').hidden;
+        const r=rounds();
+        if(!visible&&!lobby&&!Object.keys(r).length)return;
+        const now=liveNow(),n=Math.floor(now/15000),age=now%15000;
+        const socket=workerWs?.readyState===1,online=navigator.onLine;
+        const stale=!liveClock||!online||(!socket&&now-liveClock.now>(visible||r.crash?3500:9200));
+        const aligned=!stale&&Math.floor(liveClock.now/15000)===n;
+        const wheelReady=!stale&&Math.floor(liveClock.now/20000)===Math.floor(now/20000);
+        const needClock=!liveClock||(!socket&&now-liveClock.now>(visible||r.crash?1500:8000))||
+          (!aligned&&age>650)||(!wheelReady&&now%20000>650);
+        if(online&&needClock&&!clockPending&&Date.now()-lastAttempt>1500)syncClock();
+        if(online&&!checking&&!writeBusy&&!liveBusy&&Date.now()>refreshDue){
+          const overdue=Object.entries(r).find(([k,x])=>now>x.end+1800);
+          if(overdue)checkEnded(overdue[0],overdue[1].end)
         }
-        if(lhModal.classList.contains('hidden'))return;
-        const aligned=Math.floor(liveClock?.now/15000)===n,wheelReady=Math.floor(liveClock?.now/20000)===Math.floor(now/20000);
-        if(!clockPending&&(!aligned||!wheelReady||workerWs?.readyState!==1)&&Date.now()-lastAttempt>2000&&(!liveClock||workerWs?.readyState!==1||now-liveClock.now>15500)){
-          clockPending=true;lastAttempt=Date.now();workerCall('clock').then(clockUpdate).catch(()=>{}).finally(()=>clockPending=false);
+        if(visible&&Date.now()-lastPoll>10000&&!liveBusy&&!writeBusy&&online){
+          lastPoll=Date.now();
+          if(!desk('lh-panel-battles').classList.contains('hidden'))loadBattles();
+          if(!desk('lh-panel-props').classList.contains('hidden'))loadProps()
         }
+        if(!visible&&!lobby)return;
         const bust=aligned&&liveClock.bust,open=age<5000,cur=bust||Math.floor(Math.pow(1.18,Math.max(0,age-5000)*.00135)*100)/100;
         const put=(id,text)=>{const x=desk(id);if(x&&x.textContent!==String(text))x.textContent=text};
+        const phase=!online?'Offline':!aligned?'Syncing…':open?'Betting '+Math.ceil((5000-age)/1000)+'s':bust?'Crashed · '+Math.ceil((15000-age)/1000)+'s':'In flight';
+        const remaining=Math.ceil((20000-now%20000)/1000);
+        if(lobby){
+          put('room-state',phase);put('room-flight',aligned?cur.toFixed(2)+'×':'—');
+          const b=desk('room-flight');if(b.dataset.bust!==String(!!bust))b.dataset.bust=!!bust;
+          put('room-wheel',wheelReady?'Last '+liveClock.wheel:'—');
+          put('room-spin',!online?'Offline':wheelReady?'Next spin in '+remaining+'s':'Syncing…')
+        }
+        if(!visible)return;
+        const blocked=!!window.spadeLastSession?.hand||!!roundUI||abActive||recovery!=null;
+        desk('flight-progress').style.transform='scaleX('+(aligned?(open?age/5000:(age-5000)/10000):0)+')';
+        desk('wheel-progress').style.transform='scaleX('+(wheelReady?(now%20000)/20000:0)+')';
+        desk('sr-crash-bet').disabled=!!r.crash||liveBusy;
+        desk('sr-roul-bet').disabled=!!r.roulette||liveBusy;
         put('sr-crash-id',n);put('sr-crash-last',aligned?liveClock.last.toFixed(2)+'×':'—');
         put('sr-crash-mult',aligned?cur.toFixed(2)+'×':'—');
-        put('sr-crash-phase',!aligned?'Syncing…':open?'Betting '+Math.ceil((5000-age)/1000)+'s':bust?'Crashed':'Live');
+        put('sr-crash-phase',phase);
         for(const id of ['sr-crash-phase','sr-crash-mult']){
           desk(id).classList.toggle('text-crimson',!!bust);desk(id).classList.toggle('text-win',!bust&&!open);
           desk(id).classList.toggle('text-white',open)
         }
         const joined=r.crash,late=joined&&joined.end<=now;
-        desk('sr-crash-btn').disabled=recovery!=null||liveBusy||writeBusy||!aligned||!!bust||!!late||(joined?cur<1.01:!open);
-        if(!liveBusy)put('sr-crash-btn',late?'Settling…':bust?'Crashed':joined?open?'Joined':'Cash $'+fmtMoney(cur*joined.amount):open?'Bet Current':'Closed');
-        put('sr-roul-cd',Math.ceil((20000-now%20000)/1000)+'s');
+        desk('sr-crash-btn').disabled=recovery!=null||(!joined&&blocked)||!online||liveBusy||writeBusy||!aligned||!!bust||!!late||(joined?cur<1.01:!open);
+        if(!liveBusy)put('sr-crash-btn',!online?'Offline':!aligned?'Syncing…':late?'Settling…':bust?'Crashed':joined?open?'Joined':'Cash $'+fmtMoney(cur*joined.amount):open?'Join round':'Closed');
+        put('sr-roul-cd',!wheelReady?'Syncing…':remaining<=2?'Closed · '+remaining+'s':'Bets close in '+(remaining-2)+'s');
         put('sr-roul-num',wheelReady?liveClock.wheel:'—');
         const num=liveClock?.wheel;
-        desk('sr-roul-num').style.backgroundColor=!wheelReady?'':num===0?'#127e56':[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(num)?'#c92d45':'#262b33';
-        document.querySelectorAll('[data-sr-roul]').forEach(b=>b.disabled=liveBusy||writeBusy||!wheelReady||!!r.roulette||now%20000>=18000);
-        const last=window.spadeLastSession?.lastRound;
-        put('sr-bets-status',Object.entries(r).map(([k,x])=>k+' '+(x.color||'')+' $'+fmtMoney(x.amount)).join(' · ')||(last?.game?.startsWith('Shared ')?last.game+' · Paid $'+fmtMoney(last.payout):'No active shared bets.'));
+        desk('sr-roul-num').style.backgroundColor=wheelReady?wheelColor(num):'';
+        document.querySelectorAll('[data-sr-roul]').forEach(b=>b.disabled=blocked||liveBusy||writeBusy||!wheelReady||!!r.roulette||now%20000>=18000);
+        const last=window.spadeLastSession?.history?.find(x=>x.game?.startsWith('Shared '));
+        put('sr-bets-status',Object.entries(r).map(([k,x])=>k+' '+(x.color||'')+' $'+fmtMoney(x.amount)).join(' · ')||(last?.game?.startsWith('Shared ')?last.game+' · '+last.draw+' · Paid $'+fmtMoney(last.payout):blocked?'Finish your current game before joining.':'No active shared bets.'));
       }
       setInterval(tickSharedRounds,100);
       window.addEventListener('spade-room-clock',tickSharedRounds);
-      document.addEventListener('visibilitychange',()=>{if(!document.hidden){liveClock=null;lastAttempt=0;tickSharedRounds()}});
+      function restartClock(){
+        epoch++;liveClock=null;lastAttempt=0;clockPending=false;tickSharedRounds()
+      }
+      document.addEventListener('visibilitychange',restartClock);
+      window.addEventListener('online',restartClock);
+      window.addEventListener('offline',restartClock);
+      window.addEventListener('pageshow',e=>{if(e.persisted)restartClock()});
       async function liveClick(kind,color){
         const now=liveNow(),num=Math.floor(now/(kind==='crash'?15000:20000));
+        if(!navigator.onLine||!liveClock||Math.floor(liveClock.now/(kind==='crash'?15000:20000))!==num){
+          tickSharedRounds();return toast('Waiting for the next round update.','info')
+        }
         try{
           if(kind==='crash'&&rounds().crash)await liveRequest('collect',{kind});
           else{
@@ -10577,10 +10520,15 @@ main section:not(.hidden) {
       }
       async function loadBattles(force=false){
         const list=desk('lb-list'),room=await window.spadeCommunity(force);
+        if(window.spadeLastSession?.live?.hosting&&room&&!room.battles?.some(b=>b.host===state.uid)&&!writeBusy&&!liveBusy){
+          try{applyWorkerState(await workerCall('me'))}catch{}
+        }
         list.replaceChildren();
         const v=window.spadeLastSession?.live;
+        const match=window.spadeLastSession?.history?.find(x=>x.game==='Live battle');
+        if(match)roomRow(list,'Last match vs '+match.draw+' · Paid $'+fmtMoney(match.payout));
         if(v?.joining)roomAction(roomRow(list,'Pending battle'),'Finish','resolve',{},loadBattles);
-        if(v?.hosting)roomAction(roomRow(list,'Your battle'),'Cancel','cancel',{key:v.hosting},loadBattles);
+        if(v?.hosting)roomAction(roomRow(list,'Your battle'),'Cancel & refund','cancel',{key:v.hosting},loadBattles);
         for(const b of room?.battles||[]){
           if(b.host===state.uid)continue;
           roomAction(roomRow(list,b.title+' · '+b.host),'Join $'+fmtMoney(b.amount),'join',{key:b.key,amount:b.amount,host:b.host},loadBattles)
@@ -10596,11 +10544,11 @@ main section:not(.hidden) {
         list.replaceChildren();
         for(const m of room?.markets||[]){
           const row=roomRow(list,m.title),key=m.key;
-          if(m.result)roomAction(row,m.result+' · Settle ticket','redeem',{key},loadProps);
-          else if(liveNow()>=m.close){
+          if(m.result&&window.spadeLastSession?.live?.tickets?.includes(key))roomAction(row,m.result+' · Settle ticket','redeem',{key},loadProps);
+          else if(m.result)row.append('Settled · '+m.result);else if(liveNow()>=m.close){
             row.append('Closed');
             if(staffAccess())for(const result of ['yes','no','void'])roomAction(row,result,'settle',{key,result},loadProps)
-          }else if(window.spadeLastSession?.live?.tickets.includes(key))row.append('Entered');
+          }else if(window.spadeLastSession?.live?.tickets?.includes(key))row.append('Entered');
           else for(const side of ['yes','no'])roomAction(row,'$25 · '+side+' '+m[side]+'×','prop',{key,side},loadProps)
         }
         if(!list.children.length)list.textContent=room?'No open prop markets right now.':'Room unavailable.'
@@ -11811,25 +11759,24 @@ main section:not(.hidden) {
       let activeLbTab = 'wagered';
       let rankRows=[],rankTime=0,rankBusy=false;
       window.addEventListener('race-open',renderAutoLeaderboard);
+      window.addEventListener('room-presence',()=>{rankTime=0;if(currentView==='race')renderAutoLeaderboard()});
       async function renderAutoLeaderboard() {
         const tbody = document.getElementById('lb-body');
         const colLbl = document.getElementById('lb-col-metric');
         if (currentView!=='race'||!tbody || !fbConnected || typeof fbBase !== 'function') return;
         document.querySelectorAll('#lb-tabs [data-lbtab]').forEach(b => b.classList.toggle('active', b.dataset.lbtab === activeLbTab));
-        const labels = { wagered: 'Wagered', profit: 'Net Profit', mult: 'Best Mult', level: 'Level' };
+        const labels = { wagered: 'Wagered', profit: 'Net Profit', mult: 'Biggest Win', level: 'Level' };
         if (colLbl) colLbl.textContent = labels[activeLbTab] || 'Value';
         if(rankBusy)return;
         try {
 
           if(!rankTime||Date.now()-rankTime>=14000){
           rankBusy=true;
-          const r = await fbFetch(`${fbBase()}/users.json`);
-          const users = await r.json();
-          if (!users) { tbody.innerHTML = `<tr><td colspan="4" class="px-3 py-5 text-center text-ink-subtle">No players yet.</td></tr>`; return; }
-          rankRows = Object.values(users).filter(u => typeof u?.username==="string" && u.username).map(u => {
-            const bestMult = Object.values(u.gameStats || {}).reduce((m, s) => Math.max(m, Number(s?.bestMult || 0)), 0);
-            return { name: u.username, lvl: Number(u.level || 1), wagered: Number(u.wagered || 0), profit: Number(u.profit || 0), mult: bestMult };
-          });
+          const room=await window.spadeCommunity();
+          if(!Array.isArray(room?.people))throw Error('Rankings offline');
+          rankRows=room.people.map(p=>({name:p.name,id:p.id,lvl:Number(p.level)||1,
+            wagered:Number(p.wagered)||0,profit:Number(p.profit)||0,mult:Number(p.biggest)||0}));
+
           rankTime=Date.now();
           }
           const rows=rankRows.slice();
@@ -11843,14 +11790,14 @@ main section:not(.hidden) {
             const val = activeLbTab === 'profit'
               ? `<span class="${row.profit >= 0 ? 'text-win' : 'text-crimson'}">${row.profit >= 0 ? '+$' : '-$'}${fmtMoney(Math.abs(row.profit))}</span>`
               : activeLbTab === 'mult'
-                ? `<span class="text-amber-400">${fmtMult(row.mult)}</span>`
+                ? `<span class="text-amber-400">$${fmtMoney(row.mult)}</span>`
                 : activeLbTab === 'level'
                   ? `<span class="text-white">LVL ${row.lvl}</span>`
                   : `<span class="text-white">$${fmtMoney(row.wagered)}</span>`;
             const tier = getVipTier(row.lvl);
             return `<tr>
               <td class="px-3 py-2 font-black text-ink-subtle tabular">${idx + 1}</td>
-              <td class="px-3 py-2"><button type="button" data-lb-user="${escapeHTML(row.name)}" class="font-bold text-white hover:underline">${escapeHTML(row.name)}</button></td>
+              <td class="px-3 py-2"><button type="button" data-lb-user="${escapeHTML(row.id)}" class="font-bold text-white hover:underline">${escapeHTML(row.name)}</button></td>
               <td class="px-3 py-2 text-right"><span class="chat-lvl-pill ${tier.cls}">LVL ${row.lvl}</span></td>
               <td class="px-3 py-2 text-right font-extrabold tabular">${val}</td>
             </tr>`;
