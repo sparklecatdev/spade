@@ -1219,8 +1219,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,.game-search:focus
 #presence-list{min-width:0;overflow:hidden}
 #presence-list button{border:0;padding:3px 8px;background:#1c2026;border-radius:5px;font-size:11px}
 #live-presence-bar #prog-jp-pill{color:#f6c875;background:none;border:0;padding:0}
-#rewards-modal #auto-event-banner{background:#1a2223;border:1px solid #273538;color:#d5e6df;padding:7px 12px;font-weight:500}
-#auto-event-banner button{font-size:12px;min-height:28px}
+
+
 #view-lobby .spotlight{padding-block:20px}
 #lobby-cats{align-items:stretch;gap:clamp(10px,2.3cqw,24px)}
 #lobby-cats #lobby-favs-toggle{display:grid;place-items:center;min-width:23px}
@@ -1280,7 +1280,7 @@ section[id^="view-"]:not(.hidden){animation-duration:.16s;animation-fill-mode:ba
 .play-options,.key-guide{font-size:12px;color:#c2cbd6}
 .key-guide kbd{color:#eef1f4;font:600 11px Inter,sans-serif;background:#2a3039;padding:3px 5px;border-radius:4px}
 #notif-panel{max-height:calc(100dvh - 138px);overflow-y:auto;max-width:calc(100vw - 20px)}
-#auto-event-banner.hidden{display:none}
+
 @container(max-width:710px){
  #view-lobby #live-presence-bar{gap:6px;flex-wrap:wrap}
  #live-presence-bar>div:last-child{width:100%;justify-content:space-between;gap:5px}
@@ -1491,7 +1491,7 @@ html{scroll-padding-top:66px}
 #mobile-menu-btn.reward-dot{position:relative}
 #mobile-menu-btn.reward-dot::after{content:'';position:absolute;width:7px;height:7px;right:3px;top:5px;background:#ef4258;border-radius:50%}
 #safety-modal section{scrollbar-width:thin}
-#rewards-modal #rw-claim-boost-btn:disabled,#rewards-modal #rw-claim-rb-btn:disabled,#rewards-modal #daily-claim-btn:disabled,#rewards-modal #sr-lb-btn:disabled{opacity:1;background:#292e37!important;color:#a7afba!important}
+#rewards-modal #rw-claim-boost-btn:disabled,#rewards-modal #rw-claim-rb-btn:disabled,#rewards-modal #daily-claim-btn:disabled{opacity:1;background:#292e37!important;color:#a7afba!important}
 #rewards-modal #reward-nav button{min-height:35px}
 
 #safety-modal>div{height:min(755px,90dvh);display:flex;flex-direction:column;overflow:hidden}
@@ -1536,7 +1536,7 @@ html{scroll-padding-top:66px}
 #rewards-modal [hidden],#ready-count[hidden]{display:none!important}
 #rewards-modal .overflow-y-auto{min-height:0;overflow-x:hidden;overscroll-behavior:contain;padding:16px}
 #rewards-modal #lp-vip-btn{padding:10px 0;font-size:12px}
-#rewards-modal #auto-event-banner:not(.hidden){display:flex;justify-content:space-between;align-items:center;gap:8px}
+
 #rewards-modal .flex:has(>#rw-ref-link){display:flex;flex-wrap:nowrap}
 #rewards-modal button:disabled{cursor:default}
 #rewards-modal #achievements-list,#rewards-modal #pf-ach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1832,7 +1832,7 @@ main section:not(.hidden) {
     color: #fff;
   }
 </style>
-</head>
+<style>#security-dialog::backdrop{background:#000a}#security-dialog [hidden]{display:none!important}</style></head>
 <body class="bg-obsidian-900 text-white min-h-screen flex flex-col">
 <svg id="spade-casino-sprites" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <defs>
@@ -2121,6 +2121,7 @@ main section:not(.hidden) {
         <button type="button" class="stats-open side-acc-btn" title="Open Live Stats"><i data-lucide="activity"></i><span>Live Stats</span></button>
         <button id="lp-recap-btn" type="button" class="side-acc-btn"><i data-lucide="chart-no-axes-combined"></i><span>Session summary</span></button>
         <button id="lp-safety-btn" type="button" class="side-acc-btn"><i data-lucide="settings-2"></i><span>Settings &amp; limits</span></button>
+        <button id="open-security" type="button" class="side-acc-btn"><i data-lucide="shield-check"></i><span>Set up 2FA</span></button>
       </div>
 
       <div class="side-staff-wrap">
@@ -3123,7 +3124,7 @@ main section:not(.hidden) {
                   <option value="25">25%</option>
                   <option value="50">50%</option>
                 </select>
-              </div>
+              </div><p class="text-ink-muted text-xs">Save a share of net wins of $5 or more. Your stake stays in your balance.</p>
 <button class="text-xs font-bold text-ink-muted" id="vault-security">Manage vault PIN →</button>
             </div>
 
@@ -3465,7 +3466,7 @@ main section:not(.hidden) {
         equipped: { theme: 'default', frame: 'none', badges: [] },
         notifications: [],
         recentGames: [],
-        lastLossbackAt: 0,
+
         referredBy: '',
         dailyLossDay: '',
         dailyStartProfit: 0,
@@ -3887,15 +3888,15 @@ main section:not(.hidden) {
         cleanPayout = paid / 100;
       }
       if (addToBalance && cleanPayout > 0) {
-        const netWin = cleanPayout - bet;
-        const skimPct = Number(state.vaultSkimPct || 0);
-        if (skimPct > 0 && netWin >= 5) {
-          const skim = Math.round(netWin * (skimPct / 100) * 100) / 100;
-          state.vault = Math.round(((state.vault || 0) + skim) * 100) / 100;
-          state.balance = Math.round((state.balance + cleanPayout - skim) * 100) / 100;
-        } else {
+
+
+
+
+
+
+
           state.balance = Math.round((state.balance + cleanPayout) * 100) / 100;
-        }
+
       }
       state.betsCount++;
       const net = cleanPayout - bet;
@@ -7870,6 +7871,14 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       if (s.username) state.username = s.username;
       if (typeof s.balance === 'number') state.balance = s.balance;
       if (typeof s.vault === 'number') state.vault = s.vault;
+      const sel=document.getElementById('vault-skim-pct');
+      if(sel){
+        state.vaultSkimPct=s.vaultSkimPct||0;sel.value=String(state.vaultSkimPct);
+        sel.disabled=typeof s.vaultSkimPct!=='number'||sel.dataset.saving==='1';
+      }
+      for(const id of ['#open-security span','#settings-security','#tools-security']){
+        const el=document.querySelector(id);if(el)el.textContent=s.twoFA?'2FA enabled':'Set up 2FA'
+      }
       if (typeof s.wagered === 'number') state.wagered = s.wagered;
       if (typeof s.count === 'number') state.betsCount = s.count;
       if (typeof s.wins === 'number') state.winsCount = s.wins;
@@ -7945,7 +7954,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
         if (url.includes('/meta/ownerUid')) return emptyJson(OWNER_USERNAME);
         if (url.includes('/meta/progressiveJackpot')) return emptyJson(0);
         if (url.includes('/meta/mutes')) return emptyJson({});
-        if (url.includes('/meta/autoEvent')) return emptyJson(null);
+
         if (url.includes('/chat')) return emptyJson({});
         if (url.includes('/players') || url.includes('/users')) return emptyJson({});
         return emptyJson(null);
@@ -7962,7 +7971,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
     let sharedInPlay = () => false;
     const profileFields = ['username','balance','wagered','betsCount','winsCount','profit','level','xp','casesOpened',
       'fractionalCent','rakeback','gameStats','pnlCurve','inventory','customCases','dailyStreak','lastDailyAt','lastHourlyAt','vault',
-      'lastBoostWeek','claimedMissions','achievements','quests','refPaid','bio','emblem','accentBorder','pfp','photoVersion','ownedCosmetics','equipped','notifications','recentGames','lastLossbackAt','referredBy','dailyLossDay','dailyStartProfit','vaultPinHash','personalMaxBet','personalDailyLoss','cooldownUntil','sessionVersion','sfxPrefs','createdAt','hideBalance','slotBonus','olympusBonus'];
+      'lastBoostWeek','claimedMissions','achievements','quests','refPaid','bio','emblem','accentBorder','pfp','photoVersion','ownedCosmetics','equipped','notifications','recentGames','referredBy','dailyLossDay','dailyStartProfit','vaultPinHash','personalMaxBet','personalDailyLoss','cooldownUntil','sessionVersion','sfxPrefs','createdAt','hideBalance','slotBonus','olympusBonus'];
     function profileSnapshot() {
       return Object.fromEntries(profileFields.map(key => [key,JSON.stringify(state[key] ?? null)]));
     }
@@ -8700,17 +8709,17 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       finally{tipBusy=false;desk('live-tip-send-btn').disabled=false;}
     }
 
-    let rewardTimer,dropEnd=0,prevBalFlash=null,balanceFlash;
-    function rescueOffer(){
-      const list=window.spadeLastSession?.bonuses;
-      return Array.isArray(list)?list.find(x=>x?.id==='rescue'):null
-    }
-    function rescueReady(){const x=rescueOffer();return !!x?.ready&&x.reward>0}
-    let collectedFlash;
-    function flashOffer(){
-      return previousRoom?.events?.find(x=>x.name==='autoEvent'&&x.id!==collectedFlash&&x.expires>Date.now())
-    }
-    function dropReady(){return !!flashOffer()}
+    let rewardTimer,prevBalFlash=null,balanceFlash;
+
+
+
+
+
+
+
+
+
+
     function refreshRewardCount(){clearTimeout(rewardTimer);rewardTimer=setTimeout(()=>window.dispatchEvent(new Event('reward-change')),80)}
 
     function initGlobal() {
@@ -9337,7 +9346,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
         state = makeDefaultAccount(u.username);
         if (old?.uid === u.uid) {
           for (const key of ['capHolds','history','unboxedLog','favGames','favCases','clientSeed','serverSeed','prevServerSeed','nonce','seedId',
-            'compactMode','turboMode','soundOn','sfxVol','ambVol','avatarColor','avatarIcon','currency','vaultSkimPct',
+            'compactMode','turboMode','soundOn','sfxVol','ambVol','avatarColor','avatarIcon','currency',
             'crewName','crewTag','partyCode','redeemedTransfers','redeemedCodes','vault','lastBoostWeek','claimedMissions',
             'achievements','quests','lastDailyAt','lastHourlyAt','dailyStreak','refPaid','bio','emblem','accentBorder','pfp','ownedCosmetics','equipped']) {
             if (old[key] != null) state[key] = old[key];
@@ -9773,7 +9782,17 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       const skimSel = document.getElementById('vault-skim-pct');
       if (skimSel) {
         skimSel.value = String(state.vaultSkimPct || 0);
-        skimSel.addEventListener('change', () => { state.vaultSkimPct = parseInt(skimSel.value, 10) || 0; saveState(); toast(`Vault auto-skim set to ${state.vaultSkimPct}%`, 'info'); });
+        skimSel.addEventListener('change', async () => {
+          const pct=Number(skimSel.value);
+          skimSel.dataset.saving='1';skimSel.disabled=true;
+          try{
+            const s=await workerCall('vaultSkim',{pct});
+            applyWorkerState(s);
+            toast(pct?'Auto-Skim set to '+pct+'%':'Auto-Skim off','info')
+          }catch(err){
+            skimSel.value=String(state.vaultSkimPct||0);toast(err.message||'Could not save Auto-Skim','error')
+          }finally{delete skimSel.dataset.saving;skimSel.disabled=false}
+        });
       }
       const curSel = document.getElementById('currency-select');
       if (curSel) {
@@ -9909,12 +9928,12 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
             </div>
           </div>
         </div>
-        <div class="bg-obsidian-900 rounded-md p-3 space-y-2">
-          <strong>Daily lossback</strong>
-          <p class="text-ink-muted" id="sr-lb-desc">5% on daily losses of $25 or more, up to $250.</p>
-          <button disabled id="sr-lb-btn" type="button" class="btn-secondary w-full py-2 rounded-md font-bold">Claim lossback</button>
-          <button hidden id="bonus-flash" type="button" class="btn-cashout w-full py-2 rounded-md font-bold">Claim flash drop</button>
-        </div>
+
+
+
+
+
+
         <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
@@ -10220,7 +10239,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
         const rbwReady = now - (state.lastRakebackWeeklyAt || 0) >= 604800000 && calcPendingRakebackWeekly() >= 0.01;
         const count=[[
           now-(state.lastDailyAt||0)>=86400000,
-          state.lastBoostWeek!==weekKey(),calcPendingRakeback()>=1,rb8Ready,rbwReady,rescueReady(),dropReady()
+          state.lastBoostWeek!==weekKey(),calcPendingRakeback()>=1,rb8Ready,rbwReady
         ].filter(Boolean).length+raceWeeks.length,
         MISSIONS.filter(m=>!state.claimedMissions?.[m.id]&&m.get()>=m.goal).length+
         QUEST_DEFS.filter(d=>{const s=d.period==='Daily'?q.daily:q.weekly;return !s.claimed?.[d.id]&&s[d.key]>=d.goal}).length,
@@ -12188,34 +12207,34 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
         btn.addEventListener('click', () => { activeLbTab = btn.dataset.lbtab; renderAutoLeaderboard(); });
       });
 
-      async function pollAutoEvents() { return;
-        const banner = document.getElementById('auto-event-banner');
-        const txt = document.getElementById('ae-text');
-        const ctrls = document.getElementById('ae-controls');
-        if (!banner || !txt || !ctrls) return;
-        try {
-          const x=(await window.spadeCommunity())?.events?.find(x=>x.name==='autoEvent');
-          if(!x||x.expires<=Date.now()){banner.classList.add('hidden');dropEnd=0;return}
-          const ev={id:x.id,perClaim:x.amount,expiresAt:x.expires};
-          {
-            dropEnd=ev.expiresAt;
-            if(dropEnd<=Date.now())return;banner.classList.remove('hidden');
-            txt.textContent='Flash Drop live: Claim $'+fmtMoney(ev.perClaim);
-            ctrls.innerHTML = `<button id="ae-claim-btn" type="button" class="btn-cashout px-3 py-1 rounded text-[11px] font-extrabold">Claim</button>`;
-            document.getElementById('ae-claim-btn')?.addEventListener('click', async () => {
-              if(!signedIn||signingOut||state.banned||!dropReady())return;
-              try {
-                applyWorkerState(await workerCall('drop',{name:'autoEvent',key:ev.id}));
-                window.addNotification('Flash Drop Claimed', `+$${fmtMoney(ev.perClaim)} added to your balance.`, 'win');
-                toast(`Claimed +$${fmtMoney(ev.perClaim)} Flash Drop!`, 'win');
-                banner.classList.add('hidden');dropEnd=0;
-              } catch (_) { toast('Drop already claimed or expired.', 'info'); banner.classList.add('hidden'); }
-              window.dispatchEvent(new Event('reward-change'));
-            });
 
-          }
-        }catch(_){} finally{refreshRewardCount()}
-      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
       // === 8. ONE-CLICK PROVABLY FAIR RECEIPT ===
       window.openFairnessReceipt = function(entry) {
@@ -12238,20 +12257,20 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       window.addEventListener('spade-login', () => {
         renderNotifBadge();
         checkVipUnlocks();
-        setTimeout(() => { pollPresenceBar(); pollAutoEvents(); enhancedRenderChat(); }, 600);
+        setTimeout(() => { pollPresenceBar();  enhancedRenderChat(); }, 600);
       });
       setInterval(() => {
         if (!signedIn||document.hidden) return;
         pollPresenceBar();
         if (currentView === 'race') renderAutoLeaderboard();
-        pollAutoEvents();
+        
         checkVipUnlocks();
       }, 15000);
       if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
     })();
   </script>
 
-  <!-- MODAL: SESSION RECAP & DAILY LOSSBACK -->
+  <!-- MODAL: SESSION RECAP -->
   <div id="session-recap-modal" class="hidden fixed inset-0 z-[96] bg-black/75 items-center justify-center p-4">
     <div class="w-full max-w-md bg-obsidian-850 border border-obsidian-600 rounded-xl p-5 space-y-4 text-xs">
       <div class="flex items-center justify-between">
@@ -12400,9 +12419,9 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
         }
       }
 
-      window.addEventListener('refresh-bonuses',()=>{renderAchievements(state,true);refreshRescue()});
+      window.addEventListener('refresh-bonuses',()=>{renderAchievements(state,true)});
 
-      // === 6. SESSION RECAP & DAILY LOSSBACK (5% rescue) ===
+      // === 6. SESSION RECAP ===
       let sessionJoinedAt = Date.now();
       let sessionStartBets = 0;
       let sessionStartPnl = 0;
@@ -12427,31 +12446,31 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
 
         const m=desk('session-recap-modal');m.classList.remove('hidden');m.classList.add('flex');
       }
-      function refreshRescue(){
-        const button=desk('sr-lb-btn'),reward=rescueOffer(),ready=rescueReady();
-        button.disabled=!ready;
-        button.textContent=ready?'Claim $'+fmtMoney(reward.reward):'Lossback unavailable';
-        button.onclick=async()=>{
-          if(!rescueReady())return;
-          button.disabled=true;await claimWorkerReward('rescue',refreshRescue);refreshRescue()
-        };
-        const drop=flashOffer(),claim=desk('bonus-flash');claim.hidden=!drop;
-        if(!drop)return;
-        claim.textContent='Claim flash drop · $'+fmtMoney(drop.amount);
-        claim.onclick=async()=>{
-          if(flashOffer()?.id!==drop.id)return refreshRescue();
-          claim.disabled=true;
-          try{
-            applyWorkerState(await workerCall('drop',{name:drop.name,key:drop.id}));
-            collectedFlash=drop.id;refreshRewardCount();toast('Flash drop claimed.','win')
-          }catch(e){toast(e.message,'err')}
-          finally{claim.disabled=false;refreshRescue()}
-        };
 
-      }
-      window.addEventListener('room-presence',()=>{refreshRescue();refreshRewardCount()});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       document.getElementById('lp-recap-btn')?.addEventListener('click', openSessionRecap);
-      window.addEventListener('refresh-clock',refreshRescue);
+
       document.getElementById('sr-close-btn')?.addEventListener('click', () => {
         const m = document.getElementById('session-recap-modal'); m.classList.add('hidden'); m.classList.remove('flex');
       });
@@ -12530,6 +12549,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
       <!-- Account Security -->
       <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 space-y-2.5">
         <div class="font-extrabold text-white">Account Security</div>
+        <button id="settings-security" type="button" class="btn-secondary rounded-md py-2 px-3 font-bold">Set up 2FA</button>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <input id="sf-old-pin" type="password" maxlength="128" placeholder="Current password" class="bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 text-white text-xs" />
           <input id="sf-new-pin" type="password" maxlength="128" placeholder="New password (12+ characters)" class="bg-obsidian-900 border border-obsidian-600 rounded px-2.5 py-1.5 text-white text-xs" />
@@ -13532,7 +13552,7 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
   modal.innerHTML = `
     <div class="bg-obsidian-850 border border-obsidian-600 rounded-xl w-full max-w-md p-5 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-obsidian-600 pb-2.5">
-        <div class="font-extrabold text-sm text-white">Account & Live Worker Tools</div>
+        <div class="font-extrabold text-sm text-white">Account tools</div>
         <button id="wt-close" type="button" class="text-ink-subtle hover:text-white font-bold px-1.5">✕</button>
       </div>
       <div id="wt-msg" class="hidden text-[11px] font-bold px-3 py-2 rounded border"></div>
@@ -13546,15 +13566,15 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
           <button id="wt-promo-btn" type="button" class="btn-secondary px-3 py-1.5 rounded font-bold">Redeem</button>
         </div>
       </div>
-      <div id="wt-2fa-box" class="hidden bg-obsidian-950 border border-obsidian-600 rounded-lg p-3 space-y-2">
-        <div class="font-bold text-white">Two-Factor Authentication (2FA)</div>
-        <button id="wt-2fa-setup" type="button" class="w-full btn-secondary py-2 rounded font-bold">Generate Authenticator Key</button>
-        <div id="wt-2fa-key" class="hidden font-mono text-[11px] text-amber-400 break-all bg-obsidian-850 border border-obsidian-600 rounded p-2"></div>
-        <div class="flex gap-2">
-          <input id="wt-2fa-code" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" class="flex-1 bg-obsidian-850 border border-obsidian-600 rounded px-2.5 py-1.5 font-mono text-white" />
-          <button id="wt-2fa-enable" type="button" class="btn-primary px-3 py-1.5 rounded font-bold">Enable</button>
-        </div>
-      </div>
+<button id="tools-security" type="button" class="btn-secondary w-full rounded-md py-2 font-bold">Set up 2FA</button>
+
+
+
+
+
+
+
+
       <div class="bg-obsidian-950 border border-obsidian-600 rounded-lg p-3 space-y-2">
         <div class="font-bold text-white">Send Tip</div>
         <div class="flex gap-2">
@@ -13595,16 +13615,16 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
     modal.classList.remove('hidden'); modal.classList.add('flex');
     const _sess = window.spadeLastSession || {};
     const isStaff = _sess.role === 'owner' || _sess.role === 'staff';
-    const needs2fa = isStaff || !!_sess.twoFA || !!_sess.twoFactorEnabled;
+
     document.getElementById('wt-admin-box').classList.toggle('hidden', !isStaff);
-    document.getElementById('wt-2fa-box')?.classList.toggle('hidden', !needs2fa);
+
   });
   document.getElementById('wt-close').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
   modal.addEventListener('click', e => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
 
   window.addEventListener('spade-login', () => {
     const _sess = window.spadeLastSession || {};
-    cssBtn.textContent = (_sess.role === 'owner' || _sess.role === 'staff') ? '2FA / Tools' : 'Tools';
+    cssBtn.textContent='Tools';
     cssBtn.classList.remove('hidden');
 
   });
@@ -13619,22 +13639,77 @@ ${extended?`        <div><label class="block text-xs font-semibold text-ink-mute
     try { const s = await window.spadeApi('promo', { promo }); window.spadeApplyServer(s); document.getElementById('wt-promo-inp').value = ''; showMsg('Promo redeemed!'); }
     catch (err) { showMsg(err?.message || 'Promo unavailable.', false); }
   });
-  document.getElementById('wt-2fa-setup').addEventListener('click', async () => {
-    try {
-      const s = await window.spadeApi('setup', {});
+
+  const security=document.createElement('dialog');
+  security.id='security-dialog';
+  security.style.cssText='margin:auto;width:min(390px,92vw);max-height:88dvh;overflow:auto;background:#1c1f26;color:#fff;padding:20px;border:1px solid #343942;border-radius:8px;font-size:13px';
+  security.innerHTML=`<form class="space-y-3">
+    <div class="flex justify-between items-center"><strong>Two-factor authentication</strong><button type="button" aria-label="Close" style="width:32px;height:32px;font-size:20px">×</button></div>
+    <p class="text-ink-muted" data-info></p>
+    <button type="button" data-start class="btn-primary w-full rounded-md py-3 font-bold">Generate setup key</button>
+    <section hidden class="space-y-3">
+      <p>In your authenticator app, add a time-based account named Spade. Enter this private key within 10 minutes.</p>
+      <code style="display:block;user-select:all;overflow-wrap:anywhere;padding:10px;background:#111318;border-radius:6px"></code>
+      <label class="block">6-digit code<input required pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" inputmode="numeric" class="block w-full bg-obsidian-950 p-3 rounded-md mt-1"></label>
+      <button class="btn-primary w-full rounded-md py-3 font-bold">Enable 2FA</button>
+    </section>
+    <p role="status" aria-live="polite"></p>
+  </form>`;
+  document.body.appendChild(security);
+  const find=q=>security.querySelector(q),start=find('[data-start]'),panel=find('section'),code=find('input'),secret=find('code'),notice=find('[role=status]');
+  let epoch=0;
+  function wipe(){epoch++;secret.textContent=code.value=notice.textContent='';panel.hidden=true;start.disabled=false}
+  security.onclose=wipe;
+  security.onclick=e=>{if(e.target===security)security.close()};
+  find('button').onclick=()=>security.close();
+  function showSecurity(){
+    wipe();
+    const active=!!window.spadeLastSession?.twoFA;
+    start.hidden=active;
+    find('[data-info]').textContent=active?'2FA is enabled. Use your authenticator each time you sign in.':'Protect your account with a code from an authenticator app. Keep a secure backup of your key.';
+    security.showModal();
+  }
+  document.getElementById('open-security').onclick=showSecurity;
+  document.getElementById('settings-security').onclick=showSecurity;
+  document.getElementById('tools-security').onclick=showSecurity;
+  window.addEventListener('spade-login',()=>{if(window.spadeLastSession?.mustEnroll&&!security.open)showSecurity()});
+  async function enroll(action){
+    const turn=epoch,btn=action==='setup'?start:find('section button');
+    if(btn.disabled)return;
+    btn.disabled=true;notice.textContent='Please wait…';
+    try{
+      const s=await window.spadeApi(action,action==='setup'?{}:{code:code.value.trim()});
+      const key=s.result;
+      if(action==='setup')delete s.result;
       window.spadeApplyServer(s);
-      const k = document.getElementById('wt-2fa-key');
-      k.classList.remove('hidden');
-      k.textContent = 'Key: ' + (s.result || '');
-      showMsg('Enter this key in your authenticator app, then enter the 6-digit code below.');
-    } catch (err) { showMsg(err?.message || 'Could not generate 2FA key.', false); }
-  });
-  document.getElementById('wt-2fa-enable').addEventListener('click', async () => {
-    const code = (document.getElementById('wt-2fa-code').value || '').trim();
-    if (!code) return showMsg('Enter the 6-digit code.', false);
-    try { const s = await window.spadeApi('enable', { code }); window.spadeApplyServer(s); document.getElementById('wt-2fa-key').classList.add('hidden'); document.getElementById('wt-2fa-code').value = ''; showMsg('2FA enabled!'); }
-    catch (err) { showMsg(err?.message || 'Invalid 2FA code.', false); }
-  });
+      if(turn!==epoch||!security.open)return;
+      notice.textContent='';
+      if(action==='setup'){
+        secret.textContent=key;panel.hidden=false;start.hidden=true;code.focus()
+      }else{
+        wipe();find('[data-info]').textContent='2FA enabled. You’ll need your authenticator for future sign-ins.';
+      }
+    }catch(err){if(turn===epoch)notice.textContent=err.message||'Please try again.'}
+    finally{btn.disabled=false}
+  }
+  start.onclick=()=>enroll('setup');
+  find('form').onsubmit=e=>{e.preventDefault();if(!panel.hidden)enroll('enable')};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   document.getElementById('wt-tip-btn').addEventListener('click', async () => {
     const to = (document.getElementById('wt-tip-to').value || '').trim();
     const amt = parseFloat(document.getElementById('wt-tip-amt').value || '0');
