@@ -3721,12 +3721,12 @@ main section:not(.hidden) {
     const xpForLevel = lvl => lvl * 250;
     function getVipTier() {
       const l = state.level || 1;
-      if (l >= 3000) return { name: 'Obsidian', rate: 0.00040, reload: 150, color: '#49dda1' };
-      if (l >= 1500) return { name: 'Diamond', rate: 0.00030, reload: 100, color: '#38bdf8' };
-      if (l >= 750) return { name: 'Platinum', rate: 0.00020, reload: 50, color: '#e2e8f0' };
-      if (l >= 250) return { name: 'Gold', rate: 0.00015, reload: 25, color: '#f59e0b' };
-      if (l >= 50)  return { name: 'Silver', rate: 0.00010, reload: 15, color: '#94a3b8' };
-      return { name: 'Bronze', rate: 0.00005, reload: 10, color: '#cd7f32' };
+      if (l >= 3000) return { name: 'Obsidian', rate: 0.00150, reload: 150, color: '#49dda1' };
+      if (l >= 1500) return { name: 'Diamond', rate: 0.00100, reload: 100, color: '#38bdf8' };
+      if (l >= 750) return { name: 'Platinum', rate: 0.00075, reload: 50, color: '#e2e8f0' };
+      if (l >= 250) return { name: 'Gold', rate: 0.00050, reload: 25, color: '#f59e0b' };
+      if (l >= 50)  return { name: 'Silver', rate: 0.00035, reload: 15, color: '#94a3b8' };
+      return { name: 'Bronze', rate: 0.00020, reload: 10, color: '#cd7f32' };
 
 
 
@@ -10752,7 +10752,7 @@ const betJournal=(()=>{
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-white">Rakeback Vault</span>
 <div class="text-[11px] text-ink-muted">Only net losses earn rakeback. Partial payouts reduce the eligible loss. Wins, pushes and refunds earn zero.</div>
             </div>
-            <span id="rw-tier-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-obsidian-800 text-amber-400">Bronze · 0.005%</span>
+            <span id="rw-tier-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-obsidian-800 text-amber-400">Bronze · 0.020%</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="bg-obsidian-900 border border-obsidian-600 rounded-lg p-3 space-y-2">
@@ -10922,7 +10922,7 @@ const betJournal=(()=>{
   </div>
 
   <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-<div class="text-ink-muted">Your account level sets the loss rebate. Paid ranks do not increase it.</div>
+<div class="text-ink-muted">Your account level sets the loss rebate. VIP multiplies it by 1.10×, Legend by 1.20× and God by 1.30×.</div>
     <button id="rw-rank-open-store" type="button" class="btn-primary px-3.5 py-1.5 rounded font-extrabold shrink-0">View Rank Options</button>
   </div>
 </section>
@@ -11127,9 +11127,9 @@ const betJournal=(()=>{
         const boostClaimed = state.lastBoostWeek === weekKey();
         const activeRankKey = state.uid === OWNER_USERNAME ? 'owner' : (state.rankExpiresAt > nowTs ? String(state.rank || '').toLowerCase() : '');
         const rankPerks={owner:[9000,45000,'OWNER'],god:[9000,45000,'GOD'],legend:[2250,10800,'LEGEND'],vip:[450,2250,'VIP']}[activeRankKey]||[0,0,'MEMBER'];
-        const totalRbPct = vip.rate * 100;
+        const totalRbPct = vip.rate * 100 * ({vip:1.1,legend:1.2,god:1.3,owner:1.3}[activeRankKey]||1);
 
-        document.getElementById('rw-tier-badge').textContent = `${vip.name} · ${totalRbPct.toFixed(3)}%`;
+        document.getElementById('rw-tier-badge').textContent = `${vip.name} · ${totalRbPct.toFixed(4)}%`;
         document.getElementById('rw-rakeback-amt').textContent = `$${fmtMoney(rb)}`;
         const rbBtn = document.getElementById('rw-claim-rb-btn');
         rbBtn.disabled = rb < 1;
@@ -11174,7 +11174,7 @@ const betJournal=(()=>{
           rER.textContent='$'+rankPerks[1].toLocaleString();
           rTL.textContent = activeRankKey === 'owner' ? '∞' : (state.rankExpiresAt > nowTs ? fmtCooldown(state.rankExpiresAt - nowTs) : '—');
           if (rSub) rSub.textContent = hasRank
-            ? `Your ${rankPerks[2]} perks are active. Rakeback stays at ${totalRbPct.toFixed(3)}% of net losses.`
+            ? `Your ${rankPerks[2]} perks are active. Your rate including rank is ${totalRbPct.toFixed(4)}% of net losses.`
             : 'Ranks include daily and weekly rewards. Your level sets the rate on losses.';
           ['vip', 'legend', 'god'].forEach(k => {
             const tag = document.querySelector(`[data-rank-tag="${k}"]`);
@@ -12709,12 +12709,12 @@ const betJournal=(()=>{
   <script>
     (function() {
       const VIP_TIERS = [
-        { id: 'bronze', name: 'Bronze', minLvl: 1, cls: '', color: '#9ca3af', rakeback: '0.005%', boost: '1.0×', badge: null },
-        { id: 'silver', name: 'Silver', minLvl: 50, cls: 'tier-silver', color: '#cbd5e1', rakeback: '0.010%', boost: '1.15×', badge: 'spade_ace' },
-        { id: 'gold', name: 'Gold', minLvl: 250, cls: 'tier-gold', color: '#d4a64a', rakeback: '0.015%', boost: '1.3×', badge: 'lucky_seven' },
-        { id: 'platinum', name: 'Platinum', minLvl: 750, cls: 'tier-platinum', color: '#7dd3fc', rakeback: '0.020%', boost: '1.6×', badge: 'diamond_cut' },
-        { id: 'diamond', name: 'Diamond', minLvl: 1500, cls: 'tier-diamond', color: '#c084fc', rakeback: '0.030%', boost: '2.0×', badge: 'crown_vip' },
-        { id: 'obsidian', name: 'Obsidian', minLvl: 3000, cls: 'tier-obsidian', color: '#49dda1', rakeback: '0.040%', boost: '2.5×', badge: 'vault_king' },
+        { id: 'bronze', name: 'Bronze', minLvl: 1, cls: '', color: '#9ca3af', rakeback: '0.020%', boost: '1.0×', badge: null },
+        { id: 'silver', name: 'Silver', minLvl: 50, cls: 'tier-silver', color: '#cbd5e1', rakeback: '0.035%', boost: '1.15×', badge: 'spade_ace' },
+        { id: 'gold', name: 'Gold', minLvl: 250, cls: 'tier-gold', color: '#d4a64a', rakeback: '0.050%', boost: '1.3×', badge: 'lucky_seven' },
+        { id: 'platinum', name: 'Platinum', minLvl: 750, cls: 'tier-platinum', color: '#7dd3fc', rakeback: '0.075%', boost: '1.6×', badge: 'diamond_cut' },
+        { id: 'diamond', name: 'Diamond', minLvl: 1500, cls: 'tier-diamond', color: '#c084fc', rakeback: '0.100%', boost: '2.0×', badge: 'crown_vip' },
+        { id: 'obsidian', name: 'Obsidian', minLvl: 3000, cls: 'tier-obsidian', color: '#49dda1', rakeback: '0.150%', boost: '2.5×', badge: 'vault_king' },
       ];
 
       function getVipTier(lvl) {
@@ -12830,7 +12830,7 @@ const betJournal=(()=>{
             <div class="text-[11px] text-ink-muted">${next ? `Next: ${next.name} (Lvl ${next.minLvl})` : 'Max Tier Reached'}</div>
           </div>
           <div class="h-1.5 rounded-full bg-obsidian-900 overflow-hidden"><div class="h-full" style="width:${pct}%;background:${cur.color}"></div></div>
-          <div class="text-xs">Net loss rebate <strong>${cur.rakeback}</strong></div>`;
+          <div class="text-xs">Base loss rebate <strong>${cur.rakeback}</strong></div>`;
         document.getElementById('vip-tiers-list').innerHTML = VIP_TIERS.map(t => {
           const reached = lvl >= t.minLvl;
           return `<div class="flex items-center justify-between rounded-md border px-3 py-2 ${reached ? 'bg-obsidian-950 border-obsidian-600' : 'bg-obsidian-950/50 border-obsidian-700/70 opacity-70'}">
@@ -12838,7 +12838,7 @@ const betJournal=(()=>{
               <span class="font-extrabold" style="color:${t.color}">${t.name}</span>
               <span class="text-[10px] text-ink-subtle ml-1.5">Level ${t.minLvl}+</span>
             </div>
-            <div class="text-[10px] text-ink-muted tabular">${t.rakeback} rakeback${t.badge ? ' · Free Pin' : ''}</div>
+            <div class="text-[10px] text-ink-muted tabular">${t.rakeback} base rebate${t.badge ? ' · Free Pin' : ''}</div>
           </div>`;
         }).join('');
         const m = document.getElementById('vip-modal');
@@ -14694,7 +14694,7 @@ const betJournal=(()=>{
       </div>
 
       <div class="bg-obsidian-950 border border-obsidian-700 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-<span class="text-ink-muted">Rank perks include stipends, XP and win boosts. Only your account level determines rakeback.</span>
+<span class="text-ink-muted">Rank perks include stipends, XP and win boosts. Level and active rank set your loss rebate, up to 0.195%.</span>
         <button id="rp-open-support-btn" type="button" class="btn-primary px-3.5 py-1.5 rounded font-extrabold shrink-0">View Rank Options</button>
       </div>
     </div>
@@ -14703,9 +14703,9 @@ const betJournal=(()=>{
 <script>
 (function() {
   const TIERS = [
-    { key: 'vip',    level: 1, name: 'VIP',    price: '$5 / mo',  bonus: '+$10,000',  daily: '2.5×',  stipend: 450, weekly: 2250,  xp: '2.0×', winBoost: '+1.0%', badge: 'Green VIP badge',   border: 'border-win/45',       grad: 'from-win/10 to-obsidian-950',       titleCls: 'text-win',       pillCls: 'bg-win/15 text-win' },
-    { key: 'legend', level: 2, name: 'LEGEND', price: '$15 / mo', bonus: '+$35,000',  daily: '5.0×',  stipend: 2250, weekly: 10800, xp: '3.5×', winBoost: '+2.0%', badge: 'Gold Legend badge', border: 'border-amber-400/60', grad: 'from-amber-500/15 to-obsidian-950', titleCls: 'text-amber-300', pillCls: 'bg-amber-400/20 text-amber-300' },
-    { key: 'god',    level: 3, name: 'GOD ★',  price: '$40 / mo', bonus: '+$100,000', daily: '10.0×', stipend: 9000, weekly: 45000, xp: '6.0×', winBoost: '+3.0%', badge: 'Crimson God badge', border: 'border-crimson/60',   grad: 'from-crimson/20 to-obsidian-950',   titleCls: 'text-crimson',   pillCls: 'bg-crimson/25 text-crimson' },
+    { key: 'vip',    level: 1, rb:'1.10×', name: 'VIP',    price: '$5 / mo',  bonus: '+$10,000',  daily: '2.5×',  stipend: 450, weekly: 2250,  xp: '2.0×', winBoost: '+1.0%', badge: 'Green VIP badge',   border: 'border-win/45',       grad: 'from-win/10 to-obsidian-950',       titleCls: 'text-win',       pillCls: 'bg-win/15 text-win' },
+    { key: 'legend', level: 2, rb:'1.20×', name: 'LEGEND', price: '$15 / mo', bonus: '+$35,000',  daily: '5.0×',  stipend: 2250, weekly: 10800, xp: '3.5×', winBoost: '+2.0%', badge: 'Gold Legend badge', border: 'border-amber-400/60', grad: 'from-amber-500/15 to-obsidian-950', titleCls: 'text-amber-300', pillCls: 'bg-amber-400/20 text-amber-300' },
+    { key: 'god',    level: 3, rb:'1.30×', name: 'GOD ★',  price: '$40 / mo', bonus: '+$100,000', daily: '10.0×', stipend: 9000, weekly: 45000, xp: '6.0×', winBoost: '+3.0%', badge: 'Crimson God badge', border: 'border-crimson/60',   grad: 'from-crimson/20 to-obsidian-950',   titleCls: 'text-crimson',   pillCls: 'bg-crimson/25 text-crimson' },
   ];
   const CHALLENGES = [
     { id: 'vip_wager',   tier: 'vip',    level: 1, label: 'Wager $1,000 today',   key: 'wager', goal: 1000,   reward: 750 },
@@ -14754,7 +14754,7 @@ const betJournal=(()=>{
         titleEl.textContent = `${rk.toUpperCase()} Rank Active`;
         badgeEl.textContent = 'UNLOCKED';
         badgeEl.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-win/20 border border-win/50 text-win uppercase';
-        if (subEl) subEl.textContent = `${activeTier.daily} Daily · ${activeTier.xp} XP · $${activeTier.stipend.toLocaleString()}/day stipend`;
+        if (subEl) subEl.textContent = `${activeTier.daily} Daily · ${activeTier.rb} loss rebate · ${activeTier.xp} XP · $${activeTier.stipend.toLocaleString()}/day stipend`;
         if (dailyBtn) {
           const left = Math.max(0, (Number(state.lastRankDailyAt || 0) + DAY) - Date.now());
           dailyBtn.classList.remove('hidden');
@@ -14804,7 +14804,7 @@ const betJournal=(()=>{
               <li>• <strong>${t.winBoost}</strong> Win Payout Boost</li>
               <li>• <strong>${t.daily}</strong> Daily Streak mult</li>
 
-              <li>• <strong>${t.xp}</strong> VIP XP boost</li>
+              <li>• <strong>${t.rb}</strong> loss rebate</li><li>• <strong>${t.xp}</strong> VIP XP boost</li>
               <li>• ${t.badge}</li>
             </ul>
           </div>`;
